@@ -55,6 +55,7 @@ async function fetchOrders(activeStatus?: OrderStatus) {
 // ---------------------------------------------------------------------------
 
 const STATUS_LABELS: Record<OrderStatus, { label: string; color: string }> = {
+  AWAITING_ADVANCE: { label: "Avance attendue", color: "bg-orange-100 text-orange-800" },
   PENDING:   { label: "En attente",    color: "bg-amber-100 text-amber-800" },
   CONFIRMED: { label: "Confirmée",     color: "bg-blue-100 text-blue-800" },
   PREPARING: { label: "Préparation",   color: "bg-purple-100 text-purple-800" },

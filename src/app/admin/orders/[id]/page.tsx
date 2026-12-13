@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import AdvancePaymentPanel from "@/components/admin/AdvancePaymentPanel";
 import { db } from "@/db";
 import { orders, orderItems, staff, auditLog, workflowEvents } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
@@ -364,6 +365,9 @@ export default async function OrderDetailPage({ params }: PageProps) {
               className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors shadow-sm">
               🚚 Voir Gestion Tournées
             </a>
+
+            {/* Modèle avance de 20 % : montants issus des transactions vérifiées */}
+            <AdvancePaymentPanel orderId={order.id} />
 
             {/* Récapitulatif paiement */}
             <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm space-y-3">

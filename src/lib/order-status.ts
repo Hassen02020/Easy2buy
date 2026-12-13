@@ -13,12 +13,16 @@ import { orders, auditLog } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { notifyOrderStatusChange } from "./notifications";
 import type { OrderStatus } from "@/db/schema";
+import { cancelOrder } from "@/lib/payments/service";
 
 // ---------------------------------------------------------------------------
 // Machine d'état — transitions autorisées
 // ---------------------------------------------------------------------------
 
 const ALLOWED_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
+  // Sortie de « avance attendue » vers CONFIRMED : réservée au service de paiement (vérification serveur).
+  // Aucun membre du personnel ne peut confirmer une commande dont l'avance n'est pas vérifiée.
+  AWAITING_ADVANCE: ["CANCELLED"],
   PENDING:   ["CONFIRMED", "CANCELLED"],
   CONFIRMED: ["PREPARING", "CANCELLED"],
   PREPARING: ["SHIPPED", "CANCELLED"],
@@ -69,6 +73,14 @@ export async function updateOrderStatus(
   const allowed = ALLOWED_TRANSITIONS[order.status];
   if (!allowed.includes(newStatus)) {
     throw new InvalidTransitionError(order.status, newStatus);
+  }
+
+  // 2 bis. Commande du modèle « avance » : l'annulation libère le stock et signale l'avance déjà payée,
+  // sans décider seule du remboursement (décision humaine requise).
+  if (order.paymentModel === "ADVANCE_20" && newStatus === "CANCELLED") {
+    await cancelOrder(orderId, { id: options?.staffId ?? null, name: options?.staffName ?? "système" }, options?.note ?? "annulation");
+    const [fresh] = await db.select().from(orders).where(eq(orders.id, orderId));
+    return fresh;
   }
 
   // 3. Appliquer la mise à jour

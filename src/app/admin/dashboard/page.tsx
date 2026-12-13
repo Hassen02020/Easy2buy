@@ -28,6 +28,7 @@ import { redirect } from "next/navigation";
 // ---------------------------------------------------------------------------
 
 const STATUS_META: Record<OrderStatus, { label: string; color: string; bg: string }> = {
+  AWAITING_ADVANCE: { label: "Avance attendue", color: "text-orange-700", bg: "bg-orange-50 border-orange-200" },
   PENDING:   { label: "En attente",  color: "text-amber-700",  bg: "bg-amber-50 border-amber-200" },
   CONFIRMED: { label: "Confirmées",  color: "text-blue-700",   bg: "bg-blue-50 border-blue-200" },
   PREPARING: { label: "Préparation", color: "text-purple-700", bg: "bg-purple-50 border-purple-200" },
