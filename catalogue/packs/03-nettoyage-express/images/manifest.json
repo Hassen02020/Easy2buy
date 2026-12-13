@@ -1,0 +1,126 @@
+{
+  "regle": "Toutes les images sont des ILLUSTRATIONS de travail. Aucune photo réelle n'existe. Ne jamais les présenter comme photos du produit.",
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Nettoyage Express : 2 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك تنظيف سريع : 2 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Nettoyage Express : Lot de 10 chiffons microfibre, Kit de 5 brosses de nettoyage.",
+      "alt_ar": "رسم توضيحي لمحتوى باك تنظيف سريع : 10 مناديل ميكروفيبر، طقم من 5 فرشات تنظيف.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Nettoyage Express : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك تنظيف سريع : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Nettoyage Express.",
+      "alt_ar": "الفوائد الثلاثة لباك تنظيف سريع.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 900,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Nettoyage Express : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك تنظيف سريع : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Nettoyage Express en trois étapes.",
+      "alt_ar": "دليل استعمال باك تنظيف سريع في ثلاث خطوات.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Nettoyage Express.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك تنظيف سريع.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    }
+  ],
+  "non_produites": [
+    {
+      "role": "comparatif-economique",
+      "motif": "Aucune donnée vérifiée (prix concurrents et économies = estimations)."
+    }
+  ],
+  "photos_individuelles": [
+    {
+      "ref": "R06",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R07",
+      "statut": "A_PHOTOGRAPHIER"
+    }
+  ]
+}

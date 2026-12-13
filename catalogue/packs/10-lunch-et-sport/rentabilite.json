@@ -1,0 +1,56 @@
+{
+  "devise": "TND",
+  "unite": "millimes (entiers)",
+  "statut_donnees": "HYPOTHESES_NON_VERIFIEES",
+  "prix_vente_millimes": 59900,
+  "prix_max_millimes": 99000,
+  "seuil_marge_millimes": 10000,
+  "marge_par_commande_livree_et_payee_millimes": 16024,
+  "seuil_atteint": true,
+  "prix_sous_plafond": true,
+  "verdict": "SEUIL ATTEINT SOUS HYPOTHÈSES (non vérifié)",
+  "avance_20_pct_millimes": 11980,
+  "solde_produits_a_la_livraison_millimes": 47920,
+  "livraison": "facturée séparément (grille existante) ; non incluse dans ces montants",
+  "detail_par_commande_livree_millimes": {
+    "prix_de_vente": 59900,
+    "cout_composants_depart": -17500,
+    "approvisionnement_fret_douane": -7875,
+    "emballage": -1500,
+    "provision_casse_defaut": -507,
+    "publicite": -12195,
+    "confirmation_commande": -1220,
+    "frais_de_paiement": -658,
+    "provision_refus_et_retours": -2421,
+    "autres_charges_variables": 0
+  },
+  "concurrent_estime_millimes": 77000,
+  "prix_vs_concurrent_estime": 0.778,
+  "prix_competitif_estime": true,
+  "hypotheses": {
+    "coef_rendu": "29/20",
+    "emballage": 1500,
+    "pub_par_commande": 10000,
+    "confirmation": 1000,
+    "taux_refus": "9/50",
+    "cout_refus": 9000,
+    "perte_marchandise_refus": "2/25",
+    "provision_casse": "1/50",
+    "frais_paiement_pct": "1/50",
+    "frais_paiement_fixe": 300,
+    "autres_variables": 0,
+    "livraison": "facturée au client à part ; coût transporteur neutre si livré (non modélisé)"
+  },
+  "composition_reference_etude": {
+    "refs": [
+      "R16",
+      "R15",
+      "R03"
+    ],
+    "prix_millimes": 49900,
+    "marge_millimes": 13595,
+    "competitif": false
+  },
+  "ajustement_fr": "Ajout des bandes élastiques (séance à la salle) : à 59,90 TND avec 4 articles le prix est compétitif et la marge dépasse 10 TND.",
+  "note": "Aucun prix de départ, fournisseur, stock, frais de paiement ni prix concurrent n'est vérifié. À remplacer par des devis."
+}

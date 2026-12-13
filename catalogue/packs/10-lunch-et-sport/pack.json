@@ -1,0 +1,647 @@
+{
+  "schema": 1,
+  "slug": "lunch-et-sport",
+  "numero": 10,
+  "dossier": "10-lunch-et-sport",
+  "statut": "À VÉRIFIER",
+  "motif_blocage": null,
+  "statut_sections": {
+    "identite": "À VÉRIFIER",
+    "composition": "BROUILLON",
+    "rentabilite": "SEUIL ATTEINT SOUS HYPOTHÈSES (non vérifié)",
+    "images": "BROUILLON (illustrations)",
+    "videos": "BROUILLON (scripts)",
+    "guide": "À VÉRIFIER",
+    "seo": "À VÉRIFIER",
+    "logistique": "À RENSEIGNER"
+  },
+  "nom": {
+    "fr": "Lunch & Sport",
+    "ar": "أكلك ورياضتك معاك"
+  },
+  "slogan": {
+    "fr": "Repas, eau et petite séance dans le même sac.",
+    "ar": "الأكل والماء وتمرين صغير في نفس الشنطة."
+  },
+  "univers": "Sport, fitness et loisirs",
+  "sous_categorie": "Repas et sport nomade",
+  "prix_millimes": 59900,
+  "avance_millimes": 11980,
+  "solde_produits_millimes": 47920,
+  "probleme": {
+    "fr": "Emporter repas, boisson et matériel de sport sans s'encombrer.",
+    "ar": "نحمل الأكل والماء ومعدّات الرياضة بلا تعب."
+  },
+  "public": {
+    "fr": "Étudiants et actifs.",
+    "ar": "الطلبة والعاملين."
+  },
+  "situations": {
+    "fr": [
+      "Journée au travail puis salle.",
+      "Repas à emporter.",
+      "Petites portions."
+    ],
+    "ar": [
+      "نهار خدمة وبعد القاعة.",
+      "أكل نحملوه.",
+      "حصص صغيرة."
+    ]
+  },
+  "benefices": {
+    "fr": [
+      "Repas séparés en deux compartiments.",
+      "Eau avec bouteille 750 ml.",
+      "Bandes pour s'entraîner."
+    ],
+    "ar": [
+      "الأكل في خانتين.",
+      "ماء في قارورة 750 مل.",
+      "أحزمة للتمرين."
+    ]
+  },
+  "accroche": {
+    "fr": "Votre repas et votre séance dans un seul sac.",
+    "ar": "أكلك وتمرينك في شنطة وحدة."
+  },
+  "description_courte": {
+    "fr": "Emporter repas, boisson et matériel de sport sans s'encombrer. Ce pack réunit 4 articles.",
+    "ar": "نحمل الأكل والماء ومعدّات الرياضة بلا تعب. الباك هذا يجمع 4 قطع."
+  },
+  "composition": [
+    {
+      "ref": "R16",
+      "nom_fr": "Lunch box bento 2 compartiments",
+      "nom_ar": "علبة غداء بنتو بخانتين",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 2 compartiments",
+      "quantite_ar": "قطعة وحدة بخانتين",
+      "incluse": true,
+      "fonction_fr": "Emporter un repas en séparant deux aliments.",
+      "fonction_ar": "نحمل غداء ونفرّق بين نوعين أكل.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R15",
+      "nom_fr": "Bouteille sport 750 ml",
+      "nom_ar": "قارورة رياضة 750 مل",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 750 ml",
+      "quantite_ar": "قطعة وحدة، 750 مل",
+      "incluse": true,
+      "fonction_fr": "Emporter de l'eau au sport, au travail ou en cours.",
+      "fonction_ar": "نحمل الماء للرياضة ولا الخدمة ولا القراية.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R03",
+      "nom_fr": "Pinces de scellage et sacs zip réutilisables",
+      "nom_ar": "ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال",
+      "quantite": null,
+      "quantite_fr": "1 lot (quantité exacte à confirmer par devis)",
+      "quantite_ar": "مجموعة (العدد بالضبط يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Fermer les paquets entamés et ranger de petites portions.",
+      "fonction_ar": "تسكير الأكياس المفتوحة وتخزين حصص صغيرة.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R14",
+      "nom_fr": "Bandes élastiques de résistance",
+      "nom_ar": "أحزمة مطاطية للمقاومة",
+      "quantite": 5,
+      "quantite_fr": "1 set de 5 bandes (hypothèse de composition)",
+      "quantite_ar": "طقم من 5 أحزمة (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Faire des exercices de renforcement avec différents niveaux de résistance.",
+      "fonction_ar": "تمارين تقوية بمستويات مقاومة مختلفة.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "articles_specifications": [
+    {
+      "ref": "R16",
+      "nom_fr": "Lunch box bento 2 compartiments",
+      "nom_ar": "علبة غداء بنتو بخانتين",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Emporter un repas en séparant deux aliments.",
+      "fonction_ar": "نحمل غداء ونفرّق بين نوعين أكل.",
+      "precautions_fr": "Contact alimentaire à certifier ; fermetures qui peuvent casser ; étanchéité à tester.",
+      "precautions_ar": "ملامسة الأغذية لازم شهادة ؛ المشابك ممكن تتكسّر ؛ الإحكام يتجرّب.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R15",
+      "nom_fr": "Bouteille sport 750 ml",
+      "nom_ar": "قارورة رياضة 750 مل",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Emporter de l'eau au sport, au travail ou en cours.",
+      "fonction_ar": "نحمل الماء للرياضة ولا الخدمة ولا القراية.",
+      "precautions_fr": "Contact alimentaire : certificat et mention « sans BPA » à vérifier ; étanchéité du bouchon à tester.",
+      "precautions_ar": "ملامسة الأغذية: الشهادة وعبارة «بلا BPA» تتأكّد ؛ إحكام السدادة يتجرّب.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R03",
+      "nom_fr": "Pinces de scellage et sacs zip réutilisables",
+      "nom_ar": "ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Fermer les paquets entamés et ranger de petites portions.",
+      "fonction_ar": "تسكير الأكياس المفتوحة وتخزين حصص صغيرة.",
+      "precautions_fr": "Qualité des pinces variable ; sacs à tester à l'usage ; contact alimentaire à certifier.",
+      "precautions_ar": "جودة الملاقط تتبدّل ؛ الأكياس تتجرّب بالاستعمال ؛ لازم شهادة ملامسة الأغذية.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R14",
+      "nom_fr": "Bandes élastiques de résistance",
+      "nom_ar": "أحزمة مطاطية للمقاومة",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Faire des exercices de renforcement avec différents niveaux de résistance.",
+      "fonction_ar": "تمارين تقوية بمستويات مقاومة مختلفة.",
+      "precautions_fr": "Un élastique abîmé peut casser et blesser : ne pas utiliser s'il est fissuré. Avis médical en cas de doute.",
+      "precautions_ar": "الحزام المتضرّر ممكن يتقطّع ويعور : ما نستعملوهش كان فيه شقوق. استشر طبيب كان عندك شك.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "logistique": {
+    "colis": {
+      "poids_total_g": null,
+      "dimensions_mm": null,
+      "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+      "nombre_de_references": 4,
+      "nombre_de_pieces": null,
+      "statut": "A_RENSEIGNER"
+    },
+    "disponibilite": {
+      "stock": 0,
+      "statut": "NON_VERIFIEE",
+      "note": "Aucun stock : rien n'a été acheté ni commandé."
+    },
+    "delai_preparation_jours": null,
+    "livraison": {
+      "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+      "delais_transporteur": null,
+      "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+    },
+    "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable).",
+    "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider)."
+  },
+  "faq": [
+    {
+      "q": {
+        "fr": "Que contient exactement le pack « Lunch & Sport » ?",
+        "ar": "شنوّة بالضبط في باك « أكلك ورياضتك معاك » ؟"
+      },
+      "r": {
+        "fr": "Le contenu est listé article par article dans la composition. Lunch box bento 2 compartiments — 1 pièce, 2 compartiments ; Bouteille sport 750 ml — 1 pièce, 750 ml ; Pinces de scellage et sacs zip réutilisables — 1 lot (quantité exacte à confirmer par devis) ; Bandes élastiques de résistance — 1 set de 5 bandes (hypothèse de composition). Les quantités marquées « à confirmer » seront figées après devis fournisseur.",
+        "ar": "المحتوى مكتوب قطعة بقطعة. علبة غداء بنتو بخانتين — قطعة وحدة بخانتين ؛ قارورة رياضة 750 مل — قطعة وحدة، 750 مل ؛ ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال — مجموعة (العدد بالضبط يتأكّد بعد عرض الثمن) ؛ أحزمة مطاطية للمقاومة — طقم من 5 أحزمة (فرضية تركيب). الكميات المكتوب عليها «تتأكّد» تتثبّت بعد عرض الثمن."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment se passe le paiement ?",
+        "ar": "كيفاش الدفع ؟"
+      },
+      "r": {
+        "fr": "Vous payez une avance de 20 % sur les produits (11,98 DT) en ligne ; le reste des produits (47,92 DT) et la livraison se règlent au livreur. La commande n'est confirmée qu'après vérification serveur ; un simple retour depuis le site de paiement ne suffit pas.",
+        "ar": "تخلّص عربون 20٪ من ثمن المنتوجات (11,98 د.ت) أونلاين ؛ والباقي (47,92 د.ت) ومعلوم التوصيل للموزّع. الطلبية ما تتأكّدش كان بعد التحقق من طرف الخادم ؛ الرجوع من موقع الدفع وحدو ما يكفيش."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les frais de livraison sont-ils inclus ?",
+        "ar": "معلوم التوصيل داخل في الثمن ؟"
+      },
+      "r": {
+        "fr": "Non. Ils sont calculés selon votre zone et affichés séparément avant la commande.",
+        "ar": "لا. يتحسب حسب منطقتك ويظهر مفصّل قبل الطلب."
+      }
+    },
+    {
+      "q": {
+        "fr": "Quel est le délai de livraison ?",
+        "ar": "قدّاش وقت التوصيل ؟"
+      },
+      "r": {
+        "fr": "Le délai n'est pas encore confirmé : il dépendra du stock et du transporteur. Il sera indiqué ici avant toute vente.",
+        "ar": "الوقت مازال ما تأكّدش: يتعلّق بالستوك وشركة التوصيل. يتكتب هنا قبل أي بيع."
+      }
+    },
+    {
+      "q": {
+        "fr": "Puis-je retourner le pack ?",
+        "ar": "نجّم نرجّع الباك ؟"
+      },
+      "r": {
+        "fr": "Les conditions de retour sont en cours de validation commerciale et juridique ; elles seront publiées ici.",
+        "ar": "شروط الرجوع تحت المراجعة التجارية والقانونية ؛ تتنشر هنا."
+      }
+    },
+    {
+      "q": {
+        "fr": "Que faire si un article manque ou est abîmé ?",
+        "ar": "شنوّة نعمل كان قطعة ناقصة ولا مضرورة ؟"
+      },
+      "r": {
+        "fr": "Prenez des photos à la réception et contactez-nous rapidement ; nous proposerons une solution selon la politique validée.",
+        "ar": "صوّر عند الاستلام واتصل بينا بسرعة ؛ نقترحو حلّ حسب السياسة المصادق عليها."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les articles sont-ils adaptés au contact alimentaire ?",
+        "ar": "الأشياء صالحة لملامسة الأكل ؟"
+      },
+      "r": {
+        "fr": "Les articles destinés aux aliments ne seront vendus qu'avec un certificat de contact alimentaire vérifié.",
+        "ar": "الحوايج الخاصّة بالأكل ما تتباعش كان مع شهادة ملامسة أغذية مثبّتة."
+      }
+    }
+  ],
+  "guide": {
+    "statut": "À VÉRIFIER",
+    "note_fr": "État : À VÉRIFIER — consignes génériques déduites du type d'article ; à confirmer avec les notices des fabricants (aucune notice n'a encore été lue).",
+    "note_ar": "الحالة : للمراجعة — إرشادات عامة حسب نوع القطعة ؛ لازم تتأكّد من إرشادات المصنّع (مازال ما تقراو حتى إرشادات).",
+    "montage": {
+      "fr": "Aucun montage n'est prévu pour ce pack. Si la notice d'un article indique un assemblage, suivez-la (information à confirmer).",
+      "ar": "الباك هذا ما فيهش تركيب. كان إرشادات قطعة تقول بتركيب، اتبعها (تتأكّد)."
+    },
+    "conseils": {
+      "fr": "Lisez la notice si elle est fournie ; testez chaque article avant le premier vrai usage ; rangez-le après usage.",
+      "ar": "اقرا الإرشادات كان موجودة ؛ جرّب كل قطعة قبل أول استعمال حقيقي ؛ رتّبها بعد الاستعمال."
+    },
+    "conservation": {
+      "fr": "Conserver au sec, à l'abri de la chaleur et du soleil direct, hors de portée des enfants.",
+      "ar": "يتحفظ في بلاصة ناشفة، بعيد عن الحرارة والشمس المباشرة وبعيد عن الأطفال."
+    },
+    "erreurs": {
+      "fr": "Ne pas respecter la charge maximale ; chauffer ou laver à la machine un article sans vérifier la notice ; utiliser un article abîmé.",
+      "ar": "تعدّي الحمولة القصوى ؛ التسخين ولا الغسيل في الآلة من غير ما تشوف الإرشادات ؛ استعمال قطعة مضرورة."
+    },
+    "depannage": {
+      "fr": "Si un article semble défectueux ou manquant à la réception : ne l'utilisez pas, prenez des photos de l'article et du colis et contactez Easy2Buy. Les conditions de retour sont en cours de validation.",
+      "ar": "كان قطعة فيها عيب ولا ناقصة عند الاستلام : ما تستعملهاش، صوّر القطعة والطرد واتصل بـ Easy2Buy. شروط الرجوع تحت المراجعة."
+    },
+    "articles": [
+      {
+        "ref": "R16",
+        "nom": {
+          "fr": "Lunch box bento 2 compartiments",
+          "ar": "علبة غداء بنتو بخانتين"
+        },
+        "fonction": {
+          "fr": "Emporter un repas en séparant deux aliments.",
+          "ar": "نحمل غداء ونفرّق بين نوعين أكل."
+        },
+        "etapes": {
+          "fr": [
+            "Laver avant le premier usage (à confirmer selon la notice).",
+            "Séparer les aliments par compartiment.",
+            "Fermer toutes les attaches."
+          ],
+          "ar": [
+            "غسل قبل أول استعمال (حسب إرشادات المصنّع).",
+            "نفرّقو الأكل في الخانات.",
+            "نسكّرو كل المشابك."
+          ]
+        },
+        "entretien": {
+          "fr": "Laver à la main ; micro-ondes seulement si la notice l'autorise.",
+          "ar": "غسل باليد ؛ المايكرو-وند كان إذا المصنّع يسمح."
+        },
+        "precautions": {
+          "fr": "Contact alimentaire à certifier ; fermetures qui peuvent casser ; étanchéité à tester.",
+          "ar": "ملامسة الأغذية لازم شهادة ؛ المشابك ممكن تتكسّر ؛ الإحكام يتجرّب."
+        }
+      },
+      {
+        "ref": "R15",
+        "nom": {
+          "fr": "Bouteille sport 750 ml",
+          "ar": "قارورة رياضة 750 مل"
+        },
+        "fonction": {
+          "fr": "Emporter de l'eau au sport, au travail ou en cours.",
+          "ar": "نحمل الماء للرياضة ولا الخدمة ولا القراية."
+        },
+        "etapes": {
+          "fr": [
+            "Laver avant le premier usage (à confirmer selon la notice).",
+            "Ne pas remplir de boisson gazeuse ou bouillante sauf mention contraire.",
+            "Fermer le bouchon à fond."
+          ],
+          "ar": [
+            "غسل قبل أول استعمال (حسب إرشادات المصنّع).",
+            "ما نعبّيوش مشروب غازي ولا مغلي كان إذا المصنّع ما سمحش.",
+            "نسكّرو السدادة مليح."
+          ]
+        },
+        "entretien": {
+          "fr": "Laver à la main ; sécher bouchon ouvert.",
+          "ar": "غسل باليد ؛ تنشيف والسدادة مفتوحة."
+        },
+        "precautions": {
+          "fr": "Contact alimentaire : certificat et mention « sans BPA » à vérifier ; étanchéité du bouchon à tester.",
+          "ar": "ملامسة الأغذية: الشهادة وعبارة «بلا BPA» تتأكّد ؛ إحكام السدادة يتجرّب."
+        }
+      },
+      {
+        "ref": "R03",
+        "nom": {
+          "fr": "Pinces de scellage et sacs zip réutilisables",
+          "ar": "ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال"
+        },
+        "fonction": {
+          "fr": "Fermer les paquets entamés et ranger de petites portions.",
+          "ar": "تسكير الأكياس المفتوحة وتخزين حصص صغيرة."
+        },
+        "etapes": {
+          "fr": [
+            "Rincer les sacs avant le premier usage (à confirmer selon la notice).",
+            "Presser l'air avant de fermer.",
+            "Fermer les paquets entamés avec la pince."
+          ],
+          "ar": [
+            "شطف الأكياس قبل أول استعمال (حسب إرشادات المصنّع).",
+            "نعصرو الهواء قبل التسكير.",
+            "نسكّرو الأكياس المفتوحة بالملقط."
+          ]
+        },
+        "entretien": {
+          "fr": "Rincer à l'eau tiède et sécher à l'envers.",
+          "ar": "شطف بماء دافي وتنشيف مع قلب الكيس."
+        },
+        "precautions": {
+          "fr": "Qualité des pinces variable ; sacs à tester à l'usage ; contact alimentaire à certifier.",
+          "ar": "جودة الملاقط تتبدّل ؛ الأكياس تتجرّب بالاستعمال ؛ لازم شهادة ملامسة الأغذية."
+        }
+      },
+      {
+        "ref": "R14",
+        "nom": {
+          "fr": "Bandes élastiques de résistance",
+          "ar": "أحزمة مطاطية للمقاومة"
+        },
+        "fonction": {
+          "fr": "Faire des exercices de renforcement avec différents niveaux de résistance.",
+          "ar": "تمارين تقوية بمستويات مقاومة مختلفة."
+        },
+        "etapes": {
+          "fr": [
+            "Inspecter la bande avant chaque séance.",
+            "Commencer avec la résistance la plus faible.",
+            "Fixer solidement avant de tirer."
+          ],
+          "ar": [
+            "نتفقّدو الحزام قبل كل تمرين.",
+            "نبداو بأضعف مقاومة.",
+            "نثبّتو مليح قبل الشدّ."
+          ]
+        },
+        "entretien": {
+          "fr": "Éviter soleil direct et objets pointus.",
+          "ar": "نبعدوه عن الشمس المباشرة والحوايج الحادّة."
+        },
+        "precautions": {
+          "fr": "Un élastique abîmé peut casser et blesser : ne pas utiliser s'il est fissuré. Avis médical en cas de doute.",
+          "ar": "الحزام المتضرّر ممكن يتقطّع ويعور : ما نستعملوهش كان فيه شقوق. استشر طبيب كان عندك شك."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "url": "/packs/lunch-et-sport",
+    "titre": "Lunch & Sport : pack de 4 articles | Easy2Buy",
+    "description": "Repas, eau et petite séance dans le même sac. Pack de 4 articles à 59,90 DT. Avance de 20 % en ligne, solde à la livraison.",
+    "mots_cles_fr": [
+      "lunch box bento",
+      "bouteille sport 750 ml",
+      "bandes élastiques",
+      "sacs zip réutilisables",
+      "repas à emporter"
+    ],
+    "mots_cles_ar": [
+      "علبة غداء بنتو",
+      "قارورة رياضة 750 مل",
+      "أحزمة مطاطية",
+      "أكياس زيب",
+      "أكل للحمل"
+    ]
+  },
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Lunch & Sport : 4 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك أكلك ورياضتك معاك : 4 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R16",
+        "R15",
+        "R03",
+        "R14"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Lunch & Sport : Lunch box bento 2 compartiments, Bouteille sport 750 ml, Pinces de scellage et sacs zip réutilisables, Bandes élastiques de résistance.",
+      "alt_ar": "رسم توضيحي لمحتوى باك أكلك ورياضتك معاك : علبة غداء بنتو بخانتين، قارورة رياضة 750 مل، ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال، أحزمة مطاطية للمقاومة.",
+      "composition_visible": [
+        "R16",
+        "R15",
+        "R03",
+        "R14"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Lunch & Sport : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك أكلك ورياضتك معاك : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R16",
+        "R15",
+        "R03",
+        "R14"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Lunch & Sport.",
+      "alt_ar": "الفوائد الثلاثة لباك أكلك ورياضتك معاك.",
+      "composition_visible": [
+        "R16",
+        "R15",
+        "R03",
+        "R14"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1330,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Lunch & Sport : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك أكلك ورياضتك معاك : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R16",
+        "R15",
+        "R03",
+        "R14"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Lunch & Sport en trois étapes.",
+      "alt_ar": "دليل استعمال باك أكلك ورياضتك معاك في ثلاث خطوات.",
+      "composition_visible": [
+        "R16",
+        "R15",
+        "R03",
+        "R14"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Lunch & Sport.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك أكلك ورياضتك معاك.",
+      "composition_visible": [
+        "R16",
+        "R15",
+        "R03",
+        "R14"
+      ]
+    }
+  ],
+  "videos": [],
+  "avertissement": "Aucune donnée de ce fichier n'est vérifiée auprès d'un fournisseur ; images = illustrations, pas des photos du produit."
+}

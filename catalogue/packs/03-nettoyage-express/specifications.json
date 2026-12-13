@@ -1,0 +1,92 @@
+{
+  "articles": [
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "precautions_fr": "Pouvoir d'absorption variable selon le grammage : à vérifier sur l'échantillon.",
+      "precautions_ar": "الامتصاص يتبدّل حسب الوزن : يتأكّد على العيّنة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R07",
+      "nom_fr": "Kit de 5 brosses de nettoyage",
+      "nom_ar": "طقم من 5 فرشات تنظيف",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+      "fonction_ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا.",
+      "precautions_fr": "Poils qui peuvent se détacher ; ne pas utiliser sur surfaces fragiles sans test.",
+      "precautions_ar": "الشعر ممكن يطيح ؛ ما تستعملهاش على أسطح هشّة بلا تجربة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "colis": {
+    "poids_total_g": null,
+    "dimensions_mm": null,
+    "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+    "nombre_de_references": 2,
+    "nombre_de_pieces": 15,
+    "statut": "A_RENSEIGNER"
+  },
+  "disponibilite": {
+    "stock": 0,
+    "statut": "NON_VERIFIEE",
+    "note": "Aucun stock : rien n'a été acheté ni commandé."
+  },
+  "delai_preparation_jours": null,
+  "livraison": {
+    "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+    "delais_transporteur": null,
+    "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+  },
+  "suivi": "Lien de suivi par jeton aléatoire (fonction existante du site)",
+  "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider).",
+  "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable)."
+}

@@ -1,0 +1,56 @@
+{
+  "devise": "TND",
+  "unite": "millimes (entiers)",
+  "statut_donnees": "HYPOTHESES_NON_VERIFIEES",
+  "prix_vente_millimes": 49900,
+  "prix_max_millimes": 99000,
+  "seuil_marge_millimes": 10000,
+  "marge_par_commande_livree_et_payee_millimes": 15100,
+  "seuil_atteint": true,
+  "prix_sous_plafond": true,
+  "verdict": "BLOQUÉ",
+  "avance_20_pct_millimes": 9980,
+  "solde_produits_a_la_livraison_millimes": 39920,
+  "livraison": "facturée séparément (grille existante) ; non incluse dans ces montants",
+  "detail_par_commande_livree_millimes": {
+    "prix_de_vente": 49900,
+    "cout_composants_depart": -11500,
+    "approvisionnement_fret_douane": -5175,
+    "emballage": -1500,
+    "provision_casse_defaut": -333,
+    "publicite": -12195,
+    "confirmation_commande": -1220,
+    "frais_de_paiement": -609,
+    "provision_refus_et_retours": -2268,
+    "autres_charges_variables": 0
+  },
+  "concurrent_estime_millimes": 47000,
+  "prix_vs_concurrent_estime": 1.062,
+  "prix_competitif_estime": false,
+  "hypotheses": {
+    "coef_rendu": "29/20",
+    "emballage": 1500,
+    "pub_par_commande": 10000,
+    "confirmation": 1000,
+    "taux_refus": "9/50",
+    "cout_refus": 9000,
+    "perte_marchandise_refus": "2/25",
+    "provision_casse": "1/50",
+    "frais_paiement_pct": "1/50",
+    "frais_paiement_fixe": 300,
+    "autres_variables": 0,
+    "livraison": "facturée au client à part ; coût transporteur neutre si livré (non modélisé)"
+  },
+  "composition_reference_etude": {
+    "refs": [
+      "R19",
+      "R08",
+      "R18"
+    ],
+    "prix_millimes": 49900,
+    "marge_millimes": 15100,
+    "competitif": false
+  },
+  "ajustement_fr": "BLOQUÉ : à 49,90 TND la marge estimée dépasse 10 TND mais le prix est supérieur à la somme estimée des articles à l'unité (47 TND) ; à un prix compétitif (39,90 TND) la marge tombe à ~5 TND ; aucune variante cohérente et rentable avec les 20 références.",
+  "note": "Aucun prix de départ, fournisseur, stock, frais de paiement ni prix concurrent n'est vérifié. À remplacer par des devis."
+}

@@ -1,0 +1,60 @@
+{
+  "pack": "auto-connecte",
+  "regle": "La composition annoncée doit correspondre exactement à ce que le client reçoit.",
+  "articles": [
+    {
+      "ref": "R10",
+      "nom_fr": "Support téléphone de voiture",
+      "nom_ar": "حامل هاتف للسيارة",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Garder le téléphone visible, fixé et à portée.",
+      "fonction_ar": "يخلّي التليفون مثبّت وقدّامك.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R11",
+      "nom_fr": "Chargeur voiture 2 ports USB",
+      "nom_ar": "شاحن سيارة بمنفذين USB",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Recharger deux appareils depuis la prise allume-cigare.",
+      "fonction_ar": "شحن جهازين من مقبس السيارة.",
+      "contact_alimentaire": false,
+      "appareil_electrique": true
+    },
+    {
+      "ref": "R12",
+      "nom_fr": "Câble USB-C tressé 1 m",
+      "nom_ar": "كابل USB-C مجدول 1 متر",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 1 m",
+      "quantite_ar": "قطعة وحدة، 1 متر",
+      "incluse": true,
+      "fonction_fr": "Charger ou connecter un appareil USB-C.",
+      "fonction_ar": "شحن ولا توصيل جهاز USB-C.",
+      "contact_alimentaire": false,
+      "appareil_electrique": true
+    },
+    {
+      "ref": "R13",
+      "nom_fr": "Organisateur de coffre pliable",
+      "nom_ar": "منظّم صندوق سيارة قابل للطيّ",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Ranger les objets du coffre pour qu'ils ne glissent pas.",
+      "fonction_ar": "ترتيب حوايج الصندوق باش ما يتحرّكوش.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "nombre_de_references": 4,
+  "statut_composition": "BROUILLON (non figée avant devis)"
+}

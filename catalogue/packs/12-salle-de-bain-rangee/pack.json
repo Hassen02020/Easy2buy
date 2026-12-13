@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "slug": "salle-de-bain-rangee",
+  "numero": 12,
+  "dossier": "12-salle-de-bain-rangee",
+  "statut": "À VÉRIFIER",
+  "motif_blocage": null,
+  "statut_sections": {
+    "identite": "À VÉRIFIER",
+    "composition": "BROUILLON",
+    "rentabilite": "SEUIL ATTEINT SOUS HYPOTHÈSES (non vérifié)",
+    "images": "BROUILLON (illustrations)",
+    "videos": "BROUILLON (scripts)",
+    "guide": "À VÉRIFIER",
+    "seo": "À VÉRIFIER",
+    "logistique": "À RENSEIGNER"
+  },
+  "nom": {
+    "fr": "Salle de bain Rangée",
+    "ar": "بيت الماء مرتّب"
+  },
+  "slogan": {
+    "fr": "Libérez le plan, rangez la trousse.",
+    "ar": "فرّغ الطاولة ورتّب الحقيبة."
+  },
+  "univers": "Rangement et organisation",
+  "sous_categorie": "Salle de bain",
+  "prix_millimes": 59900,
+  "avance_millimes": 11980,
+  "solde_produits_millimes": 47920,
+  "probleme": {
+    "fr": "Plan de salle de bain encombré, articles de toilette éparpillés.",
+    "ar": "طاولة بيت الماء مزدحمة وأدوات النظافة موزّعة."
+  },
+  "public": {
+    "fr": "Familles et adultes.",
+    "ar": "العائلات والكبار."
+  },
+  "situations": {
+    "fr": [
+      "Ranger la trousse de toilette.",
+      "Suspendre de petits objets.",
+      "Nettoyer les joints."
+    ],
+    "ar": [
+      "ترتيب حقيبة النظافة.",
+      "تعليق حاجات صغيرة.",
+      "تنظيف الجوانب."
+    ]
+  },
+  "benefices": {
+    "fr": [
+      "Trousse suspendue.",
+      "Crochets sans perçage.",
+      "Brosses et chiffons pour l'entretien."
+    ],
+    "ar": [
+      "حقيبة معلّقة.",
+      "كلابات بلا ثقب.",
+      "فرشات ومناديل للتنظيف."
+    ]
+  },
+  "accroche": {
+    "fr": "Un plan de salle de bain enfin dégagé.",
+    "ar": "طاولة بيت الماء ولات فارغة."
+  },
+  "description_courte": {
+    "fr": "Plan de salle de bain encombré, articles de toilette éparpillés. Ce pack réunit 4 articles.",
+    "ar": "طاولة بيت الماء مزدحمة وأدوات النظافة موزّعة. الباك هذا يجمع 4 قطع."
+  },
+  "composition": [
+    {
+      "ref": "R20",
+      "nom_fr": "Trousse de toilette suspendue imperméable",
+      "nom_ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Ranger les articles de toilette et les suspendre.",
+      "fonction_ar": "ترتيب أدوات النظافة وتعليقها.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R09",
+      "nom_fr": "Crochets adhésifs muraux (lot de 20)",
+      "nom_ar": "كلابات لاصقة للحيط (20 قطعة)",
+      "quantite": 20,
+      "quantite_fr": "1 lot de 20 crochets (hypothèse de composition)",
+      "quantite_ar": "مجموعة من 20 كلابة (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Suspendre des objets légers sans percer.",
+      "fonction_ar": "تعليق حوايج خفيفة بلا ثقب.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R07",
+      "nom_fr": "Kit de 5 brosses de nettoyage",
+      "nom_ar": "طقم من 5 فرشات تنظيف",
+      "quantite": 5,
+      "quantite_fr": "1 kit de 5 brosses (hypothèse de composition)",
+      "quantite_ar": "طقم من 5 فرشات (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+      "fonction_ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "quantite": 10,
+      "quantite_fr": "1 lot de 10 chiffons (hypothèse de composition)",
+      "quantite_ar": "مجموعة من 10 مناديل (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "articles_specifications": [
+    {
+      "ref": "R20",
+      "nom_fr": "Trousse de toilette suspendue imperméable",
+      "nom_ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Ranger les articles de toilette et les suspendre.",
+      "fonction_ar": "ترتيب أدوات النظافة وتعليقها.",
+      "precautions_fr": "« Imperméable » à vérifier sur l'échantillon ; fermeture éclair et crochet à tester ; charge maximale à confirmer.",
+      "precautions_ar": "«مقاومة للماء» لازم تتأكّد على العيّنة ؛ السوسيتة والكلابة تتجرّب ؛ الحمولة القصوى تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R09",
+      "nom_fr": "Crochets adhésifs muraux (lot de 20)",
+      "nom_ar": "كلابات لاصقة للحيط (20 قطعة)",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Suspendre des objets légers sans percer.",
+      "fonction_ar": "تعليق حوايج خفيفة بلا ثقب.",
+      "precautions_fr": "L'adhésif tient mal sur murs poreux, humides ou peints récemment : cause fréquente de retours. Charge maximale à confirmer.",
+      "precautions_ar": "اللصق ما يمسكش مليح على حيط مسامي ولا رطب ولا مدهون جديد ؛ الحمولة القصوى تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R07",
+      "nom_fr": "Kit de 5 brosses de nettoyage",
+      "nom_ar": "طقم من 5 فرشات تنظيف",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+      "fonction_ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا.",
+      "precautions_fr": "Poils qui peuvent se détacher ; ne pas utiliser sur surfaces fragiles sans test.",
+      "precautions_ar": "الشعر ممكن يطيح ؛ ما تستعملهاش على أسطح هشّة بلا تجربة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "precautions_fr": "Pouvoir d'absorption variable selon le grammage : à vérifier sur l'échantillon.",
+      "precautions_ar": "الامتصاص يتبدّل حسب الوزن : يتأكّد على العيّنة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "logistique": {
+    "colis": {
+      "poids_total_g": null,
+      "dimensions_mm": null,
+      "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+      "nombre_de_references": 4,
+      "nombre_de_pieces": 36,
+      "statut": "A_RENSEIGNER"
+    },
+    "disponibilite": {
+      "stock": 0,
+      "statut": "NON_VERIFIEE",
+      "note": "Aucun stock : rien n'a été acheté ni commandé."
+    },
+    "delai_preparation_jours": null,
+    "livraison": {
+      "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+      "delais_transporteur": null,
+      "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+    },
+    "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable).",
+    "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider)."
+  },
+  "faq": [
+    {
+      "q": {
+        "fr": "Que contient exactement le pack « Salle de bain Rangée » ?",
+        "ar": "شنوّة بالضبط في باك « بيت الماء مرتّب » ؟"
+      },
+      "r": {
+        "fr": "Le contenu est listé article par article dans la composition. Trousse de toilette suspendue imperméable — 1 pièce ; Crochets adhésifs muraux (lot de 20) — 1 lot de 20 crochets (hypothèse de composition) ; Kit de 5 brosses de nettoyage — 1 kit de 5 brosses (hypothèse de composition) ; Lot de 10 chiffons microfibre — 1 lot de 10 chiffons (hypothèse de composition). Les quantités marquées « à confirmer » seront figées après devis fournisseur.",
+        "ar": "المحتوى مكتوب قطعة بقطعة. حقيبة أدوات نظافة معلّقة مقاومة للماء — قطعة وحدة ؛ كلابات لاصقة للحيط (20 قطعة) — مجموعة من 20 كلابة (فرضية تركيب) ؛ طقم من 5 فرشات تنظيف — طقم من 5 فرشات (فرضية تركيب) ؛ 10 مناديل ميكروفيبر — مجموعة من 10 مناديل (فرضية تركيب). الكميات المكتوب عليها «تتأكّد» تتثبّت بعد عرض الثمن."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment se passe le paiement ?",
+        "ar": "كيفاش الدفع ؟"
+      },
+      "r": {
+        "fr": "Vous payez une avance de 20 % sur les produits (11,98 DT) en ligne ; le reste des produits (47,92 DT) et la livraison se règlent au livreur. La commande n'est confirmée qu'après vérification serveur ; un simple retour depuis le site de paiement ne suffit pas.",
+        "ar": "تخلّص عربون 20٪ من ثمن المنتوجات (11,98 د.ت) أونلاين ؛ والباقي (47,92 د.ت) ومعلوم التوصيل للموزّع. الطلبية ما تتأكّدش كان بعد التحقق من طرف الخادم ؛ الرجوع من موقع الدفع وحدو ما يكفيش."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les frais de livraison sont-ils inclus ?",
+        "ar": "معلوم التوصيل داخل في الثمن ؟"
+      },
+      "r": {
+        "fr": "Non. Ils sont calculés selon votre zone et affichés séparément avant la commande.",
+        "ar": "لا. يتحسب حسب منطقتك ويظهر مفصّل قبل الطلب."
+      }
+    },
+    {
+      "q": {
+        "fr": "Quel est le délai de livraison ?",
+        "ar": "قدّاش وقت التوصيل ؟"
+      },
+      "r": {
+        "fr": "Le délai n'est pas encore confirmé : il dépendra du stock et du transporteur. Il sera indiqué ici avant toute vente.",
+        "ar": "الوقت مازال ما تأكّدش: يتعلّق بالستوك وشركة التوصيل. يتكتب هنا قبل أي بيع."
+      }
+    },
+    {
+      "q": {
+        "fr": "Puis-je retourner le pack ?",
+        "ar": "نجّم نرجّع الباك ؟"
+      },
+      "r": {
+        "fr": "Les conditions de retour sont en cours de validation commerciale et juridique ; elles seront publiées ici.",
+        "ar": "شروط الرجوع تحت المراجعة التجارية والقانونية ؛ تتنشر هنا."
+      }
+    },
+    {
+      "q": {
+        "fr": "Que faire si un article manque ou est abîmé ?",
+        "ar": "شنوّة نعمل كان قطعة ناقصة ولا مضرورة ؟"
+      },
+      "r": {
+        "fr": "Prenez des photos à la réception et contactez-nous rapidement ; nous proposerons une solution selon la politique validée.",
+        "ar": "صوّر عند الاستلام واتصل بينا بسرعة ؛ نقترحو حلّ حسب السياسة المصادق عليها."
+      }
+    }
+  ],
+  "guide": {
+    "statut": "À VÉRIFIER",
+    "note_fr": "État : À VÉRIFIER — consignes génériques déduites du type d'article ; à confirmer avec les notices des fabricants (aucune notice n'a encore été lue).",
+    "note_ar": "الحالة : للمراجعة — إرشادات عامة حسب نوع القطعة ؛ لازم تتأكّد من إرشادات المصنّع (مازال ما تقراو حتى إرشادات).",
+    "montage": {
+      "fr": "Aucun montage n'est prévu pour ce pack. Si la notice d'un article indique un assemblage, suivez-la (information à confirmer).",
+      "ar": "الباك هذا ما فيهش تركيب. كان إرشادات قطعة تقول بتركيب، اتبعها (تتأكّد)."
+    },
+    "conseils": {
+      "fr": "Lisez la notice si elle est fournie ; testez chaque article avant le premier vrai usage ; rangez-le après usage.",
+      "ar": "اقرا الإرشادات كان موجودة ؛ جرّب كل قطعة قبل أول استعمال حقيقي ؛ رتّبها بعد الاستعمال."
+    },
+    "conservation": {
+      "fr": "Conserver au sec, à l'abri de la chaleur et du soleil direct, hors de portée des enfants.",
+      "ar": "يتحفظ في بلاصة ناشفة، بعيد عن الحرارة والشمس المباشرة وبعيد عن الأطفال."
+    },
+    "erreurs": {
+      "fr": "Ne pas respecter la charge maximale ; chauffer ou laver à la machine un article sans vérifier la notice ; utiliser un article abîmé.",
+      "ar": "تعدّي الحمولة القصوى ؛ التسخين ولا الغسيل في الآلة من غير ما تشوف الإرشادات ؛ استعمال قطعة مضرورة."
+    },
+    "depannage": {
+      "fr": "Si un article semble défectueux ou manquant à la réception : ne l'utilisez pas, prenez des photos de l'article et du colis et contactez Easy2Buy. Les conditions de retour sont en cours de validation.",
+      "ar": "كان قطعة فيها عيب ولا ناقصة عند الاستلام : ما تستعملهاش، صوّر القطعة والطرد واتصل بـ Easy2Buy. شروط الرجوع تحت المراجعة."
+    },
+    "articles": [
+      {
+        "ref": "R20",
+        "nom": {
+          "fr": "Trousse de toilette suspendue imperméable",
+          "ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء"
+        },
+        "fonction": {
+          "fr": "Ranger les articles de toilette et les suspendre.",
+          "ar": "ترتيب أدوات النظافة وتعليقها."
+        },
+        "etapes": {
+          "fr": [
+            "Accrocher à un crochet adapté.",
+            "Ranger les articles en évitant les fuites de flacons ouverts."
+          ],
+          "ar": [
+            "تعليقها في كلابة مناسبة.",
+            "ترتيب الأدوات وتفادي تسرّب القوارير المفتوحة."
+          ]
+        },
+        "entretien": {
+          "fr": "Essuyer l'intérieur et laisser sécher ouverte.",
+          "ar": "مسح الداخل وتخليها تنشف مفتوحة."
+        },
+        "precautions": {
+          "fr": "« Imperméable » à vérifier sur l'échantillon ; fermeture éclair et crochet à tester ; charge maximale à confirmer.",
+          "ar": "«مقاومة للماء» لازم تتأكّد على العيّنة ؛ السوسيتة والكلابة تتجرّب ؛ الحمولة القصوى تتأكّد."
+        }
+      },
+      {
+        "ref": "R09",
+        "nom": {
+          "fr": "Crochets adhésifs muraux (lot de 20)",
+          "ar": "كلابات لاصقة للحيط (20 قطعة)"
+        },
+        "fonction": {
+          "fr": "Suspendre des objets légers sans percer.",
+          "ar": "تعليق حوايج خفيفة بلا ثقب."
+        },
+        "etapes": {
+          "fr": [
+            "Nettoyer et sécher la surface.",
+            "Appuyer fermement selon le temps indiqué par la notice.",
+            "Attendre avant d'accrocher (délai à confirmer par la notice)."
+          ],
+          "ar": [
+            "تنظيف وتنشيف السطح.",
+            "الضغط بقوّة حسب المدّة إلي تقولها الإرشادات.",
+            "الانتظار قبل التعليق (المدّة حسب الإرشادات)."
+          ]
+        },
+        "entretien": {
+          "fr": "Ne pas dépasser la charge maximale indiquée par le fabricant.",
+          "ar": "ما تتعدّاش الحمولة القصوى إلي كتبها المصنّع."
+        },
+        "precautions": {
+          "fr": "L'adhésif tient mal sur murs poreux, humides ou peints récemment : cause fréquente de retours. Charge maximale à confirmer.",
+          "ar": "اللصق ما يمسكش مليح على حيط مسامي ولا رطب ولا مدهون جديد ؛ الحمولة القصوى تتأكّد."
+        }
+      },
+      {
+        "ref": "R07",
+        "nom": {
+          "fr": "Kit de 5 brosses de nettoyage",
+          "ar": "طقم من 5 فرشات تنظيف"
+        },
+        "fonction": {
+          "fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+          "ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا."
+        },
+        "etapes": {
+          "fr": [
+            "Choisir la brosse adaptée à la zone.",
+            "Tester sur une petite surface cachée avant usage.",
+            "Rincer après chaque utilisation."
+          ],
+          "ar": [
+            "نختارو الفرشاة المناسبة للمكان.",
+            "نجرّبو على بلاصة صغيرة مخبّية قبل الاستعمال.",
+            "نشطفو بعد كل استعمال."
+          ]
+        },
+        "entretien": {
+          "fr": "Rincer, secouer et laisser sécher à l'air.",
+          "ar": "شطف وهزّ وتخلّيها تنشف بالهواء."
+        },
+        "precautions": {
+          "fr": "Poils qui peuvent se détacher ; ne pas utiliser sur surfaces fragiles sans test.",
+          "ar": "الشعر ممكن يطيح ؛ ما تستعملهاش على أسطح هشّة بلا تجربة."
+        }
+      },
+      {
+        "ref": "R06",
+        "nom": {
+          "fr": "Lot de 10 chiffons microfibre",
+          "ar": "10 مناديل ميكروفيبر"
+        },
+        "fonction": {
+          "fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+          "ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة."
+        },
+        "etapes": {
+          "fr": [
+            "Laver avant le premier usage (à confirmer selon la notice).",
+            "Utiliser humide ou sec selon la surface.",
+            "Séparer un chiffon par type de surface."
+          ],
+          "ar": [
+            "غسل قبل أول استعمال (حسب إرشادات المصنّع).",
+            "استعمال رطب ولا ناشف حسب السطح.",
+            "قماشة لكل نوع سطح."
+          ]
+        },
+        "entretien": {
+          "fr": "Lavage en machine à basse température sans adoucissant (à confirmer selon la notice).",
+          "ar": "غسل في الآلة بدرجة حرارة منخفضة بلا مُلين (حسب إرشادات المصنّع)."
+        },
+        "precautions": {
+          "fr": "Pouvoir d'absorption variable selon le grammage : à vérifier sur l'échantillon.",
+          "ar": "الامتصاص يتبدّل حسب الوزن : يتأكّد على العيّنة."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "url": "/packs/salle-de-bain-rangee",
+    "titre": "Salle de bain Rangée : pack de 4 articles | Easy2Buy",
+    "description": "Libérez le plan, rangez la trousse. Pack de 4 articles à 59,90 DT. Avance de 20 % en ligne, solde à la livraison.",
+    "mots_cles_fr": [
+      "trousse de toilette suspendue",
+      "crochets adhésifs",
+      "rangement salle de bain",
+      "brosses nettoyage",
+      "chiffons microfibre"
+    ],
+    "mots_cles_ar": [
+      "حقيبة نظافة معلّقة",
+      "كلابات لاصقة",
+      "ترتيب بيت الماء",
+      "فرشات تنظيف",
+      "مناديل ميكروفيبر"
+    ]
+  },
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Salle de bain Rangée : 4 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك بيت الماء مرتّب : 4 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Salle de bain Rangée : Trousse de toilette suspendue imperméable, Crochets adhésifs muraux (lot de 20), Kit de 5 brosses de nettoyage, Lot de 10 chiffons microfibre.",
+      "alt_ar": "رسم توضيحي لمحتوى باك بيت الماء مرتّب : حقيبة أدوات نظافة معلّقة مقاومة للماء، كلابات لاصقة للحيط (20 قطعة)، طقم من 5 فرشات تنظيف، 10 مناديل ميكروفيبر.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Salle de bain Rangée : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك بيت الماء مرتّب : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Salle de bain Rangée.",
+      "alt_ar": "الفوائد الثلاثة لباك بيت الماء مرتّب.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1330,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Salle de bain Rangée : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك بيت الماء مرتّب : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Salle de bain Rangée en trois étapes.",
+      "alt_ar": "دليل استعمال باك بيت الماء مرتّب في ثلاث خطوات.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Salle de bain Rangée.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك بيت الماء مرتّب.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    }
+  ],
+  "videos": [],
+  "avertissement": "Aucune donnée de ce fichier n'est vérifiée auprès d'un fournisseur ; images = illustrations, pas des photos du produit."
+}

@@ -1,0 +1,47 @@
+{
+  "pack": "bureau-lumiere",
+  "regle": "La composition annoncée doit correspondre exactement à ce que le client reçoit.",
+  "articles": [
+    {
+      "ref": "R19",
+      "nom_fr": "Lampe LED USB flexible",
+      "nom_ar": "مصباح LED مرن بـ USB",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Éclairer un poste de travail via une prise USB.",
+      "fonction_ar": "إضاءة مكان الخدمة عبر منفذ USB.",
+      "contact_alimentaire": false,
+      "appareil_electrique": true
+    },
+    {
+      "ref": "R08",
+      "nom_fr": "Organisateur de tiroir modulable",
+      "nom_ar": "منظّم أدراج قابل للتركيب",
+      "quantite": null,
+      "quantite_fr": "1 set (nombre de modules à confirmer par devis)",
+      "quantite_ar": "طقم (عدد القطع يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Diviser un tiroir en compartiments pour retrouver ses affaires.",
+      "fonction_ar": "تقسيم الدرج لخانات باش تلقى حوايجك.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R18",
+      "nom_fr": "Kit papeterie (stylos, surligneurs, gommes)",
+      "nom_ar": "طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة)",
+      "quantite": null,
+      "quantite_fr": "1 kit (contenu exact à confirmer par devis)",
+      "quantite_ar": "طقم (المحتوى بالضبط يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Disposer du matériel d'écriture de base.",
+      "fonction_ar": "أدوات الكتابة الأساسية.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "nombre_de_references": 3,
+  "statut_composition": "BROUILLON (non figée avant devis)"
+}

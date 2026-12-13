@@ -1,0 +1,60 @@
+{
+  "pack": "lunch-et-sport",
+  "regle": "La composition annoncée doit correspondre exactement à ce que le client reçoit.",
+  "articles": [
+    {
+      "ref": "R16",
+      "nom_fr": "Lunch box bento 2 compartiments",
+      "nom_ar": "علبة غداء بنتو بخانتين",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 2 compartiments",
+      "quantite_ar": "قطعة وحدة بخانتين",
+      "incluse": true,
+      "fonction_fr": "Emporter un repas en séparant deux aliments.",
+      "fonction_ar": "نحمل غداء ونفرّق بين نوعين أكل.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R15",
+      "nom_fr": "Bouteille sport 750 ml",
+      "nom_ar": "قارورة رياضة 750 مل",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 750 ml",
+      "quantite_ar": "قطعة وحدة، 750 مل",
+      "incluse": true,
+      "fonction_fr": "Emporter de l'eau au sport, au travail ou en cours.",
+      "fonction_ar": "نحمل الماء للرياضة ولا الخدمة ولا القراية.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R03",
+      "nom_fr": "Pinces de scellage et sacs zip réutilisables",
+      "nom_ar": "ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال",
+      "quantite": null,
+      "quantite_fr": "1 lot (quantité exacte à confirmer par devis)",
+      "quantite_ar": "مجموعة (العدد بالضبط يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Fermer les paquets entamés et ranger de petites portions.",
+      "fonction_ar": "تسكير الأكياس المفتوحة وتخزين حصص صغيرة.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R14",
+      "nom_fr": "Bandes élastiques de résistance",
+      "nom_ar": "أحزمة مطاطية للمقاومة",
+      "quantite": 5,
+      "quantite_fr": "1 set de 5 bandes (hypothèse de composition)",
+      "quantite_ar": "طقم من 5 أحزمة (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Faire des exercices de renforcement avec différents niveaux de résistance.",
+      "fonction_ar": "تمارين تقوية بمستويات مقاومة مختلفة.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "nombre_de_references": 4,
+  "statut_composition": "BROUILLON (non figée avant devis)"
+}

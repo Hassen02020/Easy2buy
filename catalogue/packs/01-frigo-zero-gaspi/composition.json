@@ -1,0 +1,60 @@
+{
+  "pack": "frigo-zero-gaspi",
+  "regle": "La composition annoncée doit correspondre exactement à ce que le client reçoit.",
+  "articles": [
+    {
+      "ref": "R01",
+      "nom_fr": "Bacs de réfrigérateur empilables transparents",
+      "nom_ar": "علب ثلاجة شفافة قابلة للتراكب",
+      "quantite": 4,
+      "quantite_fr": "1 set de 4 bacs (hypothèse de composition)",
+      "quantite_ar": "طقم من 4 علب (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Séparer et ranger les aliments dans le réfrigérateur pour les voir d'un coup d'œil.",
+      "fonction_ar": "فرز الأكل وترتيبه في الثلاجة باش يتشاف مرّة وحدة.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R02",
+      "nom_fr": "Boîtes hermétiques alimentaires",
+      "nom_ar": "علب أكل محكمة الغلق",
+      "quantite": 5,
+      "quantite_fr": "1 set de 5 boîtes (hypothèse de composition)",
+      "quantite_ar": "طقم من 5 علب (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Conserver et transporter les aliments dans des boîtes fermées.",
+      "fonction_ar": "حفظ الأكل ونقله في علب مسكّرة.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R03",
+      "nom_fr": "Pinces de scellage et sacs zip réutilisables",
+      "nom_ar": "ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال",
+      "quantite": null,
+      "quantite_fr": "1 lot (quantité exacte à confirmer par devis)",
+      "quantite_ar": "مجموعة (العدد بالضبط يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Fermer les paquets entamés et ranger de petites portions.",
+      "fonction_ar": "تسكير الأكياس المفتوحة وتخزين حصص صغيرة.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R16",
+      "nom_fr": "Lunch box bento 2 compartiments",
+      "nom_ar": "علبة غداء بنتو بخانتين",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 2 compartiments",
+      "quantite_ar": "قطعة وحدة بخانتين",
+      "incluse": true,
+      "fonction_fr": "Emporter un repas en séparant deux aliments.",
+      "fonction_ar": "نحمل غداء ونفرّق بين نوعين أكل.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    }
+  ],
+  "nombre_de_references": 4,
+  "statut_composition": "BROUILLON (non figée avant devis)"
+}

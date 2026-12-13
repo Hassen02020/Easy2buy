@@ -1,0 +1,148 @@
+{
+  "regle": "Toutes les images sont des ILLUSTRATIONS de travail. Aucune photo réelle n'existe. Ne jamais les présenter comme photos du produit.",
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Frigo Zéro Gaspi : 4 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك ثلاجة منظّمة بلا تبذير : 4 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R01",
+        "R02",
+        "R03",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Frigo Zéro Gaspi : Bacs de réfrigérateur empilables transparents, Boîtes hermétiques alimentaires, Pinces de scellage et sacs zip réutilisables, Lunch box bento 2 compartiments.",
+      "alt_ar": "رسم توضيحي لمحتوى باك ثلاجة منظّمة بلا تبذير : علب ثلاجة شفافة قابلة للتراكب، علب أكل محكمة الغلق، ملاقط إغلاق وأكياس زيب قابلة لإعادة الاستعمال، علبة غداء بنتو بخانتين.",
+      "composition_visible": [
+        "R01",
+        "R02",
+        "R03",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Frigo Zéro Gaspi : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك ثلاجة منظّمة بلا تبذير : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R01",
+        "R02",
+        "R03",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Frigo Zéro Gaspi.",
+      "alt_ar": "الفوائد الثلاثة لباك ثلاجة منظّمة بلا تبذير.",
+      "composition_visible": [
+        "R01",
+        "R02",
+        "R03",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1330,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Frigo Zéro Gaspi : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك ثلاجة منظّمة بلا تبذير : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R01",
+        "R02",
+        "R03",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Frigo Zéro Gaspi en trois étapes.",
+      "alt_ar": "دليل استعمال باك ثلاجة منظّمة بلا تبذير في ثلاث خطوات.",
+      "composition_visible": [
+        "R01",
+        "R02",
+        "R03",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Frigo Zéro Gaspi.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك ثلاجة منظّمة بلا تبذير.",
+      "composition_visible": [
+        "R01",
+        "R02",
+        "R03",
+        "R16"
+      ]
+    }
+  ],
+  "non_produites": [
+    {
+      "role": "comparatif-economique",
+      "motif": "Aucune donnée vérifiée (prix concurrents et économies = estimations)."
+    }
+  ],
+  "photos_individuelles": [
+    {
+      "ref": "R01",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R02",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R03",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R16",
+      "statut": "A_PHOTOGRAPHIER"
+    }
+  ]
+}

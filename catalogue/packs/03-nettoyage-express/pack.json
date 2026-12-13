@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "slug": "nettoyage-express",
+  "numero": 3,
+  "dossier": "03-nettoyage-express",
+  "statut": "BLOQUÉ",
+  "motif_blocage": "Marge estimée sous 10 TND à un prix compétitif ; composition à enrichir après sourcing (non publiable).",
+  "statut_sections": {
+    "identite": "À VÉRIFIER",
+    "composition": "BROUILLON",
+    "rentabilite": "BLOQUÉ",
+    "images": "BROUILLON (illustrations)",
+    "videos": "BROUILLON (scripts)",
+    "guide": "À VÉRIFIER",
+    "seo": "À VÉRIFIER",
+    "logistique": "À RENSEIGNER"
+  },
+  "nom": {
+    "fr": "Nettoyage Express",
+    "ar": "تنظيف سريع"
+  },
+  "slogan": {
+    "fr": "Les bons outils pour un nettoyage plus simple.",
+    "ar": "الأدوات المناسبة لتنظيف أسهل."
+  },
+  "univers": "Maison, nettoyage et entretien",
+  "sous_categorie": "Chiffons et brosses",
+  "prix_millimes": 39900,
+  "avance_millimes": 7980,
+  "solde_produits_millimes": 31920,
+  "probleme": {
+    "fr": "Les recoins, joints et surfaces se nettoient mal sans outils adaptés.",
+    "ar": "الزوايا والجوانب والأسطح صعيب تتنظّف بلا أدوات مناسبة."
+  },
+  "public": {
+    "fr": "Familles et adultes.",
+    "ar": "العائلات والكبار."
+  },
+  "situations": {
+    "fr": [
+      "Nettoyage hebdomadaire de la cuisine.",
+      "Salle de bain et joints.",
+      "Essuyer vitres et surfaces."
+    ],
+    "ar": [
+      "تنظيف المطبخ كل أسبوع.",
+      "بيت الماء والجوانب.",
+      "مسح الزجاج والأسطح."
+    ]
+  },
+  "benefices": {
+    "fr": [
+      "Essuyer avec des chiffons réutilisables.",
+      "Atteindre les recoins avec des brosses adaptées.",
+      "Séparer les chiffons par usage."
+    ],
+    "ar": [
+      "المسح بمناديل قابلة لإعادة الاستعمال.",
+      "الوصول للزوايا بفرشات مناسبة.",
+      "قماشة لكل استعمال."
+    ]
+  },
+  "accroche": {
+    "fr": "Des recoins enfin accessibles.",
+    "ar": "الزوايا ولاو تتوصل."
+  },
+  "description_courte": {
+    "fr": "Les recoins, joints et surfaces se nettoient mal sans outils adaptés. Ce pack réunit 2 articles.",
+    "ar": "الزوايا والجوانب والأسطح صعيب تتنظّف بلا أدوات مناسبة. الباك هذا يجمع 2 قطع."
+  },
+  "composition": [
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "quantite": 10,
+      "quantite_fr": "1 lot de 10 chiffons (hypothèse de composition)",
+      "quantite_ar": "مجموعة من 10 مناديل (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R07",
+      "nom_fr": "Kit de 5 brosses de nettoyage",
+      "nom_ar": "طقم من 5 فرشات تنظيف",
+      "quantite": 5,
+      "quantite_fr": "1 kit de 5 brosses (hypothèse de composition)",
+      "quantite_ar": "طقم من 5 فرشات (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+      "fonction_ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "articles_specifications": [
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "precautions_fr": "Pouvoir d'absorption variable selon le grammage : à vérifier sur l'échantillon.",
+      "precautions_ar": "الامتصاص يتبدّل حسب الوزن : يتأكّد على العيّنة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R07",
+      "nom_fr": "Kit de 5 brosses de nettoyage",
+      "nom_ar": "طقم من 5 فرشات تنظيف",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+      "fonction_ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا.",
+      "precautions_fr": "Poils qui peuvent se détacher ; ne pas utiliser sur surfaces fragiles sans test.",
+      "precautions_ar": "الشعر ممكن يطيح ؛ ما تستعملهاش على أسطح هشّة بلا تجربة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "logistique": {
+    "colis": {
+      "poids_total_g": null,
+      "dimensions_mm": null,
+      "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+      "nombre_de_references": 2,
+      "nombre_de_pieces": 15,
+      "statut": "A_RENSEIGNER"
+    },
+    "disponibilite": {
+      "stock": 0,
+      "statut": "NON_VERIFIEE",
+      "note": "Aucun stock : rien n'a été acheté ni commandé."
+    },
+    "delai_preparation_jours": null,
+    "livraison": {
+      "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+      "delais_transporteur": null,
+      "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+    },
+    "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable).",
+    "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider)."
+  },
+  "faq": [
+    {
+      "q": {
+        "fr": "Que contient exactement le pack « Nettoyage Express » ?",
+        "ar": "شنوّة بالضبط في باك « تنظيف سريع » ؟"
+      },
+      "r": {
+        "fr": "Le contenu est listé article par article dans la composition. Lot de 10 chiffons microfibre — 1 lot de 10 chiffons (hypothèse de composition) ; Kit de 5 brosses de nettoyage — 1 kit de 5 brosses (hypothèse de composition). Les quantités marquées « à confirmer » seront figées après devis fournisseur.",
+        "ar": "المحتوى مكتوب قطعة بقطعة. 10 مناديل ميكروفيبر — مجموعة من 10 مناديل (فرضية تركيب) ؛ طقم من 5 فرشات تنظيف — طقم من 5 فرشات (فرضية تركيب). الكميات المكتوب عليها «تتأكّد» تتثبّت بعد عرض الثمن."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment se passe le paiement ?",
+        "ar": "كيفاش الدفع ؟"
+      },
+      "r": {
+        "fr": "Vous payez une avance de 20 % sur les produits (7,98 DT) en ligne ; le reste des produits (31,92 DT) et la livraison se règlent au livreur. La commande n'est confirmée qu'après vérification serveur ; un simple retour depuis le site de paiement ne suffit pas.",
+        "ar": "تخلّص عربون 20٪ من ثمن المنتوجات (7,98 د.ت) أونلاين ؛ والباقي (31,92 د.ت) ومعلوم التوصيل للموزّع. الطلبية ما تتأكّدش كان بعد التحقق من طرف الخادم ؛ الرجوع من موقع الدفع وحدو ما يكفيش."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les frais de livraison sont-ils inclus ?",
+        "ar": "معلوم التوصيل داخل في الثمن ؟"
+      },
+      "r": {
+        "fr": "Non. Ils sont calculés selon votre zone et affichés séparément avant la commande.",
+        "ar": "لا. يتحسب حسب منطقتك ويظهر مفصّل قبل الطلب."
+      }
+    },
+    {
+      "q": {
+        "fr": "Quel est le délai de livraison ?",
+        "ar": "قدّاش وقت التوصيل ؟"
+      },
+      "r": {
+        "fr": "Le délai n'est pas encore confirmé : il dépendra du stock et du transporteur. Il sera indiqué ici avant toute vente.",
+        "ar": "الوقت مازال ما تأكّدش: يتعلّق بالستوك وشركة التوصيل. يتكتب هنا قبل أي بيع."
+      }
+    },
+    {
+      "q": {
+        "fr": "Puis-je retourner le pack ?",
+        "ar": "نجّم نرجّع الباك ؟"
+      },
+      "r": {
+        "fr": "Les conditions de retour sont en cours de validation commerciale et juridique ; elles seront publiées ici.",
+        "ar": "شروط الرجوع تحت المراجعة التجارية والقانونية ؛ تتنشر هنا."
+      }
+    },
+    {
+      "q": {
+        "fr": "Que faire si un article manque ou est abîmé ?",
+        "ar": "شنوّة نعمل كان قطعة ناقصة ولا مضرورة ؟"
+      },
+      "r": {
+        "fr": "Prenez des photos à la réception et contactez-nous rapidement ; nous proposerons une solution selon la politique validée.",
+        "ar": "صوّر عند الاستلام واتصل بينا بسرعة ؛ نقترحو حلّ حسب السياسة المصادق عليها."
+      }
+    }
+  ],
+  "guide": {
+    "statut": "À VÉRIFIER",
+    "note_fr": "État : À VÉRIFIER — consignes génériques déduites du type d'article ; à confirmer avec les notices des fabricants (aucune notice n'a encore été lue).",
+    "note_ar": "الحالة : للمراجعة — إرشادات عامة حسب نوع القطعة ؛ لازم تتأكّد من إرشادات المصنّع (مازال ما تقراو حتى إرشادات).",
+    "montage": {
+      "fr": "Aucun montage n'est prévu pour ce pack. Si la notice d'un article indique un assemblage, suivez-la (information à confirmer).",
+      "ar": "الباك هذا ما فيهش تركيب. كان إرشادات قطعة تقول بتركيب، اتبعها (تتأكّد)."
+    },
+    "conseils": {
+      "fr": "Lisez la notice si elle est fournie ; testez chaque article avant le premier vrai usage ; rangez-le après usage.",
+      "ar": "اقرا الإرشادات كان موجودة ؛ جرّب كل قطعة قبل أول استعمال حقيقي ؛ رتّبها بعد الاستعمال."
+    },
+    "conservation": {
+      "fr": "Conserver au sec, à l'abri de la chaleur et du soleil direct, hors de portée des enfants.",
+      "ar": "يتحفظ في بلاصة ناشفة، بعيد عن الحرارة والشمس المباشرة وبعيد عن الأطفال."
+    },
+    "erreurs": {
+      "fr": "Ne pas respecter la charge maximale ; chauffer ou laver à la machine un article sans vérifier la notice ; utiliser un article abîmé.",
+      "ar": "تعدّي الحمولة القصوى ؛ التسخين ولا الغسيل في الآلة من غير ما تشوف الإرشادات ؛ استعمال قطعة مضرورة."
+    },
+    "depannage": {
+      "fr": "Si un article semble défectueux ou manquant à la réception : ne l'utilisez pas, prenez des photos de l'article et du colis et contactez Easy2Buy. Les conditions de retour sont en cours de validation.",
+      "ar": "كان قطعة فيها عيب ولا ناقصة عند الاستلام : ما تستعملهاش، صوّر القطعة والطرد واتصل بـ Easy2Buy. شروط الرجوع تحت المراجعة."
+    },
+    "articles": [
+      {
+        "ref": "R06",
+        "nom": {
+          "fr": "Lot de 10 chiffons microfibre",
+          "ar": "10 مناديل ميكروفيبر"
+        },
+        "fonction": {
+          "fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+          "ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة."
+        },
+        "etapes": {
+          "fr": [
+            "Laver avant le premier usage (à confirmer selon la notice).",
+            "Utiliser humide ou sec selon la surface.",
+            "Séparer un chiffon par type de surface."
+          ],
+          "ar": [
+            "غسل قبل أول استعمال (حسب إرشادات المصنّع).",
+            "استعمال رطب ولا ناشف حسب السطح.",
+            "قماشة لكل نوع سطح."
+          ]
+        },
+        "entretien": {
+          "fr": "Lavage en machine à basse température sans adoucissant (à confirmer selon la notice).",
+          "ar": "غسل في الآلة بدرجة حرارة منخفضة بلا مُلين (حسب إرشادات المصنّع)."
+        },
+        "precautions": {
+          "fr": "Pouvoir d'absorption variable selon le grammage : à vérifier sur l'échantillon.",
+          "ar": "الامتصاص يتبدّل حسب الوزن : يتأكّد على العيّنة."
+        }
+      },
+      {
+        "ref": "R07",
+        "nom": {
+          "fr": "Kit de 5 brosses de nettoyage",
+          "ar": "طقم من 5 فرشات تنظيف"
+        },
+        "fonction": {
+          "fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+          "ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا."
+        },
+        "etapes": {
+          "fr": [
+            "Choisir la brosse adaptée à la zone.",
+            "Tester sur une petite surface cachée avant usage.",
+            "Rincer après chaque utilisation."
+          ],
+          "ar": [
+            "نختارو الفرشاة المناسبة للمكان.",
+            "نجرّبو على بلاصة صغيرة مخبّية قبل الاستعمال.",
+            "نشطفو بعد كل استعمال."
+          ]
+        },
+        "entretien": {
+          "fr": "Rincer, secouer et laisser sécher à l'air.",
+          "ar": "شطف وهزّ وتخلّيها تنشف بالهواء."
+        },
+        "precautions": {
+          "fr": "Poils qui peuvent se détacher ; ne pas utiliser sur surfaces fragiles sans test.",
+          "ar": "الشعر ممكن يطيح ؛ ما تستعملهاش على أسطح هشّة بلا تجربة."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "url": "/packs/nettoyage-express",
+    "titre": "Nettoyage Express : pack de 2 articles | Easy2Buy",
+    "description": "Les bons outils pour un nettoyage plus simple. Pack de 2 articles à 39,90 DT. Avance de 20 % en ligne, solde à la livraison.",
+    "mots_cles_fr": [
+      "chiffons microfibre",
+      "brosses nettoyage",
+      "kit nettoyage maison",
+      "nettoyage joints",
+      "entretien maison"
+    ],
+    "mots_cles_ar": [
+      "مناديل ميكروفيبر",
+      "فرشات تنظيف",
+      "طقم تنظيف للدار",
+      "تنظيف الجوانب",
+      "تنظيف الدار"
+    ]
+  },
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Nettoyage Express : 2 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك تنظيف سريع : 2 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Nettoyage Express : Lot de 10 chiffons microfibre, Kit de 5 brosses de nettoyage.",
+      "alt_ar": "رسم توضيحي لمحتوى باك تنظيف سريع : 10 مناديل ميكروفيبر، طقم من 5 فرشات تنظيف.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Nettoyage Express : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك تنظيف سريع : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Nettoyage Express.",
+      "alt_ar": "الفوائد الثلاثة لباك تنظيف سريع.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 900,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Nettoyage Express : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك تنظيف سريع : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Nettoyage Express en trois étapes.",
+      "alt_ar": "دليل استعمال باك تنظيف سريع في ثلاث خطوات.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Nettoyage Express.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك تنظيف سريع.",
+      "composition_visible": [
+        "R06",
+        "R07"
+      ]
+    }
+  ],
+  "videos": [],
+  "avertissement": "Aucune donnée de ce fichier n'est vérifiée auprès d'un fournisseur ; images = illustrations, pas des photos du produit."
+}

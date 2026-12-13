@@ -1,0 +1,60 @@
+{
+  "pack": "salle-de-bain-rangee",
+  "regle": "La composition annoncée doit correspondre exactement à ce que le client reçoit.",
+  "articles": [
+    {
+      "ref": "R20",
+      "nom_fr": "Trousse de toilette suspendue imperméable",
+      "nom_ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Ranger les articles de toilette et les suspendre.",
+      "fonction_ar": "ترتيب أدوات النظافة وتعليقها.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R09",
+      "nom_fr": "Crochets adhésifs muraux (lot de 20)",
+      "nom_ar": "كلابات لاصقة للحيط (20 قطعة)",
+      "quantite": 20,
+      "quantite_fr": "1 lot de 20 crochets (hypothèse de composition)",
+      "quantite_ar": "مجموعة من 20 كلابة (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Suspendre des objets légers sans percer.",
+      "fonction_ar": "تعليق حوايج خفيفة بلا ثقب.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R07",
+      "nom_fr": "Kit de 5 brosses de nettoyage",
+      "nom_ar": "طقم من 5 فرشات تنظيف",
+      "quantite": 5,
+      "quantite_fr": "1 kit de 5 brosses (hypothèse de composition)",
+      "quantite_ar": "طقم من 5 فرشات (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Frotter les zones difficiles : joints, robinets, recoins.",
+      "fonction_ar": "تفريك الأماكن الصعيبة: الجوانب والروبينيات والزوايا.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "quantite": 10,
+      "quantite_fr": "1 lot de 10 chiffons (hypothèse de composition)",
+      "quantite_ar": "مجموعة من 10 مناديل (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "nombre_de_references": 4,
+  "statut_composition": "BROUILLON (non figée avant devis)"
+}

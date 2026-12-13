@@ -1,0 +1,137 @@
+{
+  "regle": "Toutes les images sont des ILLUSTRATIONS de travail. Aucune photo réelle n'existe. Ne jamais les présenter comme photos du produit.",
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1249,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Tiroirs & Placards Rangés : 3 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك أدراج وخزانات مرتّبة : 3 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Tiroirs & Placards Rangés : Organisateur de tiroir modulable, Crochets adhésifs muraux (lot de 20), Packing cubes (set de 4).",
+      "alt_ar": "رسم توضيحي لمحتوى باك أدراج وخزانات مرتّبة : منظّم أدراج قابل للتركيب، كلابات لاصقة للحيط (20 قطعة)، أكياس ترتيب الحقيبة (طقم من 4).",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Tiroirs & Placards Rangés : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك أدراج وخزانات مرتّبة : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Tiroirs & Placards Rangés.",
+      "alt_ar": "الفوائد الثلاثة لباك أدراج وخزانات مرتّبة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1115,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Tiroirs & Placards Rangés : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك أدراج وخزانات مرتّبة : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Tiroirs & Placards Rangés en trois étapes.",
+      "alt_ar": "دليل استعمال باك أدراج وخزانات مرتّبة في ثلاث خطوات.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Tiroirs & Placards Rangés.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك أدراج وخزانات مرتّبة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    }
+  ],
+  "non_produites": [
+    {
+      "role": "comparatif-economique",
+      "motif": "Aucune donnée vérifiée (prix concurrents et économies = estimations)."
+    }
+  ],
+  "photos_individuelles": [
+    {
+      "ref": "R08",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R09",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R17",
+      "statut": "A_PHOTOGRAPHIER"
+    }
+  ]
+}

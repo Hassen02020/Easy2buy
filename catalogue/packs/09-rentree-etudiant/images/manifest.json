@@ -1,0 +1,148 @@
+{
+  "regle": "Toutes les images sont des ILLUSTRATIONS de travail. Aucune photo réelle n'existe. Ne jamais les présenter comme photos du produit.",
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Rentrée Étudiant : 4 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك العودة المدرسية للطالب : 4 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R18",
+        "R19",
+        "R15",
+        "R02"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Rentrée Étudiant : Kit papeterie (stylos, surligneurs, gommes), Lampe LED USB flexible, Bouteille sport 750 ml, Boîtes hermétiques alimentaires.",
+      "alt_ar": "رسم توضيحي لمحتوى باك العودة المدرسية للطالب : طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة)، مصباح LED مرن بـ USB، قارورة رياضة 750 مل، علب أكل محكمة الغلق.",
+      "composition_visible": [
+        "R18",
+        "R19",
+        "R15",
+        "R02"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Rentrée Étudiant : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك العودة المدرسية للطالب : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R18",
+        "R19",
+        "R15",
+        "R02"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Rentrée Étudiant.",
+      "alt_ar": "الفوائد الثلاثة لباك العودة المدرسية للطالب.",
+      "composition_visible": [
+        "R18",
+        "R19",
+        "R15",
+        "R02"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1330,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Rentrée Étudiant : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك العودة المدرسية للطالب : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R18",
+        "R19",
+        "R15",
+        "R02"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Rentrée Étudiant en trois étapes.",
+      "alt_ar": "دليل استعمال باك العودة المدرسية للطالب في ثلاث خطوات.",
+      "composition_visible": [
+        "R18",
+        "R19",
+        "R15",
+        "R02"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Rentrée Étudiant.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك العودة المدرسية للطالب.",
+      "composition_visible": [
+        "R18",
+        "R19",
+        "R15",
+        "R02"
+      ]
+    }
+  ],
+  "non_produites": [
+    {
+      "role": "comparatif-economique",
+      "motif": "Aucune donnée vérifiée (prix concurrents et économies = estimations)."
+    }
+  ],
+  "photos_individuelles": [
+    {
+      "ref": "R18",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R19",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R15",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R02",
+      "statut": "A_PHOTOGRAPHIER"
+    }
+  ]
+}

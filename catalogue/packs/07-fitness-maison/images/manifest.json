@@ -1,0 +1,148 @@
+{
+  "regle": "Toutes les images sont des ILLUSTRATIONS de travail. Aucune photo réelle n'existe. Ne jamais les présenter comme photos du produit.",
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Fitness Maison : 4 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك رياضة في الدار : 4 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R14",
+        "R05",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Fitness Maison : Bandes élastiques de résistance, Corde à sauter réglable, Bouteille sport 750 ml, Lunch box bento 2 compartiments.",
+      "alt_ar": "رسم توضيحي لمحتوى باك رياضة في الدار : أحزمة مطاطية للمقاومة، حبل نط قابل للتعديل، قارورة رياضة 750 مل، علبة غداء بنتو بخانتين.",
+      "composition_visible": [
+        "R14",
+        "R05",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Fitness Maison : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك رياضة في الدار : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R14",
+        "R05",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Fitness Maison.",
+      "alt_ar": "الفوائد الثلاثة لباك رياضة في الدار.",
+      "composition_visible": [
+        "R14",
+        "R05",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1330,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Fitness Maison : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك رياضة في الدار : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R14",
+        "R05",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Fitness Maison en trois étapes.",
+      "alt_ar": "دليل استعمال باك رياضة في الدار في ثلاث خطوات.",
+      "composition_visible": [
+        "R14",
+        "R05",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Fitness Maison.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك رياضة في الدار.",
+      "composition_visible": [
+        "R14",
+        "R05",
+        "R15",
+        "R16"
+      ]
+    }
+  ],
+  "non_produites": [
+    {
+      "role": "comparatif-economique",
+      "motif": "Aucune donnée vérifiée (prix concurrents et économies = estimations)."
+    }
+  ],
+  "photos_individuelles": [
+    {
+      "ref": "R14",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R05",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R15",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R16",
+      "statut": "A_PHOTOGRAPHIER"
+    }
+  ]
+}

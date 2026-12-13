@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "slug": "voyage-malin",
+  "numero": 8,
+  "dossier": "08-voyage-malin",
+  "statut": "À VÉRIFIER",
+  "motif_blocage": null,
+  "statut_sections": {
+    "identite": "À VÉRIFIER",
+    "composition": "BROUILLON",
+    "rentabilite": "SEUIL ATTEINT SOUS HYPOTHÈSES (non vérifié)",
+    "images": "BROUILLON (illustrations)",
+    "videos": "BROUILLON (scripts)",
+    "guide": "À VÉRIFIER",
+    "seo": "À VÉRIFIER",
+    "logistique": "À RENSEIGNER"
+  },
+  "nom": {
+    "fr": "Voyage Malin",
+    "ar": "سفر ذكي"
+  },
+  "slogan": {
+    "fr": "Une valise organisée, l'essentiel sous la main.",
+    "ar": "فاليزة مرتّبة والأساسيات في يدك."
+  },
+  "univers": "Voyage, vacances et déplacements",
+  "sous_categorie": "Organisation de valise",
+  "prix_millimes": 59900,
+  "avance_millimes": 11980,
+  "solde_produits_millimes": 47920,
+  "probleme": {
+    "fr": "Valise en désordre, trousse de toilette qui fuit, câble introuvable.",
+    "ar": "فاليزة مخلّطة، حقيبة نظافة تسرّب، كابل ما نلقاوهش."
+  },
+  "public": {
+    "fr": "Jeunes adultes et familles.",
+    "ar": "الشباب والعائلات."
+  },
+  "situations": {
+    "fr": [
+      "Week-end ou vacances.",
+      "Séjour chez la famille.",
+      "Déplacement professionnel."
+    ],
+    "ar": [
+      "الويكند ولا العطلة.",
+      "زيارة عند العايلة.",
+      "سفر خدمة."
+    ]
+  },
+  "benefices": {
+    "fr": [
+      "Vêtements séparés par catégorie.",
+      "Trousse de toilette suspendue.",
+      "Câble USB-C pour la recharge."
+    ],
+    "ar": [
+      "حوايج مفرّقة حسب النوع.",
+      "حقيبة نظافة معلّقة.",
+      "كابل USB-C للشحن."
+    ]
+  },
+  "accroche": {
+    "fr": "Faire sa valise sans stress.",
+    "ar": "حضّر فاليزتك بلا ستريس."
+  },
+  "description_courte": {
+    "fr": "Valise en désordre, trousse de toilette qui fuit, câble introuvable. Ce pack réunit 3 articles.",
+    "ar": "فاليزة مخلّطة، حقيبة نظافة تسرّب، كابل ما نلقاوهش. الباك هذا يجمع 3 قطع."
+  },
+  "composition": [
+    {
+      "ref": "R17",
+      "nom_fr": "Packing cubes (set de 4)",
+      "nom_ar": "أكياس ترتيب الحقيبة (طقم من 4)",
+      "quantite": 4,
+      "quantite_fr": "1 set de 4 cubes (hypothèse de composition)",
+      "quantite_ar": "طقم من 4 قطع (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Séparer et compresser légèrement les vêtements dans une valise.",
+      "fonction_ar": "تفريق الحوايج في الفاليزة وترتيبها.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R20",
+      "nom_fr": "Trousse de toilette suspendue imperméable",
+      "nom_ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Ranger les articles de toilette et les suspendre.",
+      "fonction_ar": "ترتيب أدوات النظافة وتعليقها.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R12",
+      "nom_fr": "Câble USB-C tressé 1 m",
+      "nom_ar": "كابل USB-C مجدول 1 متر",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 1 m",
+      "quantite_ar": "قطعة وحدة، 1 متر",
+      "incluse": true,
+      "fonction_fr": "Charger ou connecter un appareil USB-C.",
+      "fonction_ar": "شحن ولا توصيل جهاز USB-C.",
+      "contact_alimentaire": false,
+      "appareil_electrique": true
+    }
+  ],
+  "articles_specifications": [
+    {
+      "ref": "R17",
+      "nom_fr": "Packing cubes (set de 4)",
+      "nom_ar": "أكياس ترتيب الحقيبة (طقم من 4)",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Séparer et compresser légèrement les vêtements dans une valise.",
+      "fonction_ar": "تفريق الحوايج في الفاليزة وترتيبها.",
+      "precautions_fr": "Fermetures éclair et coutures : défaut le plus fréquent à contrôler ; ne pas surcharger.",
+      "precautions_ar": "السوسيتة والخياطة : أكثر عيب، تتراقب ؛ ما نعبّيوش بزيادة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R20",
+      "nom_fr": "Trousse de toilette suspendue imperméable",
+      "nom_ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Ranger les articles de toilette et les suspendre.",
+      "fonction_ar": "ترتيب أدوات النظافة وتعليقها.",
+      "precautions_fr": "« Imperméable » à vérifier sur l'échantillon ; fermeture éclair et crochet à tester ; charge maximale à confirmer.",
+      "precautions_ar": "«مقاومة للماء» لازم تتأكّد على العيّنة ؛ السوسيتة والكلابة تتجرّب ؛ الحمولة القصوى تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R12",
+      "nom_fr": "Câble USB-C tressé 1 m",
+      "nom_ar": "كابل USB-C مجدول 1 متر",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Charger ou connecter un appareil USB-C.",
+      "fonction_ar": "شحن ولا توصيل جهاز USB-C.",
+      "precautions_fr": "APPAREIL ÉLECTRIQUE : conformité à prouver ; puissance de charge et débit de données réels à vérifier.",
+      "precautions_ar": "جهاز كهربائي: المطابقة لازم تتثبّت ؛ قدرة الشحن الحقيقية تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "logistique": {
+    "colis": {
+      "poids_total_g": null,
+      "dimensions_mm": null,
+      "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+      "nombre_de_references": 3,
+      "nombre_de_pieces": 6,
+      "statut": "A_RENSEIGNER"
+    },
+    "disponibilite": {
+      "stock": 0,
+      "statut": "NON_VERIFIEE",
+      "note": "Aucun stock : rien n'a été acheté ni commandé."
+    },
+    "delai_preparation_jours": null,
+    "livraison": {
+      "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+      "delais_transporteur": null,
+      "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+    },
+    "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable).",
+    "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider)."
+  },
+  "faq": [
+    {
+      "q": {
+        "fr": "Que contient exactement le pack « Voyage Malin » ?",
+        "ar": "شنوّة بالضبط في باك « سفر ذكي » ؟"
+      },
+      "r": {
+        "fr": "Le contenu est listé article par article dans la composition. Packing cubes (set de 4) — 1 set de 4 cubes (hypothèse de composition) ; Trousse de toilette suspendue imperméable — 1 pièce ; Câble USB-C tressé 1 m — 1 pièce, 1 m. Les quantités marquées « à confirmer » seront figées après devis fournisseur.",
+        "ar": "المحتوى مكتوب قطعة بقطعة. أكياس ترتيب الحقيبة (طقم من 4) — طقم من 4 قطع (فرضية تركيب) ؛ حقيبة أدوات نظافة معلّقة مقاومة للماء — قطعة وحدة ؛ كابل USB-C مجدول 1 متر — قطعة وحدة، 1 متر. الكميات المكتوب عليها «تتأكّد» تتثبّت بعد عرض الثمن."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment se passe le paiement ?",
+        "ar": "كيفاش الدفع ؟"
+      },
+      "r": {
+        "fr": "Vous payez une avance de 20 % sur les produits (11,98 DT) en ligne ; le reste des produits (47,92 DT) et la livraison se règlent au livreur. La commande n'est confirmée qu'après vérification serveur ; un simple retour depuis le site de paiement ne suffit pas.",
+        "ar": "تخلّص عربون 20٪ من ثمن المنتوجات (11,98 د.ت) أونلاين ؛ والباقي (47,92 د.ت) ومعلوم التوصيل للموزّع. الطلبية ما تتأكّدش كان بعد التحقق من طرف الخادم ؛ الرجوع من موقع الدفع وحدو ما يكفيش."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les frais de livraison sont-ils inclus ?",
+        "ar": "معلوم التوصيل داخل في الثمن ؟"
+      },
+      "r": {
+        "fr": "Non. Ils sont calculés selon votre zone et affichés séparément avant la commande.",
+        "ar": "لا. يتحسب حسب منطقتك ويظهر مفصّل قبل الطلب."
+      }
+    },
+    {
+      "q": {
+        "fr": "Quel est le délai de livraison ?",
+        "ar": "قدّاش وقت التوصيل ؟"
+      },
+      "r": {
+        "fr": "Le délai n'est pas encore confirmé : il dépendra du stock et du transporteur. Il sera indiqué ici avant toute vente.",
+        "ar": "الوقت مازال ما تأكّدش: يتعلّق بالستوك وشركة التوصيل. يتكتب هنا قبل أي بيع."
+      }
+    },
+    {
+      "q": {
+        "fr": "Puis-je retourner le pack ?",
+        "ar": "نجّم نرجّع الباك ؟"
+      },
+      "r": {
+        "fr": "Les conditions de retour sont en cours de validation commerciale et juridique ; elles seront publiées ici.",
+        "ar": "شروط الرجوع تحت المراجعة التجارية والقانونية ؛ تتنشر هنا."
+      }
+    },
+    {
+      "q": {
+        "fr": "Que faire si un article manque ou est abîmé ?",
+        "ar": "شنوّة نعمل كان قطعة ناقصة ولا مضرورة ؟"
+      },
+      "r": {
+        "fr": "Prenez des photos à la réception et contactez-nous rapidement ; nous proposerons une solution selon la politique validée.",
+        "ar": "صوّر عند الاستلام واتصل بينا بسرعة ؛ نقترحو حلّ حسب السياسة المصادق عليها."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les articles électriques sont-ils conformes ?",
+        "ar": "الأجهزة الكهربائية مطابقة ؟"
+      },
+      "r": {
+        "fr": "La conformité CE/RoHS doit être prouvée avant toute vente ; tant qu'elle ne l'est pas, le pack n'est pas commercialisé.",
+        "ar": "لازم نثبّتو شهادة CE/RoHS قبل أي بيع ؛ وقبل ذلك الباك ما يتباعش."
+      }
+    }
+  ],
+  "guide": {
+    "statut": "À VÉRIFIER",
+    "note_fr": "État : À VÉRIFIER — consignes génériques déduites du type d'article ; à confirmer avec les notices des fabricants (aucune notice n'a encore été lue).",
+    "note_ar": "الحالة : للمراجعة — إرشادات عامة حسب نوع القطعة ؛ لازم تتأكّد من إرشادات المصنّع (مازال ما تقراو حتى إرشادات).",
+    "montage": {
+      "fr": "Aucun montage n'est prévu pour ce pack. Si la notice d'un article indique un assemblage, suivez-la (information à confirmer).",
+      "ar": "الباك هذا ما فيهش تركيب. كان إرشادات قطعة تقول بتركيب، اتبعها (تتأكّد)."
+    },
+    "conseils": {
+      "fr": "Lisez la notice si elle est fournie ; testez chaque article avant le premier vrai usage ; rangez-le après usage.",
+      "ar": "اقرا الإرشادات كان موجودة ؛ جرّب كل قطعة قبل أول استعمال حقيقي ؛ رتّبها بعد الاستعمال."
+    },
+    "conservation": {
+      "fr": "Conserver au sec, à l'abri de la chaleur et du soleil direct, hors de portée des enfants.",
+      "ar": "يتحفظ في بلاصة ناشفة، بعيد عن الحرارة والشمس المباشرة وبعيد عن الأطفال."
+    },
+    "erreurs": {
+      "fr": "Ne pas respecter la charge maximale ; chauffer ou laver à la machine un article sans vérifier la notice ; utiliser un article abîmé.",
+      "ar": "تعدّي الحمولة القصوى ؛ التسخين ولا الغسيل في الآلة من غير ما تشوف الإرشادات ؛ استعمال قطعة مضرورة."
+    },
+    "depannage": {
+      "fr": "Si un article semble défectueux ou manquant à la réception : ne l'utilisez pas, prenez des photos de l'article et du colis et contactez Easy2Buy. Les conditions de retour sont en cours de validation.",
+      "ar": "كان قطعة فيها عيب ولا ناقصة عند الاستلام : ما تستعملهاش، صوّر القطعة والطرد واتصل بـ Easy2Buy. شروط الرجوع تحت المراجعة."
+    },
+    "articles": [
+      {
+        "ref": "R17",
+        "nom": {
+          "fr": "Packing cubes (set de 4)",
+          "ar": "أكياس ترتيب الحقيبة (طقم من 4)"
+        },
+        "fonction": {
+          "fr": "Séparer et compresser légèrement les vêtements dans une valise.",
+          "ar": "تفريق الحوايج في الفاليزة وترتيبها."
+        },
+        "etapes": {
+          "fr": [
+            "Plier les vêtements par catégorie.",
+            "Les répartir dans les cubes.",
+            "Fermer les fermetures sans forcer."
+          ],
+          "ar": [
+            "نطويو الحوايج حسب النوع.",
+            "نوزّعوها في الأكياس.",
+            "نسكّرو السوسيتة من غير قوّة."
+          ]
+        },
+        "entretien": {
+          "fr": "Lavage à la main ; sécher à l'air.",
+          "ar": "غسل باليد ؛ تنشيف بالهواء."
+        },
+        "precautions": {
+          "fr": "Fermetures éclair et coutures : défaut le plus fréquent à contrôler ; ne pas surcharger.",
+          "ar": "السوسيتة والخياطة : أكثر عيب، تتراقب ؛ ما نعبّيوش بزيادة."
+        }
+      },
+      {
+        "ref": "R20",
+        "nom": {
+          "fr": "Trousse de toilette suspendue imperméable",
+          "ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء"
+        },
+        "fonction": {
+          "fr": "Ranger les articles de toilette et les suspendre.",
+          "ar": "ترتيب أدوات النظافة وتعليقها."
+        },
+        "etapes": {
+          "fr": [
+            "Accrocher à un crochet adapté.",
+            "Ranger les articles en évitant les fuites de flacons ouverts."
+          ],
+          "ar": [
+            "تعليقها في كلابة مناسبة.",
+            "ترتيب الأدوات وتفادي تسرّب القوارير المفتوحة."
+          ]
+        },
+        "entretien": {
+          "fr": "Essuyer l'intérieur et laisser sécher ouverte.",
+          "ar": "مسح الداخل وتخليها تنشف مفتوحة."
+        },
+        "precautions": {
+          "fr": "« Imperméable » à vérifier sur l'échantillon ; fermeture éclair et crochet à tester ; charge maximale à confirmer.",
+          "ar": "«مقاومة للماء» لازم تتأكّد على العيّنة ؛ السوسيتة والكلابة تتجرّب ؛ الحمولة القصوى تتأكّد."
+        }
+      },
+      {
+        "ref": "R12",
+        "nom": {
+          "fr": "Câble USB-C tressé 1 m",
+          "ar": "كابل USB-C مجدول 1 متر"
+        },
+        "fonction": {
+          "fr": "Charger ou connecter un appareil USB-C.",
+          "ar": "شحن ولا توصيل جهاز USB-C."
+        },
+        "etapes": {
+          "fr": [
+            "Brancher à un chargeur et à l'appareil compatible.",
+            "Ne pas tirer sur le câble pour le débrancher : saisir la fiche."
+          ],
+          "ar": [
+            "التوصيل بشاحن وجهاز متوافق.",
+            "ما تجبدش الكابل للفصل : نمسكو الفيشة."
+          ]
+        },
+        "entretien": {
+          "fr": "Ne pas plier à angle vif ; ranger enroulé sans serrer.",
+          "ar": "ما يتطوّاش بزاوية حادّة ؛ يتحط ملفوف بلا شدّ."
+        },
+        "precautions": {
+          "fr": "APPAREIL ÉLECTRIQUE : conformité à prouver ; puissance de charge et débit de données réels à vérifier.",
+          "ar": "جهاز كهربائي: المطابقة لازم تتثبّت ؛ قدرة الشحن الحقيقية تتأكّد."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "url": "/packs/voyage-malin",
+    "titre": "Voyage Malin : pack de 3 articles | Easy2Buy",
+    "description": "Une valise organisée, l'essentiel sous la main. Pack de 3 articles à 59,90 DT. Avance de 20 % en ligne, solde à la livraison.",
+    "mots_cles_fr": [
+      "packing cubes",
+      "trousse de toilette suspendue",
+      "organisation valise",
+      "accessoires voyage",
+      "câble USB-C"
+    ],
+    "mots_cles_ar": [
+      "أكياس ترتيب الحقيبة",
+      "حقيبة نظافة معلّقة",
+      "ترتيب الفاليزة",
+      "إكسسوارات سفر",
+      "كابل USB-C"
+    ]
+  },
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Voyage Malin : 3 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك سفر ذكي : 3 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R17",
+        "R20",
+        "R12"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Voyage Malin : Packing cubes (set de 4), Trousse de toilette suspendue imperméable, Câble USB-C tressé 1 m.",
+      "alt_ar": "رسم توضيحي لمحتوى باك سفر ذكي : أكياس ترتيب الحقيبة (طقم من 4)، حقيبة أدوات نظافة معلّقة مقاومة للماء، كابل USB-C مجدول 1 متر.",
+      "composition_visible": [
+        "R17",
+        "R20",
+        "R12"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Voyage Malin : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك سفر ذكي : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R17",
+        "R20",
+        "R12"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Voyage Malin.",
+      "alt_ar": "الفوائد الثلاثة لباك سفر ذكي.",
+      "composition_visible": [
+        "R17",
+        "R20",
+        "R12"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1115,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Voyage Malin : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك سفر ذكي : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R17",
+        "R20",
+        "R12"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Voyage Malin en trois étapes.",
+      "alt_ar": "دليل استعمال باك سفر ذكي في ثلاث خطوات.",
+      "composition_visible": [
+        "R17",
+        "R20",
+        "R12"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Voyage Malin.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك سفر ذكي.",
+      "composition_visible": [
+        "R17",
+        "R20",
+        "R12"
+      ]
+    }
+  ],
+  "videos": [],
+  "avertissement": "Aucune donnée de ce fichier n'est vérifiée auprès d'un fournisseur ; images = illustrations, pas des photos du produit."
+}
