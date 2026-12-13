@@ -118,19 +118,13 @@ export default async function MonEspacePage({ searchParams }: PageProps) {
 
   // Résoudre l'ID : session > query param (admin peut consulter un autre profil)
   let staffId: number;
-  if (session) {
-    // ADMIN peut voir un autre profil via ?staffId=X
-    if (session.role === "ADMIN" && staffIdStr) {
-      staffId = Number(staffIdStr);
-    } else {
-      staffId = session.id;
-    }
-  } else if (staffIdStr) {
-    staffId = Number(staffIdStr);
-  } else {
+  if (!session) {
+    // Aucun repli par paramètre d'URL : session valide en base obligatoire
     redirect("/admin/login");
     return;
   }
+  // Seul un ADMIN peut voir un autre profil via ?staffId=X
+  staffId = session.role === "ADMIN" && staffIdStr ? Number(staffIdStr) : session.id;
 
   if (!staffId || isNaN(staffId)) {
     redirect("/admin/login");

@@ -5,8 +5,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { signSession, verifySession } from "../src/lib/auth-token";
-import { hashPassword, verifyPassword } from "../src/lib/password";
-import { phoneLast4Matches } from "../src/lib/order-access";
+import { hashPassword, passwordVersion, verifyPassword } from "../src/lib/password";
+import { isPlausibleToken, maskName, newAccessToken, phoneLast4Matches, tokenMatches } from "../src/lib/order-access";
 
 const SECRET = "x".repeat(40);
 const env = process.env as Record<string, string | undefined>;
@@ -28,7 +28,7 @@ function withEnv<T>(vars: Record<string, string | undefined>, fn: () => Promise<
 
 test("jeton : signature puis vérification valides", async () => {
   await withEnv({ SESSION_SECRET: SECRET }, async () => {
-    const t = await signSession(7, "AGENT");
+    const t = await signSession(7, "AGENT", "pv");
     assert.ok(t);
     const p = await verifySession(t);
     assert.equal(p?.sid, 7);
@@ -38,7 +38,7 @@ test("jeton : signature puis vérification valides", async () => {
 
 test("jeton : charge modifiée (rôle ADMIN) rejetée", async () => {
   await withEnv({ SESSION_SECRET: SECRET }, async () => {
-    const t = (await signSession(7, "LIVREUR"))!;
+    const t = (await signSession(7, "LIVREUR", "pv"))!;
     const [, sig] = t.split(".");
     const forged = Buffer.from(JSON.stringify({ sid: 7, role: "ADMIN", exp: 9999999999 })).toString("base64url");
     assert.equal(await verifySession(`${forged}.${sig}`), null);
@@ -47,7 +47,7 @@ test("jeton : charge modifiée (rôle ADMIN) rejetée", async () => {
 
 test("jeton : signature d'un autre secret rejetée", async () => {
   let t: string | null = null;
-  await withEnv({ SESSION_SECRET: "y".repeat(40) }, async () => { t = await signSession(1, "ADMIN"); });
+  await withEnv({ SESSION_SECRET: "y".repeat(40) }, async () => { t = await signSession(1, "ADMIN", "pv"); });
   await withEnv({ SESSION_SECRET: SECRET }, async () => {
     assert.equal(await verifySession(t), null);
   });
@@ -72,16 +72,16 @@ test("jeton : valeurs absentes ou mal formées rejetées", async () => {
 
 test("jeton : en production sans SESSION_SECRET, aucun jeton émis ni accepté (échec fermé)", async () => {
   let t: string | null = null;
-  await withEnv({ SESSION_SECRET: SECRET }, async () => { t = await signSession(1, "ADMIN"); });
+  await withEnv({ SESSION_SECRET: SECRET }, async () => { t = await signSession(1, "ADMIN", "pv"); });
   await withEnv({ SESSION_SECRET: undefined, NODE_ENV: "production" }, async () => {
-    assert.equal(await signSession(1, "ADMIN"), null);
+    assert.equal(await signSession(1, "ADMIN", "pv"), null);
     assert.equal(await verifySession(t), null);
   });
 });
 
 test("jeton : en production, un secret trop court est refusé", async () => {
   await withEnv({ SESSION_SECRET: "court", NODE_ENV: "production" }, async () => {
-    assert.equal(await signSession(1, "ADMIN"), null);
+    assert.equal(await signSession(1, "ADMIN", "pv"), null);
   });
 });
 
@@ -112,4 +112,45 @@ test("suivi : 4 derniers chiffres du téléphone", () => {
   assert.equal(phoneLast4Matches("22345678", "678"), false);
   assert.equal(phoneLast4Matches("22345678", "345678"), false);
   assert.equal(phoneLast4Matches("12", "0012"), false);
+});
+
+test("jeton d'accès : 192 bits, forme valide, unique, comparaison en temps constant", () => {
+  const a = newAccessToken();
+  const b = newAccessToken();
+  assert.match(a, /^[A-Za-z0-9_-]{32}$/);
+  assert.notEqual(a, b);
+  assert.equal(isPlausibleToken(a), true);
+  assert.equal(isPlausibleToken("court"), false);
+  assert.equal(isPlausibleToken("x".repeat(33) + "!"), false);
+  assert.equal(isPlausibleToken(null), false);
+  assert.equal(tokenMatches(a, a), true);
+  assert.equal(tokenMatches(a, b), false);
+  assert.equal(tokenMatches(null, a), false);
+  assert.equal(tokenMatches(a, null), false);
+  assert.equal(tokenMatches(a, a.slice(0, -1)), false);
+});
+
+test("masquage du nom : seule l'initiale subsiste", () => {
+  assert.equal(maskName("Ahmed Ben Ali"), "A***");
+  assert.equal(maskName("  "), "***");
+});
+
+test("version du mot de passe : change avec le hash, stable sinon", () => {
+  const h1 = hashPassword("premier-mot-de-passe-12");
+  const h2 = hashPassword("second-mot-de-passe-34");
+  assert.equal(passwordVersion(h1), passwordVersion(h1));
+  assert.notEqual(passwordVersion(h1), passwordVersion(h2));
+  assert.match(passwordVersion(h1), /^[0-9a-f]{16}$/);
+});
+
+test("jeton de session : version du mot de passe obligatoire et conservée", async () => {
+  await withEnv({ SESSION_SECRET: SECRET }, async () => {
+    const t = await signSession(3, "ADMIN", "abcd1234abcd1234");
+    assert.equal((await verifySession(t))?.pv, "abcd1234abcd1234");
+    // charge signée mais sans `pv` (ancien format) : refusée
+    const body = Buffer.from(JSON.stringify({ sid: 3, role: "ADMIN", exp: 9999999999 })).toString("base64url");
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const sig = Buffer.from(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body))).toString("base64url");
+    assert.equal(await verifySession(`${body}.${sig}`), null);
+  });
 });

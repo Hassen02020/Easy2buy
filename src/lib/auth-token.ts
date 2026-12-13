@@ -7,11 +7,13 @@
 import type { StaffRole } from "@/db/schema";
 
 export const SESSION_COOKIE = "e2b_session";
-export const SESSION_TTL_SECONDS = 60 * 60 * 12;
+export const SESSION_TTL_SECONDS = 60 * 60 * 8;
 
 export interface SessionPayload {
   sid: number;
   role: StaffRole;
+  /** version du mot de passe : changer le mot de passe invalide toutes les sessions */
+  pv: string;
   exp: number; // secondes epoch
 }
 
@@ -43,10 +45,10 @@ async function hmacKey(sec: string, usage: "sign" | "verify") {
   return crypto.subtle.importKey("raw", enc.encode(sec), { name: "HMAC", hash: "SHA-256" }, false, [usage]);
 }
 
-export async function signSession(sid: number, role: StaffRole): Promise<string | null> {
+export async function signSession(sid: number, role: StaffRole, pv: string): Promise<string | null> {
   const sec = secret();
   if (!sec) return null;
-  const payload: SessionPayload = { sid, role, exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS };
+  const payload: SessionPayload = { sid, role, pv, exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS };
   const body = toB64Url(enc.encode(JSON.stringify(payload)));
   const sig = await crypto.subtle.sign("HMAC", await hmacKey(sec, "sign"), enc.encode(body));
   return `${body}.${toB64Url(new Uint8Array(sig))}`;
@@ -67,6 +69,7 @@ export async function verifySession(token: string | undefined | null): Promise<S
     if (!ok) return null;
     const p = JSON.parse(dec.decode(fromB64Url(body))) as SessionPayload;
     if (!Number.isInteger(p.sid) || !["ADMIN", "AGENT", "LIVREUR"].includes(p.role)) return null;
+    if (typeof p.exp !== "number" || typeof p.pv !== "string") return null;
     if (p.exp < Math.floor(Date.now() / 1000)) return null;
     return p;
   } catch {

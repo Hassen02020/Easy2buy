@@ -1,5 +1,5 @@
 /** password.ts — hachage scrypt (Node uniquement). Format : scrypt$<salt hex>$<hash hex> */
-import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
 const KEYLEN = 64;
 
@@ -17,4 +17,9 @@ export function verifyPassword(password: string, stored: string | null | undefin
   const expected = Buffer.from(valid ? parts[2] : "00".repeat(KEYLEN), "hex");
   const actual = scryptSync(password, salt, expected.length || KEYLEN);
   return valid && expected.length === actual.length && timingSafeEqual(expected, actual);
+}
+
+/** Empreinte courte du hash : change quand le mot de passe change (invalide les sessions existantes). */
+export function passwordVersion(stored: string | null | undefined): string {
+  return createHash("sha256").update(stored ?? "").digest("hex").slice(0, 16);
 }

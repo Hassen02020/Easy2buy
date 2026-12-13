@@ -16,6 +16,7 @@ import { staff } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import type { StaffRole } from "@/db/schema";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth-token";
+import { passwordVersion } from "@/lib/password";
 
 export interface StaffSession {
   id: number;
@@ -34,11 +35,13 @@ export async function getSession(): Promise<StaffSession | null> {
   if (!payload) return null;
 
   const [member] = await db
-    .select({ id: staff.id, name: staff.name, email: staff.email, role: staff.role, active: staff.active })
+    .select({ id: staff.id, name: staff.name, email: staff.email, role: staff.role, active: staff.active, passwordHash: staff.passwordHash })
     .from(staff)
     .where(eq(staff.id, payload.sid));
 
   if (!member || !member.active || !member.role) return null;
+  // Mot de passe changé depuis l'émission du jeton : session invalide
+  if (passwordVersion(member.passwordHash) !== payload.pv) return null;
   return { id: member.id, name: member.name, email: member.email, role: member.role };
 }
 

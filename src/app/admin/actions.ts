@@ -23,6 +23,16 @@ import {
 } from "@/lib/payment";
 import { requireAccess, RBACError } from "@/lib/rbac";
 import { requireStaff, getSession } from "@/lib/session";
+import type { StaffSession } from "@/lib/session";
+import { getNextStatuses } from "@/lib/order-status";
+
+
+/** Un LIVREUR n'agit que sur les commandes qui lui sont assignées (deliveredBy). ADMIN et AGENT : toutes. */
+async function livreurOwnsOrder(session: StaffSession, orderId: number): Promise<boolean> {
+  if (session.role !== "LIVREUR") return true;
+  const [row] = await db.select({ deliveredBy: orders.deliveredBy }).from(orders).where(eq(orders.id, orderId));
+  return !!row && row.deliveredBy === session.id;
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -129,14 +139,21 @@ const statusSchema = z.object({
 });
 
 export async function changeOrderStatus(formData: FormData) {
-  await requireStaff(["ADMIN", "AGENT"]);
+  const session = await requireStaff(["ADMIN", "AGENT"]);
   const parsed = statusSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: "Données invalides" };
 
-  const { orderId, newStatus, staffId, note } = parsed.data;
+  // L'auteur est TOUJOURS la personne connectée (le champ staffId du formulaire est ignoré).
+  const { orderId, newStatus, note } = parsed.data;
+  const staffId = session.id;
 
   const [order] = await db.select().from(orders).where(eq(orders.id, orderId));
   if (!order) return { error: "Commande introuvable" };
+
+  // Machine d'état : un AGENT ne peut faire que les transitions autorisées. Seul un ADMIN peut corriger librement.
+  if (session.role !== "ADMIN" && !getNextStatuses(order.status).includes(newStatus as OrderStatus)) {
+    return { error: `Transition ${order.status} → ${newStatus} non autorisée` };
+  }
 
   // Résoudre le nom du staff pour le snapshot audit
   let staffName: string | null = null;
@@ -215,7 +232,7 @@ const setPaymentSchema = z.object({
 });
 
 export async function setOrderPayment(formData: FormData): Promise<{ error?: string }> {
-  await requireStaff(["ADMIN", "AGENT"]);
+  const session = await requireStaff(["ADMIN", "AGENT"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = setPaymentSchema.safeParse(raw);
 
@@ -223,7 +240,8 @@ export async function setOrderPayment(formData: FormData): Promise<{ error?: str
     return { error: parsed.error.errors[0].message };
   }
 
-  const { orderId, mode, paymentMethod, advanceAmount, paymentRef, staffId } = parsed.data;
+  const { orderId, mode, paymentMethod, advanceAmount, paymentRef } = parsed.data;
+  const staffId = session.id; // auteur = personne connectée
 
   try {
     if (mode === "HYBRID") {
@@ -263,7 +281,7 @@ const confirmPaymentSchema = z.object({
 });
 
 export async function confirmDeliveryPayment(formData: FormData): Promise<{ error?: string; collected?: number }> {
-  await requireStaff(["ADMIN", "LIVREUR"]);
+  const session = await requireStaff(["ADMIN", "LIVREUR"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = confirmPaymentSchema.safeParse(raw);
 
@@ -271,18 +289,22 @@ export async function confirmDeliveryPayment(formData: FormData): Promise<{ erro
     return { error: parsed.error.errors[0].message };
   }
 
-  // Récupérer le nom du staff si staffId fourni
-  let staffName: string | undefined;
-  if (parsed.data.staffId) {
-    const [member] = await db.select({ name: staff.name }).from(staff).where(eq(staff.id, parsed.data.staffId));
-    staffName = member?.name;
+  // Un livreur n'encaisse que SES commandes, et seulement une fois expédiées.
+  if (session.role === "LIVREUR") {
+    const [row] = await db
+      .select({ deliveredBy: orders.deliveredBy, status: orders.status })
+      .from(orders)
+      .where(eq(orders.id, parsed.data.orderId));
+    if (!row || row.deliveredBy !== session.id) return { error: "Commande introuvable" };
+    if (row.status !== "SHIPPED") return { error: "La commande n'est pas en cours de livraison" };
   }
 
   try {
+    // L'auteur est la personne connectée : le champ staffId du formulaire est ignoré.
     const result = await _confirmDelivery({
       orderId: parsed.data.orderId,
-      staffId: parsed.data.staffId,
-      staffName,
+      staffId: session.id,
+      staffName: session.name,
       paymentRef: parsed.data.paymentRef,
     });
 
@@ -369,6 +391,10 @@ export async function markPacked(formData: FormData): Promise<{ error?: string }
 
   try { requireAccess(actorRole, "MARK_PACKED"); }
   catch (e) { if (e instanceof RBACError) return { error: e.message }; throw e; }
+  {
+    const s0 = await getSession();
+    if (!s0 || !(await livreurOwnsOrder(s0, orderId))) return { error: "Commande introuvable" };
+  }
 
   let staffName: string | null = null;
   if (staffId) {
@@ -493,8 +519,9 @@ export async function updateDeliveryNotes(formData: FormData): Promise<void> {
 // ---------------------------------------------------------------------------
 
 export async function updateCourierRemarks(formData: FormData): Promise<void> {
-  await requireStaff(["ADMIN", "LIVREUR"]);
+  const session = await requireStaff(["ADMIN", "LIVREUR"]);
   const orderId = Number(formData.get("orderId"));
+  if (orderId && !(await livreurOwnsOrder(session, orderId))) return;
   const courierRemarks = String(formData.get("courierRemarks") ?? "").trim();
   if (!orderId) return;
 

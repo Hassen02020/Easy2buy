@@ -38,25 +38,26 @@ test("anciens cookies falsifiables staffId/staffRole=ADMIN → redirection login
 
 test("jeton avec rôle ADMIN mais signature invalide → redirection login", async () => {
   const body = Buffer.from(JSON.stringify({ sid: 1, role: "ADMIN", exp: 9999999999 })).toString("base64url");
-  const res = await req("/admin/dashboard", { cookie: `e2b_session=${body}.AAAA` });
+  // signature de la bonne longueur (43 caractères base64url pour HMAC-SHA256) mais fausse
+  const res = await req("/admin/dashboard", { cookie: `e2b_session=${body}.${"A".repeat(43)}` });
   assert.ok(isLoginRedirect(res));
 });
 
 test("jeton valide LIVREUR sur /admin/dashboard (ADMIN seulement) → redirigé vers /admin/tournee", async () => {
-  const t = await signSession(5, "LIVREUR");
+  const t = await signSession(5, "LIVREUR", "pv");
   const res = await req("/admin/dashboard", { cookie: `e2b_session=${t}` });
   assert.ok([302, 303, 307, 308].includes(res.status));
   assert.ok((res.headers.get("location") ?? "").includes("/admin/tournee"));
 });
 
 test("jeton valide AGENT sur /admin/staff (ADMIN seulement) → redirigé vers /admin/orders", async () => {
-  const t = await signSession(6, "AGENT");
+  const t = await signSession(6, "AGENT", "pv");
   const res = await req("/admin/staff", { cookie: `e2b_session=${t}` });
   assert.ok((res.headers.get("location") ?? "").includes("/admin/orders"));
 });
 
 test("jeton valide AGENT sur /admin/products (ADMIN seulement) → redirigé", async () => {
-  const t = await signSession(6, "AGENT");
+  const t = await signSession(6, "AGENT", "pv");
   const res = await req("/admin/products", { cookie: `e2b_session=${t}` });
   assert.ok((res.headers.get("location") ?? "").includes("/admin/orders"));
 });

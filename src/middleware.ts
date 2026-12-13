@@ -10,35 +10,20 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import type { StaffRole } from "@/db/schema";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth-token";
-
-const PAGE_PERMISSIONS: Record<string, StaffRole[]> = {
-  "/admin/dashboard":  ["ADMIN"],
-  "/admin/orders":     ["ADMIN", "AGENT"],
-  "/admin/products":   ["ADMIN"],
-  "/admin/customers":  ["ADMIN", "AGENT"],
-  "/admin/analytics":  ["ADMIN"],
-  "/admin/mon-espace": ["ADMIN", "AGENT", "LIVREUR"],
-  "/admin/tournee":    ["ADMIN", "LIVREUR"],
-  "/admin/tournees":   ["ADMIN", "AGENT"],
-  "/admin/staff":      ["ADMIN"],
-};
-
-function defaultRedirect(role: StaffRole): string {
-  switch (role) {
-    case "ADMIN":   return "/admin/dashboard";
-    case "AGENT":   return "/admin/orders";
-    case "LIVREUR": return "/admin/tournee";
-  }
-}
+import { ADMIN_PATH_HEADER, allowedRolesFor, defaultAdminRedirect } from "@/lib/page-permissions";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // Le chemin est transmis au layout /admin (contrôle serveur revérifié en base)
+  const forward = new Headers(req.headers);
+  forward.set(ADMIN_PATH_HEADER, pathname);
+  const pass = () => NextResponse.next({ request: { headers: forward } });
+
   // Laisser passer login et API
   if (pathname === "/admin/login" || pathname.startsWith("/api/")) {
-    return NextResponse.next();
+    return pass();
   }
 
   if (!pathname.startsWith("/admin")) return NextResponse.next();
@@ -54,18 +39,15 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Vérifier les permissions sur la page exacte
-  const matchedPage = Object.keys(PAGE_PERMISSIONS).find(p => pathname.startsWith(p));
-  if (matchedPage) {
-    const allowed = PAGE_PERMISSIONS[matchedPage];
-    if (!allowed.includes(staffRole)) {
-      const url = req.nextUrl.clone();
-      url.pathname = defaultRedirect(staffRole);
-      return NextResponse.redirect(url);
-    }
+  // Vérifier les permissions (préfixe le plus long)
+  const allowed = allowedRolesFor(pathname);
+  if (allowed && !allowed.includes(staffRole)) {
+    const url = req.nextUrl.clone();
+    url.pathname = defaultAdminRedirect(staffRole);
+    return NextResponse.redirect(url);
   }
 
-  return NextResponse.next();
+  return pass();
 }
 
 export const config = {

@@ -1,21 +1,27 @@
+/**
+ * GET /api/orders/[id]/track?p=1234
+ * Repli « numéro de commande + 4 derniers chiffres du téléphone ».
+ * Réponse limitée : nom masqué, jamais de facture. Pour le suivi complet, utiliser le lien à jeton
+ * (/api/track/[token]) remis à la commande.
+ *
+ * Limitations d'essais, comptées AVANT la vérification (atomique : une rafale parallèle ne passe pas) :
+ *  - par commande (5 / 15 min) : bloque une attaque répartie sur plusieurs adresses IP ;
+ *  - par adresse IP (10 / 15 min).
+ * Le blocage d'une commande n'empêche pas son propriétaire d'utiliser son lien à jeton.
+ */
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/db";
-import { orders, orderItems } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { orders } from "@/db/schema";
 import { phoneLast4Matches } from "@/lib/order-access";
-import { clientIp, recentFailures, recordFailure } from "@/lib/throttle";
+import { buildTrackPayload } from "@/lib/track";
+import { clientIp, consume } from "@/lib/throttle";
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILS_PER_IP = 10;
+const MAX_FAILS_PER_ORDER = 5;
 const NOT_FOUND = { error: "Aucune commande trouvée avec ces informations." };
-
-const STATUS_STEPS = [
-  "PENDING",
-  "CONFIRMED",
-  "PREPARING",
-  "SHIPPED",
-  "DELIVERED",
-] as const;
+const TOO_MANY = { error: "Trop de tentatives. Utilisez le lien de suivi reçu à la commande ou réessayez plus tard." };
 
 export async function GET(
   req: NextRequest,
@@ -23,90 +29,29 @@ export async function GET(
 ) {
   const { id } = await params;
   const orderId = parseInt(id, 10);
-
   if (isNaN(orderId) || orderId <= 0) {
     return NextResponse.json({ error: "Numéro invalide" }, { status: 400 });
   }
 
-  // Second facteur : 4 derniers chiffres du téléphone de la commande.
   const p = req.nextUrl.searchParams.get("p");
   const ipKey = `track:ip:${clientIp(req.headers)}`;
-  if ((await recentFailures(ipKey, WINDOW_MS)) >= MAX_FAILS_PER_IP) {
-    return NextResponse.json(
-      { error: "Trop de tentatives. Réessayez plus tard." },
-      { status: 429, headers: { "Retry-After": "900" } }
-    );
+  const orderKey = `track:order:${orderId}`;
+
+  const [ipOk, orderOk] = await Promise.all([
+    consume(ipKey, WINDOW_MS, MAX_FAILS_PER_IP),
+    consume(orderKey, WINDOW_MS, MAX_FAILS_PER_ORDER),
+  ]);
+  if (!ipOk || !orderOk) {
+    return NextResponse.json(TOO_MANY, { status: 429, headers: { "Retry-After": "900" } });
   }
 
-  const [order] = await db
-    .select({
-      customerPhone: orders.customerPhone,
-      id: orders.id,
-      customerName: orders.customerName,
-      customerCity: orders.customerCity,
-      subtotal: orders.subtotal,
-      deliveryFee: orders.deliveryFee,
-      total: orders.total,
-      status: orders.status,
-      paymentStatus: orders.paymentStatus,
-      paymentMethod: orders.paymentMethod,
-      advanceAmount: orders.advanceAmount,
-      remainingAmount: orders.remainingAmount,
-      paidAt: orders.paidAt,
-      createdAt: orders.createdAt,
-    })
-    .from(orders)
-    .where(eq(orders.id, orderId));
+  const [order] = await db.select().from(orders).where(eq(orders.id, orderId));
 
   // Même réponse pour « commande inexistante » et « téléphone incorrect » : pas d'énumération.
   if (!order || !phoneLast4Matches(order.customerPhone, p)) {
-    await recordFailure(ipKey, WINDOW_MS);
     return NextResponse.json(NOT_FOUND, { status: 404 });
   }
-  // Pas de remise à zéro du compteur après un succès : sinon un attaquant l'effacerait en consultant sa propre commande.
+  // Pas de remise à zéro après un succès : un attaquant l'exploiterait pour effacer ses essais.
 
-  // Ne pas exposer les infos si annulée/retournée — retourner statut minimal
-  if (order.status === "CANCELLED" || order.status === "RETURNED") {
-    return NextResponse.json({
-      id: order.id,
-      status: order.status,
-      createdAt: order.createdAt,
-      items: [],
-      cancelled: true,
-    });
-  }
-
-  const items = await db
-    .select({
-      productName: orderItems.productName,
-      unitPrice: orderItems.unitPrice,
-      quantity: orderItems.quantity,
-      lineTotal: orderItems.lineTotal,
-    })
-    .from(orderItems)
-    .where(eq(orderItems.orderId, orderId));
-
-  const currentStep = STATUS_STEPS.indexOf(order.status as typeof STATUS_STEPS[number]);
-
-  return NextResponse.json({
-    id: order.id,
-    customerName: order.customerName,
-    customerCity: order.customerCity,
-    subtotal: order.subtotal,
-    deliveryFee: order.deliveryFee,
-    total: order.total,
-    status: order.status,
-    paymentStatus: order.paymentStatus,
-    paymentMethod: order.paymentMethod,
-    advanceAmount: order.advanceAmount,
-    remainingAmount: order.remainingAmount,
-    paidAt: order.paidAt,
-    createdAt: order.createdAt,
-    items,
-    currentStep,
-    totalSteps: STATUS_STEPS.length,
-    canPrintInvoice:
-      order.paymentStatus === "FULLY_PAID" ||
-      (order.status === "DELIVERED" && order.paymentMethod === "CASH_ON_DELIVERY"),
-  });
+  return NextResponse.json(await buildTrackPayload(order, false));
 }

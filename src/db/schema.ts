@@ -144,6 +144,8 @@ export const orders = pgTable(
     customerCity: text("customer_city").notNull(),
     customerAddress: text("customer_address").notNull(),
     notes: text("notes"),
+    /** Jeton d'accès public aléatoire (suivi complet, facture) remis au client à la commande */
+    accessToken: text("access_token").unique(),
     /** Montants */
     subtotal: numeric("subtotal", { precision: 10, scale: 2 }).notNull(),
     deliveryFee: numeric("delivery_fee", { precision: 10, scale: 2 }).notNull().default("0"),

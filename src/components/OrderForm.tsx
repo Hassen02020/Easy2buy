@@ -239,6 +239,7 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
   const [submitted, setSubmitted]  = useState(false);
   const [error, setError]          = useState<string | null>(null);
   const [orderId, setOrderId]      = useState<number | null>(null);
+  const [trackingToken, setTrackingToken] = useState<string | null>(null);
 
   // Customer form
   const { register, handleSubmit, getValues, setValue, control, formState: { errors } } = useForm<CustomerData>({
@@ -377,6 +378,7 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
 
       const result = await res.json();
       setOrderId(result.orderId);
+      setTrackingToken(typeof result.trackingToken === "string" ? result.trackingToken : null);
       clearCart();
       setSubmitted(true);
       onSuccess?.();
@@ -408,6 +410,14 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
               : `✅ Avance de ${parseFloat(advanceAmount).toFixed(3)} TND enregistrée — Solde : ${(total - parseFloat(advanceAmount)).toFixed(3)} TND`
             }
           </div>
+          {trackingToken && (
+            <a
+              href={`/suivi?t=${encodeURIComponent(trackingToken)}`}
+              className="w-full rounded-xl bg-forest-600 hover:bg-forest-700 text-white font-semibold text-sm px-4 py-3 transition-colors"
+            >
+              Suivre ma commande (gardez ce lien : il donne accès à votre facture)
+            </a>
+          )}
           <button
             onClick={() => { setSubmitted(false); setStep(1); setAdvanceAmount(""); setPaymentRef(""); setPayMode("COD"); }}
             className="mt-2 text-forest-600 font-semibold text-sm underline"

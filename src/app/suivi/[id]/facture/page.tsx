@@ -10,35 +10,34 @@ import { orders, orderItems } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import PrintButton from "./PrintButton";
-import { phoneLast4Matches } from "@/lib/order-access";
+import { isPlausibleToken, tokenMatches } from "@/lib/order-access";
 import { headers } from "next/headers";
-import { clientIp, recentFailures, recordFailure } from "@/lib/throttle";
+import { clientIp, consume } from "@/lib/throttle";
 
 export default async function FacturePage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ p?: string }>;
+  searchParams: Promise<{ t?: string }>;
 }) {
   const { id } = await params;
-  const { p } = await searchParams;
+  const { t } = await searchParams;
   const orderId = parseInt(id, 10);
   if (isNaN(orderId)) notFound();
+
+  // Accès par jeton aléatoire uniquement (la facture contient des données personnelles).
+  // Chaque requête est comptée avant vérification ; 30 essais / 15 min par adresse IP.
+  const ipKey = `invoice:ip:${clientIp(await headers())}`;
+  if (!(await consume(ipKey, 15 * 60 * 1000, 30))) notFound();
+  if (!isPlausibleToken(t)) notFound();
 
   const [order] = await db
     .select()
     .from(orders)
     .where(eq(orders.id, orderId));
 
-  // Second facteur : 4 derniers chiffres du téléphone (la facture contient des données personnelles).
-  // Même budget d'échecs par IP que le suivi (clé partagée) : pas d'essais illimités.
-  const ipKey = `track:ip:${clientIp(await headers())}`;
-  if ((await recentFailures(ipKey, 15 * 60 * 1000)) >= 10) notFound();
-  if (!order || !phoneLast4Matches(order.customerPhone, p)) {
-    await recordFailure(ipKey, 15 * 60 * 1000);
-    notFound();
-  }
+  if (!order || !tokenMatches(order.accessToken, t)) notFound();
 
   // Seules les commandes payées ont accès à la facture
   const canPrint =

@@ -25,6 +25,8 @@ import { eq, sql } from "drizzle-orm";
 import { db, withTransaction } from "@/db";
 import { products, orders, orderItems, customerProfiles } from "@/db/schema";
 import { calculateDeliveryFee } from "@/lib/delivery";
+import { newAccessToken } from "@/lib/order-access";
+import { clientIp, consume } from "@/lib/throttle";
 import { notifyOrderStatusChange } from "@/lib/notifications";
 import { calcLineProfit } from "@/lib/profitability";
 import { upsertCustomerProfile } from "@/lib/loyalty";
@@ -65,6 +67,14 @@ const createOrderSchema = z.object({
 // ---------------------------------------------------------------------------
 
 export async function POST(req: NextRequest) {
+  // 0. Limitation de débit par IP (anti-spam), comptée avant tout traitement
+  if (!(await consume(`order:ip:${clientIp(req.headers)}`, 15 * 60 * 1000, 10))) {
+    return NextResponse.json(
+      { error: "Trop de commandes depuis cette connexion. Réessayez dans quelques minutes." },
+      { status: 429, headers: { "Retry-After": "900" } }
+    );
+  }
+
   // 1. Validation des données entrantes
   let body: unknown;
   try {
@@ -76,7 +86,6 @@ export async function POST(req: NextRequest) {
   const parsed = createOrderSchema.safeParse(body);
   if (!parsed.success) {
     console.error("[POST /api/orders] Validation error:", JSON.stringify(parsed.error.flatten(), null, 2));
-    console.error("[POST /api/orders] Body received:", JSON.stringify(body, null, 2));
     return NextResponse.json(
       { error: "Données invalides", details: parsed.error.flatten() },
       { status: 422 }
@@ -155,6 +164,7 @@ export async function POST(req: NextRequest) {
           deliveryFee: delivery.fee.toFixed(2),
           total: total.toFixed(2),
           status: "PENDING",
+          accessToken: newAccessToken(),
           paymentMethod: data.paymentMethod ?? "CASH_ON_DELIVERY",
           paymentStatus: "UNPAID",
           advanceAmount: "0.000",
@@ -201,7 +211,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { success: true, orderId: newOrder.id },
+      { success: true, orderId: newOrder.id, trackingToken: newOrder.accessToken },
       { status: 201 }
     );
   } catch (err) {

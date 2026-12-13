@@ -51,7 +51,8 @@ export async function POST(req: NextRequest) {
     }
 
     // ── Fallback local (développement) ────────────────────────────────────
-    const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
+    const EXT_BY_MIME: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+    const ext = EXT_BY_MIME[file.type] ?? "jpg"; // jamais l'extension fournie par le client
     const filename = `${randomUUID()}.${ext}`;
     const uploadDir = join(process.cwd(), "public", "uploads");
 

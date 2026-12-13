@@ -71,16 +71,16 @@ export async function PATCH(
   }
 
   try {
-    // Persister les remarques livreur si fournies
-    if (courierRemarks) {
-      await db.update(orders).set({ courierRemarks }).where(eq(orders.id, orderId));
-    }
-
+    // La transition est validée par la machine d'état AVANT toute écriture
     const updated = await updateOrderStatus(orderId, status, {
       staffId: session.id,
       staffName: session.name,
       note: courierRemarks,
     });
+    // Remarques livreur : persistées seulement si la transition a réussi
+    if (courierRemarks) {
+      await db.update(orders).set({ courierRemarks }).where(eq(orders.id, orderId));
+    }
     return NextResponse.json({ success: true, order: updated });
   } catch (err) {
     if (err instanceof OrderNotFoundError) {

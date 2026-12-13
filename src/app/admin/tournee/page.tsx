@@ -66,10 +66,10 @@ export default async function TourneePage({
 
   // Déterminer l'ID livreur : session cookie ou query param fallback
   let livreurId: number | null = null;
-  if (session?.role === "LIVREUR" || session?.role === "ADMIN") {
+  // Sans session valide en base : aucun repli par paramètre d'URL
+  if (!session) redirect("/admin/login");
+  if (session.role === "LIVREUR" || session.role === "ADMIN") {
     livreurId = session.role === "LIVREUR" ? session.id : parseInt(sp.staffId ?? "0", 10) || null;
-  } else if (sp.staffId) {
-    livreurId = parseInt(sp.staffId, 10);
   }
 
   if (!livreurId || isNaN(livreurId)) {
