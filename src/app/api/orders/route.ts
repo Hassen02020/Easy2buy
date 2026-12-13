@@ -26,6 +26,9 @@ import { db, withTransaction } from "@/db";
 import { products, orders, orderItems, customerProfiles } from "@/db/schema";
 import { calculateDeliveryFee } from "@/lib/delivery";
 import { newAccessToken } from "@/lib/order-access";
+import { computeOrderAmounts, parseTnd, toDecimalString } from "@/lib/money";
+import { advanceDeadline, startAdvancePayment } from "@/lib/payments/service";
+import { advanceModelEnabled, getEnabledProviders } from "@/lib/payments/providers";
 import { clientIp, consume } from "@/lib/throttle";
 import { notifyOrderStatusChange } from "@/lib/notifications";
 import { calcLineProfit } from "@/lib/profitability";
@@ -60,6 +63,8 @@ const createOrderSchema = z.object({
   advanceAmount: z.number().min(0).optional(),
   paymentRef: z.string().max(200).optional(),
   referralCode: z.string().max(20).optional(),
+  /** moyen de paiement de l'avance de 20 % (modèle avance uniquement) */
+  advanceProvider: z.string().max(30).optional(),
 });
 
 // ---------------------------------------------------------------------------
@@ -107,6 +112,13 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Modèle « avance de 20 % » : désactivé par défaut. Lorsqu'il est actif, le montant, l'avance et le moyen
+  // de paiement viennent EXCLUSIVEMENT du serveur : paymentMethod, advanceAmount et paymentRef du client sont ignorés.
+  const advanceMode = advanceModelEnabled();
+  if (advanceMode && !getEnabledProviders().some((p) => p.code === data.advanceProvider)) {
+    return NextResponse.json({ error: "Moyen de paiement de l'avance indisponible" }, { status: 422 });
+  }
+
   try {
     // 2. Transaction ACID
     const newOrder = await withTransaction(async (tx) => {
@@ -150,6 +162,10 @@ export async function POST(req: NextRequest) {
       const totalQty = enrichedItems.reduce((s, i) => s + i.quantity, 0);
       const delivery = calculateDeliveryFee(data.customerCity, totalQty);
       const total = subtotal + delivery.fee;
+      // Montants EXACTS (millimes) pour le modèle avance : prix lus en texte, aucun flottant
+      const amounts = advanceMode
+        ? computeOrderAmounts(enrichedItems.map((i) => ({ unitPrice: i.product.price, quantity: i.quantity })), delivery.fee)
+        : null;
 
       // ── Étape C : Création de la commande (statut PENDING) ────────────────
       const [inserted] = await tx
@@ -160,15 +176,18 @@ export async function POST(req: NextRequest) {
           customerCity: data.customerCity,
           customerAddress: data.customerAddress,
           notes: data.notes,
-          subtotal: subtotal.toFixed(2),
-          deliveryFee: delivery.fee.toFixed(2),
-          total: total.toFixed(2),
-          status: "PENDING",
+          subtotal: amounts ? toDecimalString(amounts.productsSubtotal) : subtotal.toFixed(2),
+          deliveryFee: amounts ? toDecimalString(amounts.deliveryFee) : delivery.fee.toFixed(2),
+          total: amounts ? toDecimalString(amounts.total) : total.toFixed(2),
+          status: amounts ? "AWAITING_ADVANCE" : "PENDING",
           accessToken: newAccessToken(),
-          paymentMethod: data.paymentMethod ?? "CASH_ON_DELIVERY",
+          paymentModel: amounts ? "ADVANCE_20" : "COD",
+          advanceRequired: amounts ? toDecimalString(amounts.advance) : "0.000",
+          advanceDeadlineAt: amounts ? advanceDeadline() : null,
+          paymentMethod: amounts ? "ONLINE" : (data.paymentMethod ?? "CASH_ON_DELIVERY"),
           paymentStatus: "UNPAID",
-          advanceAmount: "0.000",
-          remainingAmount: total.toFixed(3),
+          advanceAmount: "0.000", // avance REÇUE : reste à 0 tant que le prestataire n'a pas confirmé côté serveur
+          remainingAmount: amounts ? toDecimalString(amounts.total) : total.toFixed(3),
         })
         .returning();
 
@@ -200,7 +219,8 @@ export async function POST(req: NextRequest) {
     });
 
     // 3. Notification asynchrone (fire-and-forget — ne bloque pas la réponse)
-    void notifyOrderStatusChange({ order: newOrder, channel: "both" });
+    // Modèle avance : aucune notification de « commande reçue » avant la confirmation de l'avance.
+    if (!advanceMode) void notifyOrderStatusChange({ order: newOrder, channel: "both" });
 
     // 4. Upsert profil client + parrainage (fire-and-forget)
     void upsertCustomerProfile(data.customerPhone, data.customerName).then(() =>
@@ -208,6 +228,39 @@ export async function POST(req: NextRequest) {
     );
     if (data.referralCode) {
       void applyReferralCode(data.referralCode, data.customerPhone, data.customerName);
+    }
+
+    if (advanceMode) {
+      const advance = parseTnd(newOrder.advanceRequired);
+      const total = parseTnd(newOrder.total);
+      let payment: { transactionId: number; providerReference: string | null; redirectUrl?: string } | null = null;
+      let paymentError: string | null = null;
+      try {
+        const t = await startAdvancePayment(newOrder.id, data.advanceProvider!);
+        payment = { transactionId: t.id, providerReference: t.providerReference, redirectUrl: "redirectUrl" in t ? t.redirectUrl : undefined };
+      } catch (e) {
+        // La commande reste « en attente d'avance » : le client peut relancer via /api/track/[token]/pay
+        paymentError = e instanceof Error ? e.message : "Paiement indisponible";
+      }
+      return NextResponse.json(
+        {
+          success: true,
+          orderId: newOrder.id,
+          trackingToken: newOrder.accessToken,
+          status: newOrder.status,
+          amounts: {
+            productsSubtotal: newOrder.subtotal,
+            deliveryFee: newOrder.deliveryFee,
+            total: newOrder.total,
+            advance: toDecimalString(advance),
+            dueAtDeliveryAfterAdvance: toDecimalString(total - advance),
+          },
+          advanceDeadlineAt: newOrder.advanceDeadlineAt,
+          payment,
+          paymentError,
+        },
+        { status: 201 }
+      );
     }
 
     return NextResponse.json(

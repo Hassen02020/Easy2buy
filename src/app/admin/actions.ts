@@ -24,6 +24,7 @@ import {
 import { requireAccess, RBACError } from "@/lib/rbac";
 import { requireStaff, getSession } from "@/lib/session";
 import type { StaffSession } from "@/lib/session";
+import { cancelOrder } from "@/lib/payments/service";
 import { getNextStatuses } from "@/lib/order-status";
 
 
@@ -150,6 +151,19 @@ export async function changeOrderStatus(formData: FormData) {
   const [order] = await db.select().from(orders).where(eq(orders.id, orderId));
   if (!order) return { error: "Commande introuvable" };
 
+  // Une commande dont l'avance n'est pas vérifiée ne peut JAMAIS être confirmée à la main (même par un ADMIN) :
+  // seule une notification serveur authentifiée du prestataire la fait sortir de « avance attendue ».
+  if (order.status === "AWAITING_ADVANCE" && newStatus !== "CANCELLED") {
+    return { error: "Avance non vérifiée : la commande ne peut pas être confirmée manuellement" };
+  }
+  // Annulation d'une commande « avance » : service dédié (stock libéré, avance signalée pour décision)
+  if (order.paymentModel === "ADVANCE_20" && newStatus === "CANCELLED") {
+    await cancelOrder(orderId, { id: session.id, name: session.name }, note ?? "annulation");
+    revalidatePath("/admin/orders");
+    revalidatePath("/admin/dashboard");
+    return;
+  }
+
   // Machine d'état : un AGENT ne peut faire que les transitions autorisées. Seul un ADMIN peut corriger librement.
   if (session.role !== "ADMIN" && !getNextStatuses(order.status).includes(newStatus as OrderStatus)) {
     return { error: `Transition ${order.status} → ${newStatus} non autorisée` };
@@ -242,6 +256,12 @@ export async function setOrderPayment(formData: FormData): Promise<{ error?: str
 
   const { orderId, mode, paymentMethod, advanceAmount, paymentRef } = parsed.data;
   const staffId = session.id; // auteur = personne connectée
+
+  // Modèle « avance de 20 % » : l'avance ne peut pas être déclarée à la main, seulement confirmée par le prestataire
+  const [target] = await db.select({ model: orders.paymentModel }).from(orders).where(eq(orders.id, orderId));
+  if (target?.model === "ADVANCE_20") {
+    return { error: "Cette commande suit le modèle avance : le paiement est confirmé par le prestataire, pas saisi à la main" };
+  }
 
   try {
     if (mode === "HYBRID") {

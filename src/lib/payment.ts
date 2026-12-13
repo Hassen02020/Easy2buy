@@ -16,6 +16,7 @@ import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import type { PaymentMethod, PaymentStatus } from "@/db/schema";
+import { collectBalance, PaymentServiceError } from "@/lib/payments/service";
 
 // ---------------------------------------------------------------------------
 // Erreurs métier typées
@@ -222,6 +223,21 @@ export async function confirmDeliveryPayment(input: ConfirmDeliveryInput): Promi
 
   if (!order) {
     throw new PaymentError(`Commande #${input.orderId} introuvable`, "ORDER_NOT_FOUND");
+  }
+
+  // Modèle « avance de 20 % » : le montant encaissé est calculé côté serveur à partir des transactions
+  // vérifiées (jamais saisi), une seule fois, sans changer le statut de livraison.
+  if (order.paymentModel === "ADVANCE_20") {
+    if (!input.staffId) throw new PaymentError("Encaissement sans identité", "INVALID_ADVANCE");
+    try {
+      const r = await collectBalance(input.orderId, { id: input.staffId, name: input.staffName ?? "livreur" });
+      return { orderId: input.orderId, collectedAmount: r.collectedMillimes / 1000, paidAt: new Date() };
+    } catch (e) {
+      if (e instanceof PaymentServiceError) {
+        throw new PaymentError(e.message, e.code === "ALREADY_COLLECTED" ? "ALREADY_PAID" : "PARTIAL_NOT_CLOSEABLE");
+      }
+      throw e;
+    }
   }
 
   if (order.paymentStatus === "FULLY_PAID") {

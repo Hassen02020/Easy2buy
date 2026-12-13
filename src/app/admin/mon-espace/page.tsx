@@ -22,6 +22,7 @@ import type { StaffRole, OrderStatus } from "@/db/schema";
 // ---------------------------------------------------------------------------
 
 const STATUS_META: Record<OrderStatus, { label: string; color: string; bg: string }> = {
+  AWAITING_ADVANCE: { label: "Avance attendue", color: "text-orange-700", bg: "bg-orange-50" },
   PENDING:   { label: "En attente",  color: "text-amber-700",  bg: "bg-amber-50" },
   CONFIRMED: { label: "Confirmée",   color: "text-blue-700",   bg: "bg-blue-50" },
   PREPARING: { label: "Préparation", color: "text-purple-700", bg: "bg-purple-50" },

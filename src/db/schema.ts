@@ -8,8 +8,10 @@ import {
   boolean,
   timestamp,
   index,
+  uniqueIndex,
+  check,
 } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 
 // ---------------------------------------------------------------------------
 // Enums
@@ -17,6 +19,7 @@ import { relations } from "drizzle-orm";
 
 /** Cycle de vie d'une commande */
 export const orderStatusEnum = pgEnum("order_status", [
+  "AWAITING_ADVANCE", // en attente d'avance : commande créée, avance de 20 % non encore vérifiée
   "PENDING",    // reçue, en attente de confirmation
   "CONFIRMED",  // confirmée par l'admin
   "PREPARING",  // en cours de préparation
@@ -144,6 +147,18 @@ export const orders = pgTable(
     customerCity: text("customer_city").notNull(),
     customerAddress: text("customer_address").notNull(),
     notes: text("notes"),
+    /**
+     * Modèle de paiement : 'COD' (historique, tout à la livraison) ou 'ADVANCE_20' (avance de 20 % en ligne,
+     * vérifiée côté serveur, solde à la livraison).
+     */
+    paymentModel: text("payment_model").notNull().default("COD"),
+    /** Avance exigée (20 % des produits après remises, hors livraison), en TND. 0 pour le modèle COD. */
+    advanceRequired: numeric("advance_required", { precision: 10, scale: 3 }).notNull().default("0"),
+    /** Date limite de paiement de l'avance ; au-delà, la commande peut être annulée et le stock libéré. */
+    advanceDeadlineAt: timestamp("advance_deadline_at"),
+    /** Anomalie de paiement à traiter par un humain (paiement tardif, doublon, écart de montant). */
+    needsPaymentReview: boolean("needs_payment_review").notNull().default(false),
+    paymentReviewReason: text("payment_review_reason"),
     /** Jeton d'accès public aléatoire (suivi complet, facture) remis au client à la commande */
     accessToken: text("access_token").unique(),
     /** Montants */
@@ -249,6 +264,113 @@ export const orderItems = pgTable("order_items", {
 // ---------------------------------------------------------------------------
 // Table: audit_log  (traçabilité des changements de statut)
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Paiements : transactions, journal des notifications prestataires, remboursements
+// Montants en MILLIMES (entiers) : aucune imprécision. Le statut de paiement est INDÉPENDANT
+// du statut de livraison de la commande.
+// ---------------------------------------------------------------------------
+
+export const paymentTxKindEnum = pgEnum("payment_tx_kind", ["ADVANCE", "BALANCE"]);
+
+export const paymentTxStatusEnum = pgEnum("payment_tx_status", [
+  "pending",             // créée, en attente du prestataire
+  "processing",          // le prestataire traite le paiement
+  "paid",                // payée ET vérifiée côté serveur
+  "failed",              // refusée / échouée
+  "cancelled",           // annulée avant paiement
+  "partially_refunded",
+  "refunded",
+]);
+
+export const refundStatusEnum = pgEnum("refund_status", ["pending", "succeeded", "failed"]);
+
+export const paymentTransactions = pgTable(
+  "payment_transactions",
+  {
+    id: serial("id").primaryKey(),
+    orderId: integer("order_id").references(() => orders.id, { onDelete: "restrict" }).notNull(),
+    kind: paymentTxKindEnum("kind").notNull(),
+    /** code du prestataire (konnect, flouci, d17, clictopay…, 'cash' pour le solde, 'simulation' en test) */
+    providerCode: text("provider_code").notNull(),
+    status: paymentTxStatusEnum("status").notNull().default("pending"),
+    /** montant attendu, en millimes */
+    amountMillimes: integer("amount_millimes").notNull(),
+    currency: text("currency").notNull().default("TND"),
+    /** montant déjà remboursé, en millimes */
+    refundedMillimes: integer("refunded_millimes").notNull().default(0),
+    /** clé d'idempotence : une même clé ne crée jamais deux transactions */
+    idempotencyKey: text("idempotency_key").notNull(),
+    /** référence côté prestataire (obtenue à la création ou à la notification) */
+    providerReference: text("provider_reference"),
+    /** personne qui a encaissé le solde (livreur) */
+    collectedBy: integer("collected_by").references(() => staff.id),
+    paidAt: timestamp("paid_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (t) => [
+    index("payment_tx_order_idx").on(t.orderId),
+    index("payment_tx_status_idx").on(t.status),
+    // Miroir des contraintes de drizzle/0007_advance_payments.sql (la migration SQL fait foi)
+    uniqueIndex("payment_tx_idempotency_unique").on(t.idempotencyKey),
+    uniqueIndex("payment_tx_provider_ref_unique").on(t.providerCode, t.providerReference).where(sql`${t.providerReference} IS NOT NULL`),
+    uniqueIndex("payment_tx_one_inflight_advance").on(t.orderId).where(sql`${t.kind} = 'ADVANCE' AND ${t.status} IN ('pending', 'processing')`),
+    uniqueIndex("payment_tx_one_balance").on(t.orderId).where(sql`${t.kind} = 'BALANCE' AND ${t.status} IN ('paid', 'partially_refunded')`),
+    check("payment_tx_amount_positive", sql`${t.amountMillimes} > 0`),
+    check("payment_tx_currency_tnd", sql`${t.currency} = 'TND'`),
+    check("payment_tx_refund_bounds", sql`${t.refundedMillimes} >= 0 AND ${t.refundedMillimes} <= ${t.amountMillimes}`),
+  ]
+);
+
+export const paymentEvents = pgTable(
+  "payment_events",
+  {
+    id: serial("id").primaryKey(),
+    providerCode: text("provider_code").notNull(),
+    /** identifiant d'événement du prestataire : unique par prestataire (idempotence des notifications) */
+    providerEventId: text("provider_event_id").notNull(),
+    transactionId: integer("transaction_id").references(() => paymentTransactions.id),
+    eventType: text("event_type").notNull(),
+    signatureValid: boolean("signature_valid").notNull(),
+    amountMillimes: integer("amount_millimes"),
+    currency: text("currency"),
+    /** résultat du traitement : applied, duplicate, ignored, amount_mismatch, late_payment, double_payment… */
+    outcome: text("outcome").notNull(),
+    /** empreinte du corps reçu (le corps brut n'est pas conservé : il peut contenir des données personnelles) */
+    payloadHash: text("payload_hash").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [
+    index("payment_events_tx_idx").on(t.transactionId),
+    uniqueIndex("payment_events_provider_event_unique").on(t.providerCode, t.providerEventId),
+  ]
+);
+
+export const refunds = pgTable(
+  "refunds",
+  {
+    id: serial("id").primaryKey(),
+    transactionId: integer("transaction_id").references(() => paymentTransactions.id).notNull(),
+    orderId: integer("order_id").references(() => orders.id).notNull(),
+    amountMillimes: integer("amount_millimes").notNull(),
+    reason: text("reason").notNull(),
+    status: refundStatusEnum("status").notNull().default("pending"),
+    idempotencyKey: text("idempotency_key").notNull(),
+    providerRefundReference: text("provider_refund_reference"),
+    requestedBy: integer("requested_by").references(() => staff.id),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (t) => [
+    index("refunds_tx_idx").on(t.transactionId),
+    uniqueIndex("refunds_idempotency_unique").on(t.idempotencyKey),
+    check("refunds_amount_positive", sql`${t.amountMillimes} > 0`),
+  ]
+);
+
+export type PaymentTxStatus = (typeof paymentTxStatusEnum.enumValues)[number];
+export type PaymentTxKind = (typeof paymentTxKindEnum.enumValues)[number];
 
 /** Tentatives échouées (connexion, suivi de commande) : limitation de débit partagée entre instances. */
 export const authAttempts = pgTable(
