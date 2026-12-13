@@ -131,6 +131,11 @@ export function getProvider(code: string): PaymentProvider | null {
   return getEnabledProviders().find((p) => p.code === code) ?? null;
 }
 
+/** L'avance de 20 % est-elle EXIGÉE par le commerce (drapeau) ? Indépendant de la disponibilité d'un prestataire. */
+export function advanceRequired(): boolean {
+  return process.env.ADVANCE_MODEL_ENABLED === "1";
+}
+
 /** L'avance en ligne est-elle activée ? Désactivé par défaut : aucun changement tant que ce n'est pas demandé. */
 export function advanceModelEnabled(): boolean {
   return process.env.ADVANCE_MODEL_ENABLED === "1" && getEnabledProviders().length > 0;

@@ -14,6 +14,11 @@ import {
 import { useCartStore } from "@/store/cart";
 import { calculateDeliveryFee, MAX_ITEMS_PER_ORDER } from "@/lib/delivery";
 import { ContactBlock } from "@/components/ContactBlock";
+import { AdvanceCheckoutStep } from "@/components/advance/AdvanceCheckoutStep";
+import { Alert, Skeleton } from "@/components/advance/ui";
+import { useAdvanceConfig } from "@/components/advance/useAdvanceConfig";
+import { ADVANCE_TEXT } from "@/lib/payments/advance-i18n";
+import type { Lang } from "@/lib/payments/format";
 
 const MIN_ADVANCE_RATIO = 0.4; // 40% minimum
 
@@ -231,9 +236,13 @@ function StepBar({ step }: { step: 1 | 2 }) {
 
 interface OrderFormProps {
   onSuccess?: () => void;
+  /** langue de l'interface (le parcours d'avance est bilingue FR/AR) */
+  lang?: Lang;
 }
 
-export function OrderForm({ onSuccess }: OrderFormProps) {
+export function OrderForm({ onSuccess, lang = "fr" }: OrderFormProps) {
+  // Moyens de paiement d'avance réellement disponibles (vide tant qu'aucun prestataire n'est opérationnel)
+  const advanceCfg = useAdvanceConfig();
   const [step, setStep]           = useState<1 | 2>(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted]  = useState(false);
@@ -385,6 +394,43 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur lors de l'envoi");
     } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // Parcours « avance de 20 % » : le navigateur n'envoie AUCUN montant, seulement articles, client et moyen choisi.
+  // La confirmation dépend uniquement de la vérification serveur : on redirige vers la page de suivi du paiement.
+  const submitAdvance = async (provider: string) => {
+    const data = getValues();
+    const atx = ADVANCE_TEXT[lang];
+    setSubmitting(true);
+    setError(null);
+    const validItems = items
+      .map((i) => ({ productId: parseInt(i.id, 10), quantity: i.quantity }))
+      .filter((i) => !isNaN(i.productId) && i.productId > 0);
+    if (validItems.length === 0) { setError(atx.errors.generic); setSubmitting(false); return; }
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: data.name, customerPhone: data.phone, customerCity: data.city,
+          customerAddress: data.address, notes: data.notes, items: validItems, advanceProvider: provider,
+        }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(res.status === 503 ? atx.errors.unavailable : res.status === 409 ? atx.errors.stock : res.status === 429 ? atx.errors.tooMany : atx.errors.generic);
+        setSubmitting(false);
+        return;
+      }
+      clearCart();
+      onSuccess?.();
+      const redirect = typeof body.payment?.redirectUrl === "string" && body.payment.redirectUrl.startsWith("https://") ? body.payment.redirectUrl : null;
+      // On ne marque jamais la commande « payée » ici : la page de suivi interroge le serveur.
+      window.location.assign(redirect ?? `/commande/${encodeURIComponent(body.trackingToken)}`);
+    } catch {
+      setError(atx.errors.network);
       setSubmitting(false);
     }
   };
@@ -613,8 +659,27 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
           </motion.div>
         )}
 
-        {/* ── ÉTAPE 2 : Paiement ── */}
-        {step === 2 && (
+        {/* ── ÉTAPE 2 : Paiement avec avance de 20 % (interface bilingue) ── */}
+        {step === 2 && advanceCfg.advanceRequired && (
+          <motion.div key="step2-advance" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
+            <AdvanceCheckoutStep
+              lang={lang}
+              items={items.map((i) => ({ productId: parseInt(i.id, 10), quantity: i.quantity })).filter((i) => !isNaN(i.productId) && i.productId > 0)}
+              city={cityValue2 ?? ""}
+              methods={advanceCfg.methods}
+              onBack={() => setStep(1)}
+              onSubmit={submitAdvance}
+              submitting={submitting}
+              error={error}
+            />
+          </motion.div>
+        )}
+        {step === 2 && !advanceCfg.ready && (
+          <div aria-busy="true"><Skeleton className="h-40" /></div>
+        )}
+
+        {/* ── ÉTAPE 2 : Paiement (mode historique : paiement à la livraison) ── */}
+        {step === 2 && advanceCfg.ready && !advanceCfg.advanceRequired && (
           <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-5">
             <div className="flex items-center gap-2">
               <button onClick={() => setStep(1)} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
@@ -629,7 +694,7 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
             </div>
 
             {/* COD vs Hybride */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <button
                 type="button"
                 onClick={() => setPayMode("COD")}
@@ -644,19 +709,8 @@ export function OrderForm({ onSuccess }: OrderFormProps) {
                 <span className="text-xs text-gray-400 text-center">Espèces remises au livreur</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setPayMode("HYBRID")}
-                className={`flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all ${
-                  payMode === "HYBRID" ? "border-forest-500 bg-forest-50" : "border-gray-200 bg-white hover:border-gray-300"
-                }`}
-              >
-                <Smartphone size={28} className={payMode === "HYBRID" ? "text-forest-600" : "text-gray-400"} />
-                <span className={`text-sm font-bold ${payMode === "HYBRID" ? "text-forest-700" : "text-gray-600"}`}>
-                  Payer une avance
-                </span>
-                <span className="text-xs text-gray-400 text-center">D17 / Flouci / Virement</span>
-              </button>
+              {/* Option « avance » déclarative RETIRÉE : le serveur ignorait ce montant et l'écran annonçait à tort
+                  une avance enregistrée. L'avance de 20 % passe désormais par le parcours vérifié côté serveur. */}
             </div>
 
             {/* Mode COD : récap */}

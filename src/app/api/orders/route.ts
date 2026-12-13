@@ -21,14 +21,14 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, gt, sql } from "drizzle-orm";
 import { db, withTransaction } from "@/db";
 import { products, orders, orderItems, customerProfiles } from "@/db/schema";
 import { calculateDeliveryFee } from "@/lib/delivery";
 import { newAccessToken } from "@/lib/order-access";
 import { computeOrderAmounts, parseTnd, toDecimalString } from "@/lib/money";
 import { advanceDeadline, startAdvancePayment } from "@/lib/payments/service";
-import { advanceModelEnabled, getEnabledProviders } from "@/lib/payments/providers";
+import { advanceModelEnabled, advanceRequired, getEnabledProviders } from "@/lib/payments/providers";
 import { clientIp, consume } from "@/lib/throttle";
 import { notifyOrderStatusChange } from "@/lib/notifications";
 import { calcLineProfit } from "@/lib/profitability";
@@ -115,13 +115,39 @@ export async function POST(req: NextRequest) {
   // Modèle « avance de 20 % » : désactivé par défaut. Lorsqu'il est actif, le montant, l'avance et le moyen
   // de paiement viennent EXCLUSIVEMENT du serveur : paymentMethod, advanceAmount et paymentRef du client sont ignorés.
   const advanceMode = advanceModelEnabled();
+  // L'avance est exigée mais aucun moyen n'est opérationnel : on NE bascule PAS silencieusement sur le paiement
+  // intégral à la livraison. La commande est refusée, sans rien créer ni réserver.
+  if (advanceRequired() && !advanceMode) {
+    return NextResponse.json(
+      { error: "Le paiement de l'avance est momentanément indisponible. Votre commande n'a pas été enregistrée.", code: "ADVANCE_UNAVAILABLE" },
+      { status: 503, headers: { "Retry-After": "300" } }
+    );
+  }
   if (advanceMode && !getEnabledProviders().some((p) => p.code === data.advanceProvider)) {
     return NextResponse.json({ error: "Moyen de paiement de l'avance indisponible" }, { status: 422 });
   }
 
   try {
     // 2. Transaction ACID
-    const newOrder = await withTransaction(async (tx) => {
+    const created = await withTransaction(async (tx) => {
+      // Protection contre la double soumission (double clic, double onglet, requêtes simultanées) : un verrou
+      // consultatif par numéro de téléphone sérialise les commandes concurrentes ; une commande identique
+      // (mêmes articles), toujours en attente d'avance et créée il y a moins de 2 minutes, est renvoyée au lieu
+      // d'être dupliquée.
+      if (advanceMode) {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${data.customerPhone}))`);
+        const recent = await tx.select().from(orders).where(and(
+          eq(orders.customerPhone, data.customerPhone),
+          eq(orders.status, "AWAITING_ADVANCE"),
+          gt(orders.createdAt, new Date(Date.now() - 2 * 60_000))
+        ));
+        const sig = (xs: { productId: number; quantity: number }[]) => xs.map((x) => `${x.productId}x${x.quantity}`).sort().join("|");
+        for (const prev of recent) {
+          const prevItems = await tx.select().from(orderItems).where(eq(orderItems.orderId, prev.id));
+          if (sig(prevItems) === sig(data.items)) return { order: prev, reused: true };
+        }
+      }
+
       // ── Étape A : Vérification du stock pour chaque article ──────────────
       // Le FOR UPDATE n'est pas disponible via Drizzle ORM directement ;
       // on utilise sql`` pour l'exprimer si nécessaire en prod haute concurrence.
@@ -166,6 +192,8 @@ export async function POST(req: NextRequest) {
       const amounts = advanceMode
         ? computeOrderAmounts(enrichedItems.map((i) => ({ unitPrice: i.product.price, quantity: i.quantity })), delivery.fee)
         : null;
+      // Une avance arrondie à zéro ne pourrait pas être encaissée : la commande est refusée avant toute écriture
+      if (amounts && amounts.advance <= 0) throw new StockError("Montant de commande trop faible pour une avance.");
 
       // ── Étape C : Création de la commande (statut PENDING) ────────────────
       const [inserted] = await tx
@@ -215,8 +243,15 @@ export async function POST(req: NextRequest) {
       }
 
       // La transaction sera COMMIT ici si aucune exception n'est levée.
-      return inserted;
+      return { order: inserted, reused: false };
     });
+    const newOrder = created.order;
+    if (created.reused) {
+      return NextResponse.json(
+        { success: true, reused: true, orderId: newOrder.id, trackingToken: newOrder.accessToken, status: newOrder.status },
+        { status: 200 }
+      );
+    }
 
     // 3. Notification asynchrone (fire-and-forget — ne bloque pas la réponse)
     // Modèle avance : aucune notification de « commande reçue » avant la confirmation de l'avance.

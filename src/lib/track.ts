@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { orderItems, orders } from "@/db/schema";
 import { maskName } from "@/lib/order-access";
+import { getCustomerPaymentView } from "@/lib/payments/customer-view";
 
 const STATUS_STEPS = ["PENDING", "CONFIRMED", "PREPARING", "SHIPPED", "DELIVERED"] as const;
 
@@ -15,8 +16,11 @@ type OrderRow = typeof orders.$inferSelect;
  *             false = accès par téléphone (nom masqué, jamais de facture).
  */
 export async function buildTrackPayload(order: OrderRow, full: boolean) {
+  // Vue de paiement (avance de 20 %) : uniquement pour l'accès complet par jeton, jamais via le simple téléphone
+  const payment = full ? await getCustomerPaymentView(order) : null;
+
   if (order.status === "CANCELLED" || order.status === "RETURNED") {
-    return { id: order.id, status: order.status, createdAt: order.createdAt, items: [], cancelled: true };
+    return { id: order.id, status: order.status, createdAt: order.createdAt, items: [], cancelled: true, payment };
   }
 
   const items = await db
@@ -52,5 +56,6 @@ export async function buildTrackPayload(order: OrderRow, full: boolean) {
     totalSteps: STATUS_STEPS.length,
     // La facture n'est proposée qu'avec le jeton d'accès (jamais via le simple téléphone).
     canPrintInvoice: full && canInvoice,
+    payment,
   };
 }

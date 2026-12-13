@@ -22,6 +22,16 @@ const config: Config = {
           900: "#14532d",
           950: "#052e16",
         },
+        // Identité Easy2Buy : bleu principal #003878 (brand-700) et accent orange chaleureux.
+        // Le texte blanc sur brand-700 : 12,2:1 ; sur accent-600 : 5,2:1 (AA).
+        brand: {
+          50: "#eef4fb", 100: "#d9e6f5", 200: "#b3cdea", 300: "#7fa8d6", 400: "#4a7fbc",
+          500: "#1f5a9e", 600: "#0a4789", 700: "#003878", 800: "#002d61", 900: "#00214a",
+        },
+        accent: {
+          50: "#fff7ed", 100: "#ffedd5", 200: "#fed7aa", 300: "#fdba74", 400: "#fb923c",
+          500: "#f97316", 600: "#c2410c", 700: "#9a3412",
+        },
         cream: {
           50: "#fefdf8",
           100: "#fdf9ec",
@@ -30,7 +40,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        // Pile système compatible arabe : aucune police distante (rapide sur réseau mobile)
+        sans: ["var(--font-geist-sans)", "system-ui", "-apple-system", "Segoe UI", "Noto Sans Arabic", "Tahoma", "sans-serif"],
       },
       animation: {
         "fade-up": "fadeUp 0.6s ease-out forwards",

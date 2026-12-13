@@ -19,7 +19,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        {/* Langue et sens d'écriture appliqués AVANT le premier affichage : le RTL arabe est réel dès le chargement,
+            sans clignotement en LTR. Même clé que useLang (easy2buy_lang). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var l=localStorage.getItem('easy2buy_lang');if(l==='ar'||l==='fr'){var d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr'}}catch(e){}",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
