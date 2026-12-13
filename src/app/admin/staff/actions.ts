@@ -5,6 +5,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { staff } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { requireStaff } from "@/lib/session";
 
 const staffSchema = z.object({
   id:    z.coerce.number().optional(),
@@ -15,6 +16,7 @@ const staffSchema = z.object({
 });
 
 export async function createStaff(fd: FormData) {
+  await requireStaff(["ADMIN"]);
   const parsed = staffSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { error: parsed.error.errors[0].message };
 
@@ -30,6 +32,7 @@ export async function createStaff(fd: FormData) {
 }
 
 export async function updateStaff(fd: FormData) {
+  await requireStaff(["ADMIN"]);
   const parsed = staffSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { error: parsed.error.errors[0].message };
 
@@ -47,6 +50,7 @@ export async function updateStaff(fd: FormData) {
 }
 
 export async function toggleStaffActive(fd: FormData) {
+  await requireStaff(["ADMIN"]);
   const id     = parseInt(fd.get("id") as string, 10);
   const active = fd.get("active") === "true";
   if (isNaN(id)) return;

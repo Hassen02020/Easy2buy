@@ -6,7 +6,8 @@ import { Loader2, LogIn, Leaf } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [staffId, setStaffId] = useState("");
+  const [email, setEmail]       = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError]     = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -18,7 +19,7 @@ export default function LoginPage() {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ staffId: parseInt(staffId, 10) }),
+        body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error ?? "Erreur"); return; }
@@ -39,21 +40,34 @@ export default function LoginPage() {
           <span className="text-2xl font-extrabold text-forest-700">Easy2Buy</span>
         </div>
         <h1 className="text-lg font-bold text-gray-800 mb-1 text-center">Accès Staff</h1>
-        <p className="text-sm text-gray-500 mb-6 text-center">Connectez-vous avec votre ID staff</p>
+        <p className="text-sm text-gray-500 mb-6 text-center">Connectez-vous avec votre email et votre mot de passe</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="staffId" className="block text-sm font-medium text-gray-700 mb-1">
-              ID Staff
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              Email
             </label>
             <input
-              id="staffId"
-              type="number"
-              min="1"
+              id="email"
+              type="email"
+              autoComplete="username"
               required
-              value={staffId}
-              onChange={e => setStaffId(e.target.value)}
-              placeholder="Ex: 1"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-forest-500 focus:border-transparent outline-none"
+            />
+          </div>
+          <div>
+            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              Mot de passe
+            </label>
+            <input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={e => setPassword(e.target.value)}
               className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-forest-500 focus:border-transparent outline-none"
             />
           </div>

@@ -2,10 +2,17 @@
  * PATCH /api/orders/[id]/status
  * --------------------------------
  * Met à jour le statut d'une commande via la machine d'état.
+ * Accès : session staff obligatoire.
+ *  - ADMIN et AGENT : toute transition autorisée par la machine d'état.
+ *  - LIVREUR : uniquement DELIVERED ou RETURNED, et seulement sur une commande qui lui est assignée.
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { orders } from "@/db/schema";
+import { getSession } from "@/lib/session";
 import { updateOrderStatus, InvalidTransitionError, OrderNotFoundError } from "@/lib/order-status";
 
 const patchSchema = z.object({
@@ -17,10 +24,15 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json({ error: "Non authentifié" }, { status: 401 });
+  }
+
   const { id } = await params;
   const orderId = parseInt(id, 10);
 
-  if (isNaN(orderId)) {
+  if (isNaN(orderId) || orderId <= 0) {
     return NextResponse.json({ error: "ID invalide" }, { status: 400 });
   }
 
@@ -39,18 +51,36 @@ export async function PATCH(
     );
   }
 
-  try {
-    const { status, courierRemarks } = parsed.data;
+  const { status, courierRemarks } = parsed.data;
 
+  // Autorisation par rôle
+  if (session.role === "LIVREUR") {
+    if (status !== "DELIVERED" && status !== "RETURNED") {
+      return NextResponse.json({ error: "Accès refusé" }, { status: 403 });
+    }
+    const [own] = await db
+      .select({ deliveredBy: orders.deliveredBy })
+      .from(orders)
+      .where(eq(orders.id, orderId));
+    if (!own || own.deliveredBy !== session.id) {
+      // Même réponse qu'une commande inexistante : pas d'information sur les commandes des autres
+      return NextResponse.json({ error: "Commande introuvable" }, { status: 404 });
+    }
+  } else if (session.role !== "ADMIN" && session.role !== "AGENT") {
+    return NextResponse.json({ error: "Accès refusé" }, { status: 403 });
+  }
+
+  try {
     // Persister les remarques livreur si fournies
     if (courierRemarks) {
-      const { db } = await import("@/db");
-      const { orders } = await import("@/db/schema");
-      const { eq } = await import("drizzle-orm");
       await db.update(orders).set({ courierRemarks }).where(eq(orders.id, orderId));
     }
 
-    const updated = await updateOrderStatus(orderId, status, { note: courierRemarks });
+    const updated = await updateOrderStatus(orderId, status, {
+      staffId: session.id,
+      staffName: session.name,
+      note: courierRemarks,
+    });
     return NextResponse.json({ success: true, order: updated });
   } catch (err) {
     if (err instanceof OrderNotFoundError) {

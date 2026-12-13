@@ -72,6 +72,7 @@ const PAYMENT_STATUS_LABELS: Record<string, { label: string; color: string }> = 
 
 export default function SuiviPage() {
   const [orderId, setOrderId] = useState("");
+  const [phone4, setPhone4] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult]   = useState<TrackResult | null>(null);
   const [error, setError]     = useState<string | null>(null);
@@ -79,14 +80,15 @@ export default function SuiviPage() {
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     const id = orderId.trim().replace(/^#/, "");
-    if (!id) return;
+    const p = phone4.replace(/\D/g, "");
+    if (!id || p.length !== 4) { setError("Saisissez le numéro de commande et les 4 derniers chiffres de votre téléphone."); return; }
 
     setLoading(true);
     setError(null);
     setResult(null);
 
     try {
-      const res = await fetch(`/api/orders/${id}/track`);
+      const res = await fetch(`/api/orders/${id}/track?p=${p}`);
       if (res.status === 404) { setError("Aucune commande trouvée avec ce numéro."); return; }
       if (!res.ok)             { setError("Erreur lors de la recherche. Réessayez."); return; }
       const data: TrackResult = await res.json();
@@ -122,7 +124,7 @@ export default function SuiviPage() {
             <PackageSearch size={28} className="text-forest-600" />
           </div>
           <h1 className="text-2xl font-extrabold text-gray-900">Suivre ma commande</h1>
-          <p className="text-gray-500 text-sm">Saisissez le numéro reçu lors de votre commande</p>
+          <p className="text-gray-500 text-sm">Saisissez le numéro reçu lors de votre commande et les 4 derniers chiffres de votre téléphone</p>
         </div>
 
         {/* Search form */}
@@ -138,9 +140,19 @@ export default function SuiviPage() {
               className="w-full pl-7 pr-4 py-3 rounded-2xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-forest-400 shadow-sm"
             />
           </div>
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={4}
+            value={phone4}
+            onChange={e => setPhone4(e.target.value)}
+            placeholder="4 derniers chiffres du téléphone"
+            aria-label="4 derniers chiffres du téléphone"
+            className="w-44 px-4 py-3 rounded-2xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-forest-400 shadow-sm"
+          />
           <button
             type="submit"
-            disabled={loading || !orderId.trim()}
+            disabled={loading || !orderId.trim() || phone4.replace(/\D/g, "").length !== 4}
             className="flex items-center gap-2 bg-forest-600 hover:bg-forest-700 disabled:bg-gray-300 text-white font-bold px-5 py-3 rounded-2xl transition-colors shadow-sm"
           >
             {loading
@@ -300,7 +312,7 @@ export default function SuiviPage() {
               {/* Bouton facture */}
               {result.canPrintInvoice && (
                 <motion.a
-                  href={`/suivi/${result.id}/facture`}
+                  href={`/suivi/${result.id}/facture?p=${phone4.replace(/\D/g, "")}`}
                   target="_blank"
                   whileHover={{ scale: 1.02 }}
                   className="flex items-center justify-between bg-forest-600 hover:bg-forest-700 text-white font-bold px-6 py-4 rounded-3xl shadow-md transition-colors"

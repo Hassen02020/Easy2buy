@@ -2,6 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { orders, orderItems } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { phoneLast4Matches } from "@/lib/order-access";
+import { clearFailures, clientIp, recentFailures, recordFailure } from "@/lib/throttle";
+
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_FAILS_PER_IP = 10;
+const NOT_FOUND = { error: "Aucune commande trouvée avec ces informations." };
 
 const STATUS_STEPS = [
   "PENDING",
@@ -12,7 +18,7 @@ const STATUS_STEPS = [
 ] as const;
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
@@ -22,8 +28,19 @@ export async function GET(
     return NextResponse.json({ error: "Numéro invalide" }, { status: 400 });
   }
 
+  // Second facteur : 4 derniers chiffres du téléphone de la commande.
+  const p = req.nextUrl.searchParams.get("p");
+  const ipKey = `track:ip:${clientIp(req.headers)}`;
+  if ((await recentFailures(ipKey, WINDOW_MS)) >= MAX_FAILS_PER_IP) {
+    return NextResponse.json(
+      { error: "Trop de tentatives. Réessayez plus tard." },
+      { status: 429, headers: { "Retry-After": "900" } }
+    );
+  }
+
   const [order] = await db
     .select({
+      customerPhone: orders.customerPhone,
       id: orders.id,
       customerName: orders.customerName,
       customerCity: orders.customerCity,
@@ -41,9 +58,12 @@ export async function GET(
     .from(orders)
     .where(eq(orders.id, orderId));
 
-  if (!order) {
-    return NextResponse.json({ error: "Commande introuvable" }, { status: 404 });
+  // Même réponse pour « commande inexistante » et « téléphone incorrect » : pas d'énumération.
+  if (!order || !phoneLast4Matches(order.customerPhone, p)) {
+    await recordFailure(ipKey, WINDOW_MS);
+    return NextResponse.json(NOT_FOUND, { status: 404 });
   }
+  await clearFailures(ipKey);
 
   // Ne pas exposer les infos si annulée/retournée — retourner statut minimal
   if (order.status === "CANCELLED" || order.status === "RETURNED") {

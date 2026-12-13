@@ -22,6 +22,7 @@ import {
   PaymentError,
 } from "@/lib/payment";
 import { requireAccess, RBACError } from "@/lib/rbac";
+import { requireStaff, getSession } from "@/lib/session";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -61,6 +62,7 @@ const productSchema = z.object({
 });
 
 export async function upsertProduct(formData: FormData) {
+  await requireStaff(["ADMIN"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = productSchema.safeParse(raw);
 
@@ -110,6 +112,7 @@ export async function upsertProduct(formData: FormData) {
 // ---------------------------------------------------------------------------
 
 export async function deleteProduct(id: number) {
+  await requireStaff(["ADMIN"]);
   await db.update(products).set({ active: false }).where(eq(products.id, id));
   revalidatePath("/admin/products");
 }
@@ -126,6 +129,7 @@ const statusSchema = z.object({
 });
 
 export async function changeOrderStatus(formData: FormData) {
+  await requireStaff(["ADMIN", "AGENT"]);
   const parsed = statusSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: "Données invalides" };
 
@@ -179,6 +183,7 @@ const assignSchema = z.object({
 });
 
 export async function assignOrder(formData: FormData) {
+  await requireStaff(["ADMIN", "AGENT"]);
   const parsed = assignSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: "Données invalides" };
 
@@ -210,6 +215,7 @@ const setPaymentSchema = z.object({
 });
 
 export async function setOrderPayment(formData: FormData): Promise<{ error?: string }> {
+  await requireStaff(["ADMIN", "AGENT"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = setPaymentSchema.safeParse(raw);
 
@@ -257,6 +263,7 @@ const confirmPaymentSchema = z.object({
 });
 
 export async function confirmDeliveryPayment(formData: FormData): Promise<{ error?: string; collected?: number }> {
+  await requireStaff(["ADMIN", "LIVREUR"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = confirmPaymentSchema.safeParse(raw);
 
@@ -302,7 +309,7 @@ export async function assignTask(formData: FormData): Promise<{ error?: string }
   const orderId    = Number(formData.get("orderId"));
   const role       = String(formData.get("role")) as "assignedTo" | "preparedBy" | "packedBy" | "deliveredBy";
   const staffId    = Number(formData.get("staffId")) || null;
-  const actorRole  = String(formData.get("actorRole") ?? "") as StaffRole;
+  const actorRole  = ((await getSession())?.role ?? null) as StaffRole | null;
 
   if (!orderId || !role) return { error: "Paramètres manquants." };
 
@@ -355,8 +362,8 @@ export async function assignTask(formData: FormData): Promise<{ error?: string }
 
 export async function markPacked(formData: FormData): Promise<{ error?: string }> {
   const orderId   = Number(formData.get("orderId"));
-  const staffId   = Number(formData.get("staffId")) || null;
-  const actorRole = String(formData.get("actorRole") ?? "") as StaffRole;
+  const staffId   = (await getSession())?.id ?? null;
+  const actorRole = ((await getSession())?.role ?? null) as StaffRole | null;
 
   if (!orderId) return { error: "orderId manquant." };
 
@@ -384,8 +391,8 @@ export async function markPacked(formData: FormData): Promise<{ error?: string }
 
 export async function markPrepared(formData: FormData): Promise<{ error?: string }> {
   const orderId   = Number(formData.get("orderId"));
-  const staffId   = Number(formData.get("staffId")) || null;
-  const actorRole = String(formData.get("actorRole") ?? "") as StaffRole;
+  const staffId   = (await getSession())?.id ?? null;
+  const actorRole = ((await getSession())?.role ?? null) as StaffRole | null;
 
   if (!orderId) return { error: "orderId manquant." };
 
@@ -413,8 +420,8 @@ export async function markPrepared(formData: FormData): Promise<{ error?: string
 
 export async function updateCustomerInfo(formData: FormData): Promise<{ error?: string }> {
   const orderId     = Number(formData.get("orderId"));
-  const staffId     = Number(formData.get("staffId")) || null;
-  const actorRole   = String(formData.get("actorRole") ?? "") as StaffRole;
+  const staffId     = (await getSession())?.id ?? null;
+  const actorRole   = ((await getSession())?.role ?? null) as StaffRole | null;
   const phone       = String(formData.get("customerPhone") ?? "").trim();
   const address     = String(formData.get("customerAddress") ?? "").trim();
   const city        = String(formData.get("customerCity") ?? "").trim();
@@ -468,6 +475,7 @@ export async function updateCustomerInfo(formData: FormData): Promise<{ error?: 
 // ---------------------------------------------------------------------------
 
 export async function updateDeliveryNotes(formData: FormData): Promise<void> {
+  await requireStaff(["ADMIN", "AGENT"]);
   const orderId = Number(formData.get("orderId"));
   const deliveryNotes = String(formData.get("deliveryNotes") ?? "").trim();
   if (!orderId) return;
@@ -485,6 +493,7 @@ export async function updateDeliveryNotes(formData: FormData): Promise<void> {
 // ---------------------------------------------------------------------------
 
 export async function updateCourierRemarks(formData: FormData): Promise<void> {
+  await requireStaff(["ADMIN", "LIVREUR"]);
   const orderId = Number(formData.get("orderId"));
   const courierRemarks = String(formData.get("courierRemarks") ?? "").trim();
   if (!orderId) return;

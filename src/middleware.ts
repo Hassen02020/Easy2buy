@@ -2,15 +2,16 @@
  * middleware.ts — RBAC strict sur /admin/*
  * -----------------------------------------
  * Chaque requête vers /admin/* est interceptée.
- * Si pas de cookie staffId → redirect /admin/login
+ * Si pas de session signée valide → redirect /admin/login
  * Si rôle insuffisant → redirect vers la page par défaut du rôle
  *
  * Note: le middleware ne peut pas appeler la DB (Edge runtime).
- * On stocke donc le rôle dans un cookie séparé `staffRole` (non sensible).
+ * Le rôle est lu dans le jeton signé ; les pages et actions revérifient en base.
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import type { StaffRole } from "@/db/schema";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth-token";
 
 const PAGE_PERMISSIONS: Record<string, StaffRole[]> = {
   "/admin/dashboard":  ["ADMIN"],
@@ -32,7 +33,7 @@ function defaultRedirect(role: StaffRole): string {
   }
 }
 
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Laisser passer login et API
@@ -42,11 +43,12 @@ export function middleware(req: NextRequest) {
 
   if (!pathname.startsWith("/admin")) return NextResponse.next();
 
-  const staffId   = req.cookies.get("staffId")?.value;
-  const staffRole = req.cookies.get("staffRole")?.value as StaffRole | undefined;
+  // Le rôle vient du jeton signé (HMAC) : un cookie modifié par le client est rejeté.
+  const payload = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
+  const staffRole = payload?.role;
 
-  // Pas connecté → login
-  if (!staffId || !staffRole) {
+  // Pas connecté ou jeton invalide → login
+  if (!payload || !staffRole) {
     const url = req.nextUrl.clone();
     url.pathname = "/admin/login";
     return NextResponse.redirect(url);

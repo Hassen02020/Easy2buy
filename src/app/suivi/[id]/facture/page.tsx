@@ -10,13 +10,17 @@ import { orders, orderItems } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import PrintButton from "./PrintButton";
+import { phoneLast4Matches } from "@/lib/order-access";
 
 export default async function FacturePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ p?: string }>;
 }) {
   const { id } = await params;
+  const { p } = await searchParams;
   const orderId = parseInt(id, 10);
   if (isNaN(orderId)) notFound();
 
@@ -25,7 +29,8 @@ export default async function FacturePage({
     .from(orders)
     .where(eq(orders.id, orderId));
 
-  if (!order) notFound();
+  // Second facteur : 4 derniers chiffres du téléphone (la facture contient des données personnelles)
+  if (!order || !phoneLast4Matches(order.customerPhone, p)) notFound();
 
   // Seules les commandes payées ont accès à la facture
   const canPrint =
