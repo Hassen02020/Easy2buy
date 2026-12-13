@@ -3,7 +3,7 @@ import { db } from "@/db";
 import { orders, orderItems } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { phoneLast4Matches } from "@/lib/order-access";
-import { clearFailures, clientIp, recentFailures, recordFailure } from "@/lib/throttle";
+import { clientIp, recentFailures, recordFailure } from "@/lib/throttle";
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILS_PER_IP = 10;
@@ -63,7 +63,7 @@ export async function GET(
     await recordFailure(ipKey, WINDOW_MS);
     return NextResponse.json(NOT_FOUND, { status: 404 });
   }
-  await clearFailures(ipKey);
+  // Pas de remise à zéro du compteur après un succès : sinon un attaquant l'effacerait en consultant sa propre commande.
 
   // Ne pas exposer les infos si annulée/retournée — retourner statut minimal
   if (order.status === "CANCELLED" || order.status === "RETURNED") {

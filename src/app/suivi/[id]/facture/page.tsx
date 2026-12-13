@@ -11,6 +11,8 @@ import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import PrintButton from "./PrintButton";
 import { phoneLast4Matches } from "@/lib/order-access";
+import { headers } from "next/headers";
+import { clientIp, recentFailures, recordFailure } from "@/lib/throttle";
 
 export default async function FacturePage({
   params,
@@ -29,8 +31,14 @@ export default async function FacturePage({
     .from(orders)
     .where(eq(orders.id, orderId));
 
-  // Second facteur : 4 derniers chiffres du téléphone (la facture contient des données personnelles)
-  if (!order || !phoneLast4Matches(order.customerPhone, p)) notFound();
+  // Second facteur : 4 derniers chiffres du téléphone (la facture contient des données personnelles).
+  // Même budget d'échecs par IP que le suivi (clé partagée) : pas d'essais illimités.
+  const ipKey = `track:ip:${clientIp(await headers())}`;
+  if ((await recentFailures(ipKey, 15 * 60 * 1000)) >= 10) notFound();
+  if (!order || !phoneLast4Matches(order.customerPhone, p)) {
+    await recordFailure(ipKey, 15 * 60 * 1000);
+    notFound();
+  }
 
   // Seules les commandes payées ont accès à la facture
   const canPrint =
