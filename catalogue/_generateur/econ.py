@@ -32,26 +32,27 @@ def millimes(x):                      # arrondi au plus proche, 0,5 vers le haut
 def advance(price_m):
     return millimes(F(price_m) * AVANCE_PCT)
 
-def compute(refs, price_tnd):
+def compute(refs, price_tnd, hyp=None, fob_factor=1):
+    H = {**HYP, **(hyp or {})}
     price = millimes(F(str(price_tnd)) * 1000)
-    fob = sum(F(str(ESTIM[r][0])) * 1000 for r in refs)
+    fob = sum(F(str(ESTIM[r][0])) * 1000 for r in refs) * F(fob_factor)
     comp = sum(F(str(ESTIM[r][1])) * 1000 for r in refs)
-    rendu = fob * HYP["coef_rendu"]
-    d = 1 - HYP["taux_refus"]
+    rendu = fob * H["coef_rendu"]
+    d = 1 - H["taux_refus"]
     appro = rendu - fob
-    casse = rendu * HYP["provision_casse"]
-    pub = F(HYP["pub_par_commande"]) / d
-    conf = F(HYP["confirmation"]) / d
-    pay = (HYP["frais_paiement_pct"] * advance(price) + HYP["frais_paiement_fixe"]) / d
-    refus = HYP["taux_refus"] * (HYP["cout_refus"] + HYP["perte_marchandise_refus"] * rendu) / d
-    autres = F(HYP["autres_variables"])
-    charges = fob + appro + HYP["emballage"] + casse + pub + conf + pay + refus + autres
+    casse = rendu * H["provision_casse"]
+    pub = F(H["pub_par_commande"]) / d
+    conf = F(H["confirmation"]) / d
+    pay = (H["frais_paiement_pct"] * advance(price) + H["frais_paiement_fixe"]) / d
+    refus = H["taux_refus"] * (H["cout_refus"] + H["perte_marchandise_refus"] * rendu) / d
+    autres = F(H["autres_variables"])
+    charges = fob + appro + H["emballage"] + casse + pub + conf + pay + refus + autres
     marge = price - charges
     lines = [
         ("prix_de_vente", price),
         ("cout_composants_depart", -fob),
         ("approvisionnement_fret_douane", -appro),
-        ("emballage", -F(HYP["emballage"])),
+        ("emballage", -F(H["emballage"])),
         ("provision_casse_defaut", -casse),
         ("publicite", -pub),
         ("confirmation_commande", -conf),
