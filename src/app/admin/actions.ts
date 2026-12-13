@@ -22,6 +22,17 @@ import {
   PaymentError,
 } from "@/lib/payment";
 import { requireAccess, RBACError } from "@/lib/rbac";
+import { requireStaff, getSession } from "@/lib/session";
+import type { StaffSession } from "@/lib/session";
+import { getNextStatuses } from "@/lib/order-status";
+
+
+/** Un LIVREUR n'agit que sur les commandes qui lui sont assignées (deliveredBy). ADMIN et AGENT : toutes. */
+async function livreurOwnsOrder(session: StaffSession, orderId: number): Promise<boolean> {
+  if (session.role !== "LIVREUR") return true;
+  const [row] = await db.select({ deliveredBy: orders.deliveredBy }).from(orders).where(eq(orders.id, orderId));
+  return !!row && row.deliveredBy === session.id;
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -61,6 +72,7 @@ const productSchema = z.object({
 });
 
 export async function upsertProduct(formData: FormData) {
+  await requireStaff(["ADMIN"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = productSchema.safeParse(raw);
 
@@ -110,6 +122,7 @@ export async function upsertProduct(formData: FormData) {
 // ---------------------------------------------------------------------------
 
 export async function deleteProduct(id: number) {
+  await requireStaff(["ADMIN"]);
   await db.update(products).set({ active: false }).where(eq(products.id, id));
   revalidatePath("/admin/products");
 }
@@ -126,13 +139,21 @@ const statusSchema = z.object({
 });
 
 export async function changeOrderStatus(formData: FormData) {
+  const session = await requireStaff(["ADMIN", "AGENT"]);
   const parsed = statusSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: "Données invalides" };
 
-  const { orderId, newStatus, staffId, note } = parsed.data;
+  // L'auteur est TOUJOURS la personne connectée (le champ staffId du formulaire est ignoré).
+  const { orderId, newStatus, note } = parsed.data;
+  const staffId = session.id;
 
   const [order] = await db.select().from(orders).where(eq(orders.id, orderId));
   if (!order) return { error: "Commande introuvable" };
+
+  // Machine d'état : un AGENT ne peut faire que les transitions autorisées. Seul un ADMIN peut corriger librement.
+  if (session.role !== "ADMIN" && !getNextStatuses(order.status).includes(newStatus as OrderStatus)) {
+    return { error: `Transition ${order.status} → ${newStatus} non autorisée` };
+  }
 
   // Résoudre le nom du staff pour le snapshot audit
   let staffName: string | null = null;
@@ -179,6 +200,7 @@ const assignSchema = z.object({
 });
 
 export async function assignOrder(formData: FormData) {
+  await requireStaff(["ADMIN", "AGENT"]);
   const parsed = assignSchema.safeParse(Object.fromEntries(formData.entries()));
   if (!parsed.success) return { error: "Données invalides" };
 
@@ -210,6 +232,7 @@ const setPaymentSchema = z.object({
 });
 
 export async function setOrderPayment(formData: FormData): Promise<{ error?: string }> {
+  const session = await requireStaff(["ADMIN", "AGENT"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = setPaymentSchema.safeParse(raw);
 
@@ -217,7 +240,8 @@ export async function setOrderPayment(formData: FormData): Promise<{ error?: str
     return { error: parsed.error.errors[0].message };
   }
 
-  const { orderId, mode, paymentMethod, advanceAmount, paymentRef, staffId } = parsed.data;
+  const { orderId, mode, paymentMethod, advanceAmount, paymentRef } = parsed.data;
+  const staffId = session.id; // auteur = personne connectée
 
   try {
     if (mode === "HYBRID") {
@@ -257,6 +281,7 @@ const confirmPaymentSchema = z.object({
 });
 
 export async function confirmDeliveryPayment(formData: FormData): Promise<{ error?: string; collected?: number }> {
+  const session = await requireStaff(["ADMIN", "LIVREUR"]);
   const raw = Object.fromEntries(formData.entries());
   const parsed = confirmPaymentSchema.safeParse(raw);
 
@@ -264,18 +289,22 @@ export async function confirmDeliveryPayment(formData: FormData): Promise<{ erro
     return { error: parsed.error.errors[0].message };
   }
 
-  // Récupérer le nom du staff si staffId fourni
-  let staffName: string | undefined;
-  if (parsed.data.staffId) {
-    const [member] = await db.select({ name: staff.name }).from(staff).where(eq(staff.id, parsed.data.staffId));
-    staffName = member?.name;
+  // Un livreur n'encaisse que SES commandes, et seulement une fois expédiées.
+  if (session.role === "LIVREUR") {
+    const [row] = await db
+      .select({ deliveredBy: orders.deliveredBy, status: orders.status })
+      .from(orders)
+      .where(eq(orders.id, parsed.data.orderId));
+    if (!row || row.deliveredBy !== session.id) return { error: "Commande introuvable" };
+    if (row.status !== "SHIPPED") return { error: "La commande n'est pas en cours de livraison" };
   }
 
   try {
+    // L'auteur est la personne connectée : le champ staffId du formulaire est ignoré.
     const result = await _confirmDelivery({
       orderId: parsed.data.orderId,
-      staffId: parsed.data.staffId,
-      staffName,
+      staffId: session.id,
+      staffName: session.name,
       paymentRef: parsed.data.paymentRef,
     });
 
@@ -302,7 +331,7 @@ export async function assignTask(formData: FormData): Promise<{ error?: string }
   const orderId    = Number(formData.get("orderId"));
   const role       = String(formData.get("role")) as "assignedTo" | "preparedBy" | "packedBy" | "deliveredBy";
   const staffId    = Number(formData.get("staffId")) || null;
-  const actorRole  = String(formData.get("actorRole") ?? "") as StaffRole;
+  const actorRole  = ((await getSession())?.role ?? null) as StaffRole | null;
 
   if (!orderId || !role) return { error: "Paramètres manquants." };
 
@@ -355,13 +384,17 @@ export async function assignTask(formData: FormData): Promise<{ error?: string }
 
 export async function markPacked(formData: FormData): Promise<{ error?: string }> {
   const orderId   = Number(formData.get("orderId"));
-  const staffId   = Number(formData.get("staffId")) || null;
-  const actorRole = String(formData.get("actorRole") ?? "") as StaffRole;
+  const staffId   = (await getSession())?.id ?? null;
+  const actorRole = ((await getSession())?.role ?? null) as StaffRole | null;
 
   if (!orderId) return { error: "orderId manquant." };
 
   try { requireAccess(actorRole, "MARK_PACKED"); }
   catch (e) { if (e instanceof RBACError) return { error: e.message }; throw e; }
+  {
+    const s0 = await getSession();
+    if (!s0 || !(await livreurOwnsOrder(s0, orderId))) return { error: "Commande introuvable" };
+  }
 
   let staffName: string | null = null;
   if (staffId) {
@@ -384,8 +417,8 @@ export async function markPacked(formData: FormData): Promise<{ error?: string }
 
 export async function markPrepared(formData: FormData): Promise<{ error?: string }> {
   const orderId   = Number(formData.get("orderId"));
-  const staffId   = Number(formData.get("staffId")) || null;
-  const actorRole = String(formData.get("actorRole") ?? "") as StaffRole;
+  const staffId   = (await getSession())?.id ?? null;
+  const actorRole = ((await getSession())?.role ?? null) as StaffRole | null;
 
   if (!orderId) return { error: "orderId manquant." };
 
@@ -413,8 +446,8 @@ export async function markPrepared(formData: FormData): Promise<{ error?: string
 
 export async function updateCustomerInfo(formData: FormData): Promise<{ error?: string }> {
   const orderId     = Number(formData.get("orderId"));
-  const staffId     = Number(formData.get("staffId")) || null;
-  const actorRole   = String(formData.get("actorRole") ?? "") as StaffRole;
+  const staffId     = (await getSession())?.id ?? null;
+  const actorRole   = ((await getSession())?.role ?? null) as StaffRole | null;
   const phone       = String(formData.get("customerPhone") ?? "").trim();
   const address     = String(formData.get("customerAddress") ?? "").trim();
   const city        = String(formData.get("customerCity") ?? "").trim();
@@ -468,6 +501,7 @@ export async function updateCustomerInfo(formData: FormData): Promise<{ error?: 
 // ---------------------------------------------------------------------------
 
 export async function updateDeliveryNotes(formData: FormData): Promise<void> {
+  await requireStaff(["ADMIN", "AGENT"]);
   const orderId = Number(formData.get("orderId"));
   const deliveryNotes = String(formData.get("deliveryNotes") ?? "").trim();
   if (!orderId) return;
@@ -485,7 +519,9 @@ export async function updateDeliveryNotes(formData: FormData): Promise<void> {
 // ---------------------------------------------------------------------------
 
 export async function updateCourierRemarks(formData: FormData): Promise<void> {
+  const session = await requireStaff(["ADMIN", "LIVREUR"]);
   const orderId = Number(formData.get("orderId"));
+  if (orderId && !(await livreurOwnsOrder(session, orderId))) return;
   const courierRemarks = String(formData.get("courierRemarks") ?? "").trim();
   if (!orderId) return;
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, PackageSearch, Clock, CheckCircle2, Truck,
@@ -72,21 +72,42 @@ const PAYMENT_STATUS_LABELS: Record<string, { label: string; color: string }> = 
 
 export default function SuiviPage() {
   const [orderId, setOrderId] = useState("");
+  const [phone4, setPhone4] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult]   = useState<TrackResult | null>(null);
   const [error, setError]     = useState<string | null>(null);
+  // Jeton d'accès aléatoire (lien reçu à la commande) : suivi complet et facture
+  const [token, setToken]     = useState<string | null>(null);
+
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("t");
+    if (!t) return;
+    setToken(t);
+    setLoading(true);
+    fetch(`/api/track/${encodeURIComponent(t)}`)
+      .then(async (res) => {
+        if (res.status === 429) { setError("Trop de tentatives. Réessayez plus tard."); return; }
+        if (!res.ok) { setError("Lien de suivi invalide ou expiré."); return; }
+        setResult(await res.json());
+      })
+      .catch(() => setError("Impossible de contacter le serveur."))
+      .finally(() => setLoading(false));
+  }, []);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     const id = orderId.trim().replace(/^#/, "");
-    if (!id) return;
+    const p = phone4.replace(/\D/g, "");
+    if (!id || p.length !== 4) { setError("Saisissez le numéro de commande et les 4 derniers chiffres de votre téléphone."); return; }
 
     setLoading(true);
     setError(null);
     setResult(null);
+    setToken(null);
 
     try {
-      const res = await fetch(`/api/orders/${id}/track`);
+      const res = await fetch(`/api/orders/${id}/track?p=${p}`);
+      if (res.status === 429) { setError("Trop de tentatives pour cette commande. Utilisez le lien de suivi reçu à la commande, ou réessayez plus tard."); return; }
       if (res.status === 404) { setError("Aucune commande trouvée avec ce numéro."); return; }
       if (!res.ok)             { setError("Erreur lors de la recherche. Réessayez."); return; }
       const data: TrackResult = await res.json();
@@ -122,7 +143,7 @@ export default function SuiviPage() {
             <PackageSearch size={28} className="text-forest-600" />
           </div>
           <h1 className="text-2xl font-extrabold text-gray-900">Suivre ma commande</h1>
-          <p className="text-gray-500 text-sm">Saisissez le numéro reçu lors de votre commande</p>
+          <p className="text-gray-500 text-sm">Saisissez le numéro reçu lors de votre commande et les 4 derniers chiffres de votre téléphone</p>
         </div>
 
         {/* Search form */}
@@ -138,9 +159,19 @@ export default function SuiviPage() {
               className="w-full pl-7 pr-4 py-3 rounded-2xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-forest-400 shadow-sm"
             />
           </div>
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={4}
+            value={phone4}
+            onChange={e => setPhone4(e.target.value)}
+            placeholder="4 derniers chiffres du téléphone"
+            aria-label="4 derniers chiffres du téléphone"
+            className="w-44 px-4 py-3 rounded-2xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-forest-400 shadow-sm"
+          />
           <button
             type="submit"
-            disabled={loading || !orderId.trim()}
+            disabled={loading || !orderId.trim() || phone4.replace(/\D/g, "").length !== 4}
             className="flex items-center gap-2 bg-forest-600 hover:bg-forest-700 disabled:bg-gray-300 text-white font-bold px-5 py-3 rounded-2xl transition-colors shadow-sm"
           >
             {loading
@@ -298,9 +329,9 @@ export default function SuiviPage() {
               )}
 
               {/* Bouton facture */}
-              {result.canPrintInvoice && (
+              {result.canPrintInvoice && token && (
                 <motion.a
-                  href={`/suivi/${result.id}/facture`}
+                  href={`/suivi/${result.id}/facture?t=${encodeURIComponent(token ?? "")}`}
                   target="_blank"
                   whileHover={{ scale: 1.02 }}
                   className="flex items-center justify-between bg-forest-600 hover:bg-forest-700 text-white font-bold px-6 py-4 rounded-3xl shadow-md transition-colors"
@@ -317,7 +348,7 @@ export default function SuiviPage() {
               )}
 
               {/* Message si pas encore payé */}
-              {!result.canPrintInvoice && result.status !== "CANCELLED" && (
+              {!(result.canPrintInvoice && token) && result.status !== "CANCELLED" && (
                 <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-2xl px-5 py-4 text-sm text-amber-700">
                   <Banknote size={18} className="shrink-0" />
                   <div>
@@ -325,7 +356,9 @@ export default function SuiviPage() {
                     <p className="text-xs text-amber-600 mt-0.5">
                       {result.paymentStatus === "PARTIAL_PAID"
                         ? `Solde restant : ${fmt(result.remainingAmount)} à régler à la livraison.`
-                        : "Le paiement sera collecté à la livraison."}
+                        : token
+                          ? "Le paiement sera collecté à la livraison."
+                          : "Le paiement sera collecté à la livraison. Pour la facture, utilisez le lien de suivi reçu à la commande."}
                     </p>
                   </div>
                 </div>

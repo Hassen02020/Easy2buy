@@ -80,6 +80,8 @@ export const staff = pgTable(
     phone: text("phone"),
     role: staffRoleEnum("role").notNull().default("AGENT"),
     active: boolean("active").notNull().default(true),
+    /** Hash scrypt du mot de passe (null = connexion impossible tant qu'il n'est pas défini) */
+    passwordHash: text("password_hash"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (t) => [index("staff_email_idx").on(t.email)]
@@ -142,6 +144,8 @@ export const orders = pgTable(
     customerCity: text("customer_city").notNull(),
     customerAddress: text("customer_address").notNull(),
     notes: text("notes"),
+    /** Jeton d'accès public aléatoire (suivi complet, facture) remis au client à la commande */
+    accessToken: text("access_token").unique(),
     /** Montants */
     subtotal: numeric("subtotal", { precision: 10, scale: 2 }).notNull(),
     deliveryFee: numeric("delivery_fee", { precision: 10, scale: 2 }).notNull().default("0"),
@@ -245,6 +249,18 @@ export const orderItems = pgTable("order_items", {
 // ---------------------------------------------------------------------------
 // Table: audit_log  (traçabilité des changements de statut)
 // ---------------------------------------------------------------------------
+
+/** Tentatives échouées (connexion, suivi de commande) : limitation de débit partagée entre instances. */
+export const authAttempts = pgTable(
+  "auth_attempts",
+  {
+    id: serial("id").primaryKey(),
+    /** ex. "login:email:x@y.tn", "login:ip:1.2.3.4", "track:ip:1.2.3.4" */
+    key: text("key").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [index("auth_attempts_key_idx").on(t.key, t.createdAt)]
+);
 
 export const auditLog = pgTable(
   "audit_log",

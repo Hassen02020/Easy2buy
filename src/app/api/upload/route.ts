@@ -2,11 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 import { randomUUID } from "crypto";
+import { getSession } from "@/lib/session";
 
 const CLOUDINARY_CLOUD = process.env.CLOUDINARY_CLOUD_NAME;
 const CLOUDINARY_PRESET = process.env.CLOUDINARY_UPLOAD_PRESET;
 
 export async function POST(req: NextRequest) {
+  // Envoi de fichiers réservé au personnel connecté (ADMIN ou AGENT).
+  const session = await getSession();
+  if (!session || session.role === "LIVREUR") {
+    return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+  }
   try {
     const form = await req.formData();
     const file = form.get("file") as File | null;
@@ -45,7 +51,8 @@ export async function POST(req: NextRequest) {
     }
 
     // ── Fallback local (développement) ────────────────────────────────────
-    const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
+    const EXT_BY_MIME: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+    const ext = EXT_BY_MIME[file.type] ?? "jpg"; // jamais l'extension fournie par le client
     const filename = `${randomUUID()}.${ext}`;
     const uploadDir = join(process.cwd(), "public", "uploads");
 

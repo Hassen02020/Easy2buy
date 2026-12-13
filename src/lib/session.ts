@@ -15,6 +15,8 @@ import { db } from "@/db";
 import { staff } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import type { StaffRole } from "@/db/schema";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth-token";
+import { passwordVersion } from "@/lib/password";
 
 export interface StaffSession {
   id: number;
@@ -24,24 +26,31 @@ export interface StaffSession {
 }
 
 /**
- * Lit le cookie `staffId`, charge le staff depuis la DB.
- * Retourne null si absent ou invalide.
+ * Vérifie le jeton signé du cookie de session, puis recharge le membre depuis la DB
+ * (compte actif, rôle courant). Retourne null si absent, falsifié, expiré ou désactivé.
  */
 export async function getSession(): Promise<StaffSession | null> {
   const cookieStore = await cookies();
-  const raw = cookieStore.get("staffId")?.value;
-  if (!raw) return null;
-
-  const id = parseInt(raw, 10);
-  if (isNaN(id)) return null;
+  const payload = await verifySession(cookieStore.get(SESSION_COOKIE)?.value);
+  if (!payload) return null;
 
   const [member] = await db
-    .select({ id: staff.id, name: staff.name, email: staff.email, role: staff.role })
+    .select({ id: staff.id, name: staff.name, email: staff.email, role: staff.role, active: staff.active, passwordHash: staff.passwordHash })
     .from(staff)
-    .where(eq(staff.id, id));
+    .where(eq(staff.id, payload.sid));
 
-  if (!member || !member.role) return null;
-  return member as StaffSession;
+  if (!member || !member.active || !member.role) return null;
+  // Mot de passe changé depuis l'émission du jeton : session invalide
+  if (passwordVersion(member.passwordHash) !== payload.pv) return null;
+  return { id: member.id, name: member.name, email: member.email, role: member.role };
+}
+
+/** À appeler en tête de chaque action serveur : lance une erreur si non connecté ou rôle insuffisant. */
+export async function requireStaff(allowed?: StaffRole[]): Promise<StaffSession> {
+  const session = await getSession();
+  if (!session) throw new Error("Non authentifié");
+  if (allowed && !allowed.includes(session.role)) throw new Error("Accès refusé");
+  return session;
 }
 
 /**

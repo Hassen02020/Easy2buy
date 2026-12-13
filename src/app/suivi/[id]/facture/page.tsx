@@ -10,22 +10,34 @@ import { orders, orderItems } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import PrintButton from "./PrintButton";
+import { isPlausibleToken, tokenMatches } from "@/lib/order-access";
+import { headers } from "next/headers";
+import { clientIp, consume } from "@/lib/throttle";
 
 export default async function FacturePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ t?: string }>;
 }) {
   const { id } = await params;
+  const { t } = await searchParams;
   const orderId = parseInt(id, 10);
   if (isNaN(orderId)) notFound();
+
+  // Accès par jeton aléatoire uniquement (la facture contient des données personnelles).
+  // Chaque requête est comptée avant vérification ; 30 essais / 15 min par adresse IP.
+  const ipKey = `invoice:ip:${clientIp(await headers())}`;
+  if (!(await consume(ipKey, 15 * 60 * 1000, 30))) notFound();
+  if (!isPlausibleToken(t)) notFound();
 
   const [order] = await db
     .select()
     .from(orders)
     .where(eq(orders.id, orderId));
 
-  if (!order) notFound();
+  if (!order || !tokenMatches(order.accessToken, t)) notFound();
 
   // Seules les commandes payées ont accès à la facture
   const canPrint =

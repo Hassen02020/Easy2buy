@@ -14,7 +14,7 @@ import type { CustomerTier } from "@/db/schema";
 import { LOYALTY_CONFIG } from "@/lib/loyalty";
 import { REFERRAL_CONFIG } from "@/lib/referral";
 import { AdminNav } from "@/components/AdminNav";
-import { getSession } from "@/lib/session";
+import { getSession, requireStaff } from "@/lib/session";
 import { redirect } from "next/navigation";
 import type { StaffRole } from "@/db/schema";
 
@@ -24,6 +24,7 @@ import type { StaffRole } from "@/db/schema";
 
 async function blacklistCustomer(formData: FormData): Promise<void> {
   "use server";
+  await requireStaff(["ADMIN", "AGENT"]);
   const id     = Number(formData.get("id"));
   const reason = String(formData.get("reason") || "Blacklisté manuellement par l'admin");
   await db.update(customerProfiles).set({
@@ -38,6 +39,7 @@ async function blacklistCustomer(formData: FormData): Promise<void> {
 
 async function unblacklistCustomer(formData: FormData): Promise<void> {
   "use server";
+  await requireStaff(["ADMIN", "AGENT"]);
   const id = Number(formData.get("id"));
   await db.update(customerProfiles).set({
     isBlacklisted: false,
@@ -51,6 +53,7 @@ async function unblacklistCustomer(formData: FormData): Promise<void> {
 
 async function incrementNoAnswer(formData: FormData): Promise<void> {
   "use server";
+  await requireStaff(["ADMIN", "AGENT"]);
   const id = Number(formData.get("id"));
   const [c] = await db.select({ noAnswerCount: customerProfiles.noAnswerCount })
     .from(customerProfiles).where(eq(customerProfiles.id, id));
@@ -71,6 +74,7 @@ async function incrementNoAnswer(formData: FormData): Promise<void> {
 
 async function updateDiscount(formData: FormData): Promise<void> {
   "use server";
+  await requireStaff(["ADMIN"]);
   const id  = Number(formData.get("id"));
   const pct = Math.min(50, Math.max(0, Number(formData.get("discountPct"))));
   await db.update(customerProfiles).set({ discountPct: pct, updatedAt: new Date() })
@@ -80,6 +84,7 @@ async function updateDiscount(formData: FormData): Promise<void> {
 
 async function addManualGift(formData: FormData): Promise<void> {
   "use server";
+  await requireStaff(["ADMIN"]);
   const phone = String(formData.get("phone"));
   const name  = String(formData.get("name"));
   const label = String(formData.get("label") || "Cadeau offert par l'admin");
@@ -97,6 +102,7 @@ async function addManualGift(formData: FormData): Promise<void> {
 
 async function markGiftUsed(formData: FormData): Promise<void> {
   "use server";
+  await requireStaff(["ADMIN", "AGENT"]);
   const id = Number(formData.get("giftId"));
   await db.update(customerGifts).set({ isUsed: true, usedAt: new Date() })
     .where(eq(customerGifts.id, id));
