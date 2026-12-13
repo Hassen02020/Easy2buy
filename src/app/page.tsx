@@ -339,7 +339,7 @@ export default function HomePage() {
             <p className="text-gray-500 mt-2">{tr.order.desc}</p>
           </motion.div>
           <Suspense fallback={<div className="h-64 flex items-center justify-center text-gray-400 text-sm">{lang === "ar" ? "جاري التحميل…" : "Chargement du formulaire…"}</div>}>
-            <OrderForm />
+            <OrderForm lang={lang} />
           </Suspense>
         </div>
       </section>
