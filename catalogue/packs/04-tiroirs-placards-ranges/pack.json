@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "slug": "tiroirs-placards-ranges",
+  "numero": 4,
+  "dossier": "04-tiroirs-placards-ranges",
+  "statut": "À VÉRIFIER",
+  "motif_blocage": null,
+  "statut_sections": {
+    "identite": "À VÉRIFIER",
+    "composition": "BROUILLON",
+    "rentabilite": "SEUIL ATTEINT SOUS HYPOTHÈSES (non vérifié)",
+    "images": "BROUILLON (illustrations)",
+    "videos": "BROUILLON (scripts)",
+    "guide": "À VÉRIFIER",
+    "seo": "À VÉRIFIER",
+    "logistique": "À RENSEIGNER"
+  },
+  "nom": {
+    "fr": "Tiroirs & Placards Rangés",
+    "ar": "أدراج وخزانات مرتّبة"
+  },
+  "slogan": {
+    "fr": "Chaque chose à sa place.",
+    "ar": "كل حاجة في بلاصتها."
+  },
+  "univers": "Rangement et organisation",
+  "sous_categorie": "Tiroirs et placards",
+  "prix_millimes": 49900,
+  "avance_millimes": 9980,
+  "solde_produits_millimes": 39920,
+  "probleme": {
+    "fr": "Tiroirs et placards en désordre : on ne retrouve pas ses affaires.",
+    "ar": "أدراج وخزانات مخلّطة: ما نلقاوش حوايجنا."
+  },
+  "public": {
+    "fr": "Familles et adultes.",
+    "ar": "العائلات والكبار."
+  },
+  "situations": {
+    "fr": [
+      "Réorganiser un tiroir de cuisine ou de chambre.",
+      "Ranger des vêtements par catégorie.",
+      "Suspendre de petits objets sans percer."
+    ],
+    "ar": [
+      "إعادة ترتيب درج المطبخ ولا البيت.",
+      "ترتيب الحوايج حسب النوع.",
+      "تعليق حاجات صغيرة بلا ثقب."
+    ]
+  },
+  "benefices": {
+    "fr": [
+      "Diviser un tiroir en compartiments.",
+      "Ranger les vêtements en sous-ensembles.",
+      "Suspendre des objets légers."
+    ],
+    "ar": [
+      "تقسيم الدرج لخانات.",
+      "ترتيب الحوايج في أجزاء.",
+      "تعليق حاجات خفيفة."
+    ]
+  },
+  "accroche": {
+    "fr": "Retrouvez vos affaires en quelques secondes.",
+    "ar": "تلقى حوايجك في ثواني."
+  },
+  "description_courte": {
+    "fr": "Tiroirs et placards en désordre : on ne retrouve pas ses affaires. Ce pack réunit 3 articles.",
+    "ar": "أدراج وخزانات مخلّطة: ما نلقاوش حوايجنا. الباك هذا يجمع 3 قطع."
+  },
+  "composition": [
+    {
+      "ref": "R08",
+      "nom_fr": "Organisateur de tiroir modulable",
+      "nom_ar": "منظّم أدراج قابل للتركيب",
+      "quantite": null,
+      "quantite_fr": "1 set (nombre de modules à confirmer par devis)",
+      "quantite_ar": "طقم (عدد القطع يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Diviser un tiroir en compartiments pour retrouver ses affaires.",
+      "fonction_ar": "تقسيم الدرج لخانات باش تلقى حوايجك.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R09",
+      "nom_fr": "Crochets adhésifs muraux (lot de 20)",
+      "nom_ar": "كلابات لاصقة للحيط (20 قطعة)",
+      "quantite": 20,
+      "quantite_fr": "1 lot de 20 crochets (hypothèse de composition)",
+      "quantite_ar": "مجموعة من 20 كلابة (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Suspendre des objets légers sans percer.",
+      "fonction_ar": "تعليق حوايج خفيفة بلا ثقب.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R17",
+      "nom_fr": "Packing cubes (set de 4)",
+      "nom_ar": "أكياس ترتيب الحقيبة (طقم من 4)",
+      "quantite": 4,
+      "quantite_fr": "1 set de 4 cubes (hypothèse de composition)",
+      "quantite_ar": "طقم من 4 قطع (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Séparer et compresser légèrement les vêtements dans une valise.",
+      "fonction_ar": "تفريق الحوايج في الفاليزة وترتيبها.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "articles_specifications": [
+    {
+      "ref": "R08",
+      "nom_fr": "Organisateur de tiroir modulable",
+      "nom_ar": "منظّم أدراج قابل للتركيب",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Diviser un tiroir en compartiments pour retrouver ses affaires.",
+      "fonction_ar": "تقسيم الدرج لخانات باش تلقى حوايجك.",
+      "precautions_fr": "Plastique fin qui peut casser ; dimensions réelles à confirmer.",
+      "precautions_ar": "بلاستيك رقيق ممكن يتكسّر ؛ المقاسات الحقيقية تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R09",
+      "nom_fr": "Crochets adhésifs muraux (lot de 20)",
+      "nom_ar": "كلابات لاصقة للحيط (20 قطعة)",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Suspendre des objets légers sans percer.",
+      "fonction_ar": "تعليق حوايج خفيفة بلا ثقب.",
+      "precautions_fr": "L'adhésif tient mal sur murs poreux, humides ou peints récemment : cause fréquente de retours. Charge maximale à confirmer.",
+      "precautions_ar": "اللصق ما يمسكش مليح على حيط مسامي ولا رطب ولا مدهون جديد ؛ الحمولة القصوى تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R17",
+      "nom_fr": "Packing cubes (set de 4)",
+      "nom_ar": "أكياس ترتيب الحقيبة (طقم من 4)",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Séparer et compresser légèrement les vêtements dans une valise.",
+      "fonction_ar": "تفريق الحوايج في الفاليزة وترتيبها.",
+      "precautions_fr": "Fermetures éclair et coutures : défaut le plus fréquent à contrôler ; ne pas surcharger.",
+      "precautions_ar": "السوسيتة والخياطة : أكثر عيب، تتراقب ؛ ما نعبّيوش بزيادة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "logistique": {
+    "colis": {
+      "poids_total_g": null,
+      "dimensions_mm": null,
+      "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+      "nombre_de_references": 3,
+      "nombre_de_pieces": null,
+      "statut": "A_RENSEIGNER"
+    },
+    "disponibilite": {
+      "stock": 0,
+      "statut": "NON_VERIFIEE",
+      "note": "Aucun stock : rien n'a été acheté ni commandé."
+    },
+    "delai_preparation_jours": null,
+    "livraison": {
+      "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+      "delais_transporteur": null,
+      "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+    },
+    "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable).",
+    "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider)."
+  },
+  "faq": [
+    {
+      "q": {
+        "fr": "Que contient exactement le pack « Tiroirs & Placards Rangés » ?",
+        "ar": "شنوّة بالضبط في باك « أدراج وخزانات مرتّبة » ؟"
+      },
+      "r": {
+        "fr": "Le contenu est listé article par article dans la composition. Organisateur de tiroir modulable — 1 set (nombre de modules à confirmer par devis) ; Crochets adhésifs muraux (lot de 20) — 1 lot de 20 crochets (hypothèse de composition) ; Packing cubes (set de 4) — 1 set de 4 cubes (hypothèse de composition). Les quantités marquées « à confirmer » seront figées après devis fournisseur.",
+        "ar": "المحتوى مكتوب قطعة بقطعة. منظّم أدراج قابل للتركيب — طقم (عدد القطع يتأكّد بعد عرض الثمن) ؛ كلابات لاصقة للحيط (20 قطعة) — مجموعة من 20 كلابة (فرضية تركيب) ؛ أكياس ترتيب الحقيبة (طقم من 4) — طقم من 4 قطع (فرضية تركيب). الكميات المكتوب عليها «تتأكّد» تتثبّت بعد عرض الثمن."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment se passe le paiement ?",
+        "ar": "كيفاش الدفع ؟"
+      },
+      "r": {
+        "fr": "Vous payez une avance de 20 % sur les produits (9,98 DT) en ligne ; le reste des produits (39,92 DT) et la livraison se règlent au livreur. La commande n'est confirmée qu'après vérification serveur ; un simple retour depuis le site de paiement ne suffit pas.",
+        "ar": "تخلّص عربون 20٪ من ثمن المنتوجات (9,98 د.ت) أونلاين ؛ والباقي (39,92 د.ت) ومعلوم التوصيل للموزّع. الطلبية ما تتأكّدش كان بعد التحقق من طرف الخادم ؛ الرجوع من موقع الدفع وحدو ما يكفيش."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les frais de livraison sont-ils inclus ?",
+        "ar": "معلوم التوصيل داخل في الثمن ؟"
+      },
+      "r": {
+        "fr": "Non. Ils sont calculés selon votre zone et affichés séparément avant la commande.",
+        "ar": "لا. يتحسب حسب منطقتك ويظهر مفصّل قبل الطلب."
+      }
+    },
+    {
+      "q": {
+        "fr": "Quel est le délai de livraison ?",
+        "ar": "قدّاش وقت التوصيل ؟"
+      },
+      "r": {
+        "fr": "Le délai n'est pas encore confirmé : il dépendra du stock et du transporteur. Il sera indiqué ici avant toute vente.",
+        "ar": "الوقت مازال ما تأكّدش: يتعلّق بالستوك وشركة التوصيل. يتكتب هنا قبل أي بيع."
+      }
+    },
+    {
+      "q": {
+        "fr": "Puis-je retourner le pack ?",
+        "ar": "نجّم نرجّع الباك ؟"
+      },
+      "r": {
+        "fr": "Les conditions de retour sont en cours de validation commerciale et juridique ; elles seront publiées ici.",
+        "ar": "شروط الرجوع تحت المراجعة التجارية والقانونية ؛ تتنشر هنا."
+      }
+    },
+    {
+      "q": {
+        "fr": "Que faire si un article manque ou est abîmé ?",
+        "ar": "شنوّة نعمل كان قطعة ناقصة ولا مضرورة ؟"
+      },
+      "r": {
+        "fr": "Prenez des photos à la réception et contactez-nous rapidement ; nous proposerons une solution selon la politique validée.",
+        "ar": "صوّر عند الاستلام واتصل بينا بسرعة ؛ نقترحو حلّ حسب السياسة المصادق عليها."
+      }
+    }
+  ],
+  "guide": {
+    "statut": "À VÉRIFIER",
+    "note_fr": "État : À VÉRIFIER — consignes génériques déduites du type d'article ; à confirmer avec les notices des fabricants (aucune notice n'a encore été lue).",
+    "note_ar": "الحالة : للمراجعة — إرشادات عامة حسب نوع القطعة ؛ لازم تتأكّد من إرشادات المصنّع (مازال ما تقراو حتى إرشادات).",
+    "montage": {
+      "fr": "Aucun montage n'est prévu pour ce pack. Si la notice d'un article indique un assemblage, suivez-la (information à confirmer).",
+      "ar": "الباك هذا ما فيهش تركيب. كان إرشادات قطعة تقول بتركيب، اتبعها (تتأكّد)."
+    },
+    "conseils": {
+      "fr": "Lisez la notice si elle est fournie ; testez chaque article avant le premier vrai usage ; rangez-le après usage.",
+      "ar": "اقرا الإرشادات كان موجودة ؛ جرّب كل قطعة قبل أول استعمال حقيقي ؛ رتّبها بعد الاستعمال."
+    },
+    "conservation": {
+      "fr": "Conserver au sec, à l'abri de la chaleur et du soleil direct, hors de portée des enfants.",
+      "ar": "يتحفظ في بلاصة ناشفة، بعيد عن الحرارة والشمس المباشرة وبعيد عن الأطفال."
+    },
+    "erreurs": {
+      "fr": "Ne pas respecter la charge maximale ; chauffer ou laver à la machine un article sans vérifier la notice ; utiliser un article abîmé.",
+      "ar": "تعدّي الحمولة القصوى ؛ التسخين ولا الغسيل في الآلة من غير ما تشوف الإرشادات ؛ استعمال قطعة مضرورة."
+    },
+    "depannage": {
+      "fr": "Si un article semble défectueux ou manquant à la réception : ne l'utilisez pas, prenez des photos de l'article et du colis et contactez Easy2Buy. Les conditions de retour sont en cours de validation.",
+      "ar": "كان قطعة فيها عيب ولا ناقصة عند الاستلام : ما تستعملهاش، صوّر القطعة والطرد واتصل بـ Easy2Buy. شروط الرجوع تحت المراجعة."
+    },
+    "articles": [
+      {
+        "ref": "R08",
+        "nom": {
+          "fr": "Organisateur de tiroir modulable",
+          "ar": "منظّم أدراج قابل للتركيب"
+        },
+        "fonction": {
+          "fr": "Diviser un tiroir en compartiments pour retrouver ses affaires.",
+          "ar": "تقسيم الدرج لخانات باش تلقى حوايجك."
+        },
+        "etapes": {
+          "fr": [
+            "Mesurer l'intérieur du tiroir avant de composer les modules.",
+            "Disposer les modules, puis ranger les objets par catégorie."
+          ],
+          "ar": [
+            "نقيسو داخل الدرج قبل ما نركّبو القطع.",
+            "نرتّبو القطع وبعد نحطو الحوايج حسب النوع."
+          ]
+        },
+        "entretien": {
+          "fr": "Essuyer avec un chiffon humide.",
+          "ar": "مسح بقماشة رطبة."
+        },
+        "precautions": {
+          "fr": "Plastique fin qui peut casser ; dimensions réelles à confirmer.",
+          "ar": "بلاستيك رقيق ممكن يتكسّر ؛ المقاسات الحقيقية تتأكّد."
+        }
+      },
+      {
+        "ref": "R09",
+        "nom": {
+          "fr": "Crochets adhésifs muraux (lot de 20)",
+          "ar": "كلابات لاصقة للحيط (20 قطعة)"
+        },
+        "fonction": {
+          "fr": "Suspendre des objets légers sans percer.",
+          "ar": "تعليق حوايج خفيفة بلا ثقب."
+        },
+        "etapes": {
+          "fr": [
+            "Nettoyer et sécher la surface.",
+            "Appuyer fermement selon le temps indiqué par la notice.",
+            "Attendre avant d'accrocher (délai à confirmer par la notice)."
+          ],
+          "ar": [
+            "تنظيف وتنشيف السطح.",
+            "الضغط بقوّة حسب المدّة إلي تقولها الإرشادات.",
+            "الانتظار قبل التعليق (المدّة حسب الإرشادات)."
+          ]
+        },
+        "entretien": {
+          "fr": "Ne pas dépasser la charge maximale indiquée par le fabricant.",
+          "ar": "ما تتعدّاش الحمولة القصوى إلي كتبها المصنّع."
+        },
+        "precautions": {
+          "fr": "L'adhésif tient mal sur murs poreux, humides ou peints récemment : cause fréquente de retours. Charge maximale à confirmer.",
+          "ar": "اللصق ما يمسكش مليح على حيط مسامي ولا رطب ولا مدهون جديد ؛ الحمولة القصوى تتأكّد."
+        }
+      },
+      {
+        "ref": "R17",
+        "nom": {
+          "fr": "Packing cubes (set de 4)",
+          "ar": "أكياس ترتيب الحقيبة (طقم من 4)"
+        },
+        "fonction": {
+          "fr": "Séparer et compresser légèrement les vêtements dans une valise.",
+          "ar": "تفريق الحوايج في الفاليزة وترتيبها."
+        },
+        "etapes": {
+          "fr": [
+            "Plier les vêtements par catégorie.",
+            "Les répartir dans les cubes.",
+            "Fermer les fermetures sans forcer."
+          ],
+          "ar": [
+            "نطويو الحوايج حسب النوع.",
+            "نوزّعوها في الأكياس.",
+            "نسكّرو السوسيتة من غير قوّة."
+          ]
+        },
+        "entretien": {
+          "fr": "Lavage à la main ; sécher à l'air.",
+          "ar": "غسل باليد ؛ تنشيف بالهواء."
+        },
+        "precautions": {
+          "fr": "Fermetures éclair et coutures : défaut le plus fréquent à contrôler ; ne pas surcharger.",
+          "ar": "السوسيتة والخياطة : أكثر عيب، تتراقب ؛ ما نعبّيوش بزيادة."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "url": "/packs/tiroirs-placards-ranges",
+    "titre": "Tiroirs & Placards Rangés : pack de 3 articles | Easy2Buy",
+    "description": "Chaque chose à sa place. Pack de 3 articles à 49,90 DT. Avance de 20 % en ligne, solde à la livraison.",
+    "mots_cles_fr": [
+      "organisateur tiroir",
+      "rangement placard",
+      "packing cubes",
+      "crochets adhésifs",
+      "rangement chambre"
+    ],
+    "mots_cles_ar": [
+      "منظّم أدراج",
+      "ترتيب الخزانة",
+      "أكياس ترتيب",
+      "كلابات لاصقة",
+      "ترتيب البيت"
+    ]
+  },
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1249,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Tiroirs & Placards Rangés : 3 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك أدراج وخزانات مرتّبة : 3 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Tiroirs & Placards Rangés : Organisateur de tiroir modulable, Crochets adhésifs muraux (lot de 20), Packing cubes (set de 4).",
+      "alt_ar": "رسم توضيحي لمحتوى باك أدراج وخزانات مرتّبة : منظّم أدراج قابل للتركيب، كلابات لاصقة للحيط (20 قطعة)، أكياس ترتيب الحقيبة (طقم من 4).",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Tiroirs & Placards Rangés : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك أدراج وخزانات مرتّبة : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Tiroirs & Placards Rangés.",
+      "alt_ar": "الفوائد الثلاثة لباك أدراج وخزانات مرتّبة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1115,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Tiroirs & Placards Rangés : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك أدراج وخزانات مرتّبة : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Tiroirs & Placards Rangés en trois étapes.",
+      "alt_ar": "دليل استعمال باك أدراج وخزانات مرتّبة في ثلاث خطوات.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Tiroirs & Placards Rangés.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك أدراج وخزانات مرتّبة.",
+      "composition_visible": [
+        "R08",
+        "R09",
+        "R17"
+      ]
+    }
+  ],
+  "videos": [],
+  "avertissement": "Aucune donnée de ce fichier n'est vérifiée auprès d'un fournisseur ; images = illustrations, pas des photos du produit."
+}

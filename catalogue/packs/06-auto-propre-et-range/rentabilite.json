@@ -1,0 +1,55 @@
+{
+  "devise": "TND",
+  "unite": "millimes (entiers)",
+  "statut_donnees": "HYPOTHESES_NON_VERIFIEES",
+  "prix_vente_millimes": 59900,
+  "prix_max_millimes": 99000,
+  "seuil_marge_millimes": 10000,
+  "marge_par_commande_livree_et_payee_millimes": 13767,
+  "seuil_atteint": true,
+  "prix_sous_plafond": true,
+  "verdict": "SEUIL ATTEINT SOUS HYPOTHÈSES (non vérifié)",
+  "avance_20_pct_millimes": 11980,
+  "solde_produits_a_la_livraison_millimes": 47920,
+  "livraison": "facturée séparément (grille existante) ; non incluse dans ces montants",
+  "detail_par_commande_livree_millimes": {
+    "prix_de_vente": 59900,
+    "cout_composants_depart": -19000,
+    "approvisionnement_fret_douane": -8550,
+    "emballage": -1500,
+    "provision_casse_defaut": -551,
+    "publicite": -12195,
+    "confirmation_commande": -1220,
+    "frais_de_paiement": -658,
+    "provision_refus_et_retours": -2459,
+    "autres_charges_variables": 0
+  },
+  "concurrent_estime_millimes": 75000,
+  "prix_vs_concurrent_estime": 0.799,
+  "prix_competitif_estime": true,
+  "hypotheses": {
+    "coef_rendu": "29/20",
+    "emballage": 1500,
+    "pub_par_commande": 10000,
+    "confirmation": 1000,
+    "taux_refus": "9/50",
+    "cout_refus": 9000,
+    "perte_marchandise_refus": "2/25",
+    "provision_casse": "1/50",
+    "frais_paiement_pct": "1/50",
+    "frais_paiement_fixe": 300,
+    "autres_variables": 0,
+    "livraison": "facturée au client à part ; coût transporteur neutre si livré (non modélisé)"
+  },
+  "composition_reference_etude": {
+    "refs": [
+      "R13",
+      "R06"
+    ],
+    "prix_millimes": 59900,
+    "marge_millimes": 19784,
+    "competitif": false
+  },
+  "ajustement_fr": "Ajout du support téléphone : sans lui, 2 articles à 59,90 TND ne sont pas compétitifs face aux articles à l'unité.",
+  "note": "Aucun prix de départ, fournisseur, stock, frais de paiement ni prix concurrent n'est vérifié. À remplacer par des devis."
+}

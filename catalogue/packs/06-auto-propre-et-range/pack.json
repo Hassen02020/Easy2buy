@@ -1,0 +1,553 @@
+{
+  "schema": 1,
+  "slug": "auto-propre-et-range",
+  "numero": 6,
+  "dossier": "06-auto-propre-et-range",
+  "statut": "À VÉRIFIER",
+  "motif_blocage": null,
+  "statut_sections": {
+    "identite": "À VÉRIFIER",
+    "composition": "BROUILLON",
+    "rentabilite": "SEUIL ATTEINT SOUS HYPOTHÈSES (non vérifié)",
+    "images": "BROUILLON (illustrations)",
+    "videos": "BROUILLON (scripts)",
+    "guide": "À VÉRIFIER",
+    "seo": "À VÉRIFIER",
+    "logistique": "À RENSEIGNER"
+  },
+  "nom": {
+    "fr": "Auto Propre & Rangé",
+    "ar": "سيارة نظيفة ومرتّبة"
+  },
+  "slogan": {
+    "fr": "Une voiture propre et un coffre en ordre.",
+    "ar": "سيارة نظيفة وصندوق مرتّب."
+  },
+  "univers": "Automobile",
+  "sous_categorie": "Propreté et rangement de l'habitacle",
+  "prix_millimes": 59900,
+  "avance_millimes": 11980,
+  "solde_produits_millimes": 47920,
+  "probleme": {
+    "fr": "Intérieur poussiéreux, coffre en désordre, téléphone posé n'importe où.",
+    "ar": "داخل السيارة بالغبرة، الصندوق مخلّط، والتليفون في أي بلاصة."
+  },
+  "public": {
+    "fr": "Adultes et familles.",
+    "ar": "الكبار والعائلات."
+  },
+  "situations": {
+    "fr": [
+      "Nettoyage du tableau de bord.",
+      "Courses et bagages dans le coffre.",
+      "Navigation avec le téléphone."
+    ],
+    "ar": [
+      "تنظيف لوحة القيادة.",
+      "المصروف والحقايب في الصندوق.",
+      "استعمال الخريطة بالتليفون."
+    ]
+  },
+  "benefices": {
+    "fr": [
+      "Essuyer l'habitacle avec des chiffons dédiés.",
+      "Garder les objets du coffre en place.",
+      "Téléphone fixé."
+    ],
+    "ar": [
+      "مسح الداخل بمناديل خاصّة.",
+      "الحوايج في الصندوق ما يتحرّكوش.",
+      "التليفون مثبّت."
+    ]
+  },
+  "accroche": {
+    "fr": "Une voiture nette, un coffre qui ne bouge plus.",
+    "ar": "سيارة نظيفة وصندوق ما يتحرّكش."
+  },
+  "description_courte": {
+    "fr": "Intérieur poussiéreux, coffre en désordre, téléphone posé n'importe où. Ce pack réunit 3 articles.",
+    "ar": "داخل السيارة بالغبرة، الصندوق مخلّط، والتليفون في أي بلاصة. الباك هذا يجمع 3 قطع."
+  },
+  "composition": [
+    {
+      "ref": "R13",
+      "nom_fr": "Organisateur de coffre pliable",
+      "nom_ar": "منظّم صندوق سيارة قابل للطيّ",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Ranger les objets du coffre pour qu'ils ne glissent pas.",
+      "fonction_ar": "ترتيب حوايج الصندوق باش ما يتحرّكوش.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "quantite": 10,
+      "quantite_fr": "1 lot de 10 chiffons (hypothèse de composition)",
+      "quantite_ar": "مجموعة من 10 مناديل (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R10",
+      "nom_fr": "Support téléphone de voiture",
+      "nom_ar": "حامل هاتف للسيارة",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Garder le téléphone visible, fixé et à portée.",
+      "fonction_ar": "يخلّي التليفون مثبّت وقدّامك.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "articles_specifications": [
+    {
+      "ref": "R13",
+      "nom_fr": "Organisateur de coffre pliable",
+      "nom_ar": "منظّم صندوق سيارة قابل للطيّ",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Ranger les objets du coffre pour qu'ils ne glissent pas.",
+      "fonction_ar": "ترتيب حوايج الصندوق باش ما يتحرّكوش.",
+      "precautions_fr": "Encombrement et poids du colis ; coutures et rigidité à contrôler ; charge maximale à confirmer.",
+      "precautions_ar": "الحجم والوزن للطرد ؛ الخياطة والصلابة تتراقب ؛ الحمولة القصوى تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R06",
+      "nom_fr": "Lot de 10 chiffons microfibre",
+      "nom_ar": "10 مناديل ميكروفيبر",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+      "fonction_ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة.",
+      "precautions_fr": "Pouvoir d'absorption variable selon le grammage : à vérifier sur l'échantillon.",
+      "precautions_ar": "الامتصاص يتبدّل حسب الوزن : يتأكّد على العيّنة.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R10",
+      "nom_fr": "Support téléphone de voiture",
+      "nom_ar": "حامل هاتف للسيارة",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Garder le téléphone visible, fixé et à portée.",
+      "fonction_ar": "يخلّي التليفون مثبّت وقدّامك.",
+      "precautions_fr": "Ne pas manipuler le téléphone en conduisant. Compatibilité avec les téléphones et tenue à la chaleur à tester.",
+      "precautions_ar": "ما تلمسش التليفون وانت تسوق. التوافق مع التليفونات ومقاومة الحرارة تتجرّب.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "logistique": {
+    "colis": {
+      "poids_total_g": null,
+      "dimensions_mm": null,
+      "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+      "nombre_de_references": 3,
+      "nombre_de_pieces": 12,
+      "statut": "A_RENSEIGNER"
+    },
+    "disponibilite": {
+      "stock": 0,
+      "statut": "NON_VERIFIEE",
+      "note": "Aucun stock : rien n'a été acheté ni commandé."
+    },
+    "delai_preparation_jours": null,
+    "livraison": {
+      "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+      "delais_transporteur": null,
+      "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+    },
+    "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable).",
+    "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider)."
+  },
+  "faq": [
+    {
+      "q": {
+        "fr": "Que contient exactement le pack « Auto Propre & Rangé » ?",
+        "ar": "شنوّة بالضبط في باك « سيارة نظيفة ومرتّبة » ؟"
+      },
+      "r": {
+        "fr": "Le contenu est listé article par article dans la composition. Organisateur de coffre pliable — 1 pièce ; Lot de 10 chiffons microfibre — 1 lot de 10 chiffons (hypothèse de composition) ; Support téléphone de voiture — 1 pièce. Les quantités marquées « à confirmer » seront figées après devis fournisseur.",
+        "ar": "المحتوى مكتوب قطعة بقطعة. منظّم صندوق سيارة قابل للطيّ — قطعة وحدة ؛ 10 مناديل ميكروفيبر — مجموعة من 10 مناديل (فرضية تركيب) ؛ حامل هاتف للسيارة — قطعة وحدة. الكميات المكتوب عليها «تتأكّد» تتثبّت بعد عرض الثمن."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment se passe le paiement ?",
+        "ar": "كيفاش الدفع ؟"
+      },
+      "r": {
+        "fr": "Vous payez une avance de 20 % sur les produits (11,98 DT) en ligne ; le reste des produits (47,92 DT) et la livraison se règlent au livreur. La commande n'est confirmée qu'après vérification serveur ; un simple retour depuis le site de paiement ne suffit pas.",
+        "ar": "تخلّص عربون 20٪ من ثمن المنتوجات (11,98 د.ت) أونلاين ؛ والباقي (47,92 د.ت) ومعلوم التوصيل للموزّع. الطلبية ما تتأكّدش كان بعد التحقق من طرف الخادم ؛ الرجوع من موقع الدفع وحدو ما يكفيش."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les frais de livraison sont-ils inclus ?",
+        "ar": "معلوم التوصيل داخل في الثمن ؟"
+      },
+      "r": {
+        "fr": "Non. Ils sont calculés selon votre zone et affichés séparément avant la commande.",
+        "ar": "لا. يتحسب حسب منطقتك ويظهر مفصّل قبل الطلب."
+      }
+    },
+    {
+      "q": {
+        "fr": "Quel est le délai de livraison ?",
+        "ar": "قدّاش وقت التوصيل ؟"
+      },
+      "r": {
+        "fr": "Le délai n'est pas encore confirmé : il dépendra du stock et du transporteur. Il sera indiqué ici avant toute vente.",
+        "ar": "الوقت مازال ما تأكّدش: يتعلّق بالستوك وشركة التوصيل. يتكتب هنا قبل أي بيع."
+      }
+    },
+    {
+      "q": {
+        "fr": "Puis-je retourner le pack ?",
+        "ar": "نجّم نرجّع الباك ؟"
+      },
+      "r": {
+        "fr": "Les conditions de retour sont en cours de validation commerciale et juridique ; elles seront publiées ici.",
+        "ar": "شروط الرجوع تحت المراجعة التجارية والقانونية ؛ تتنشر هنا."
+      }
+    },
+    {
+      "q": {
+        "fr": "Que faire si un article manque ou est abîmé ?",
+        "ar": "شنوّة نعمل كان قطعة ناقصة ولا مضرورة ؟"
+      },
+      "r": {
+        "fr": "Prenez des photos à la réception et contactez-nous rapidement ; nous proposerons une solution selon la politique validée.",
+        "ar": "صوّر عند الاستلام واتصل بينا بسرعة ؛ نقترحو حلّ حسب السياسة المصادق عليها."
+      }
+    }
+  ],
+  "guide": {
+    "statut": "À VÉRIFIER",
+    "note_fr": "État : À VÉRIFIER — consignes génériques déduites du type d'article ; à confirmer avec les notices des fabricants (aucune notice n'a encore été lue).",
+    "note_ar": "الحالة : للمراجعة — إرشادات عامة حسب نوع القطعة ؛ لازم تتأكّد من إرشادات المصنّع (مازال ما تقراو حتى إرشادات).",
+    "montage": {
+      "fr": "Aucun montage n'est prévu pour ce pack. Si la notice d'un article indique un assemblage, suivez-la (information à confirmer).",
+      "ar": "الباك هذا ما فيهش تركيب. كان إرشادات قطعة تقول بتركيب، اتبعها (تتأكّد)."
+    },
+    "conseils": {
+      "fr": "Lisez la notice si elle est fournie ; testez chaque article avant le premier vrai usage ; rangez-le après usage.",
+      "ar": "اقرا الإرشادات كان موجودة ؛ جرّب كل قطعة قبل أول استعمال حقيقي ؛ رتّبها بعد الاستعمال."
+    },
+    "conservation": {
+      "fr": "Conserver au sec, à l'abri de la chaleur et du soleil direct, hors de portée des enfants.",
+      "ar": "يتحفظ في بلاصة ناشفة، بعيد عن الحرارة والشمس المباشرة وبعيد عن الأطفال."
+    },
+    "erreurs": {
+      "fr": "Ne pas respecter la charge maximale ; chauffer ou laver à la machine un article sans vérifier la notice ; utiliser un article abîmé.",
+      "ar": "تعدّي الحمولة القصوى ؛ التسخين ولا الغسيل في الآلة من غير ما تشوف الإرشادات ؛ استعمال قطعة مضرورة."
+    },
+    "depannage": {
+      "fr": "Si un article semble défectueux ou manquant à la réception : ne l'utilisez pas, prenez des photos de l'article et du colis et contactez Easy2Buy. Les conditions de retour sont en cours de validation.",
+      "ar": "كان قطعة فيها عيب ولا ناقصة عند الاستلام : ما تستعملهاش، صوّر القطعة والطرد واتصل بـ Easy2Buy. شروط الرجوع تحت المراجعة."
+    },
+    "articles": [
+      {
+        "ref": "R13",
+        "nom": {
+          "fr": "Organisateur de coffre pliable",
+          "ar": "منظّم صندوق سيارة قابل للطيّ"
+        },
+        "fonction": {
+          "fr": "Ranger les objets du coffre pour qu'ils ne glissent pas.",
+          "ar": "ترتيب حوايج الصندوق باش ما يتحرّكوش."
+        },
+        "etapes": {
+          "fr": [
+            "Déplier l'organisateur dans le coffre.",
+            "Répartir les objets lourds au fond.",
+            "Replier pour le ranger quand il est vide."
+          ],
+          "ar": [
+            "نفتحو المنظّم في الصندوق.",
+            "نحطو الحوايج التقيلة تحت.",
+            "نطويه كي يكون فارغ."
+          ]
+        },
+        "entretien": {
+          "fr": "Essuyer avec un chiffon humide.",
+          "ar": "مسح بقماشة رطبة."
+        },
+        "precautions": {
+          "fr": "Encombrement et poids du colis ; coutures et rigidité à contrôler ; charge maximale à confirmer.",
+          "ar": "الحجم والوزن للطرد ؛ الخياطة والصلابة تتراقب ؛ الحمولة القصوى تتأكّد."
+        }
+      },
+      {
+        "ref": "R06",
+        "nom": {
+          "fr": "Lot de 10 chiffons microfibre",
+          "ar": "10 مناديل ميكروفيبر"
+        },
+        "fonction": {
+          "fr": "Essuyer et nettoyer surfaces, vitres et tableau de bord.",
+          "ar": "مسح وتنظيف الأسطح والزجاج ولوحة القيادة."
+        },
+        "etapes": {
+          "fr": [
+            "Laver avant le premier usage (à confirmer selon la notice).",
+            "Utiliser humide ou sec selon la surface.",
+            "Séparer un chiffon par type de surface."
+          ],
+          "ar": [
+            "غسل قبل أول استعمال (حسب إرشادات المصنّع).",
+            "استعمال رطب ولا ناشف حسب السطح.",
+            "قماشة لكل نوع سطح."
+          ]
+        },
+        "entretien": {
+          "fr": "Lavage en machine à basse température sans adoucissant (à confirmer selon la notice).",
+          "ar": "غسل في الآلة بدرجة حرارة منخفضة بلا مُلين (حسب إرشادات المصنّع)."
+        },
+        "precautions": {
+          "fr": "Pouvoir d'absorption variable selon le grammage : à vérifier sur l'échantillon.",
+          "ar": "الامتصاص يتبدّل حسب الوزن : يتأكّد على العيّنة."
+        }
+      },
+      {
+        "ref": "R10",
+        "nom": {
+          "fr": "Support téléphone de voiture",
+          "ar": "حامل هاتف للسيارة"
+        },
+        "fonction": {
+          "fr": "Garder le téléphone visible, fixé et à portée.",
+          "ar": "يخلّي التليفون مثبّت وقدّامك."
+        },
+        "etapes": {
+          "fr": [
+            "Nettoyer la surface de fixation.",
+            "Fixer à un endroit qui ne gêne pas la vue du conducteur.",
+            "Vérifier la stabilité avant de rouler."
+          ],
+          "ar": [
+            "تنظيف مكان التثبيت.",
+            "التثبيت في بلاصة ما تغطّيش الرؤية للسائق.",
+            "التأكد من الثبات قبل السياقة."
+          ]
+        },
+        "entretien": {
+          "fr": "Essuyer avec un chiffon sec.",
+          "ar": "مسح بقماشة ناشفة."
+        },
+        "precautions": {
+          "fr": "Ne pas manipuler le téléphone en conduisant. Compatibilité avec les téléphones et tenue à la chaleur à tester.",
+          "ar": "ما تلمسش التليفون وانت تسوق. التوافق مع التليفونات ومقاومة الحرارة تتجرّب."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "url": "/packs/auto-propre-et-range",
+    "titre": "Auto Propre & Rangé : pack de 3 articles | Easy2Buy",
+    "description": "Une voiture propre et un coffre en ordre. Pack de 3 articles à 59,90 DT. Avance de 20 % en ligne, solde à la livraison.",
+    "mots_cles_fr": [
+      "organisateur coffre voiture",
+      "chiffon microfibre voiture",
+      "support téléphone",
+      "entretien voiture",
+      "rangement auto"
+    ],
+    "mots_cles_ar": [
+      "منظّم صندوق سيارة",
+      "منديل ميكروفيبر للسيارة",
+      "حامل هاتف",
+      "تنظيف السيارة",
+      "ترتيب السيارة"
+    ]
+  },
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Auto Propre & Rangé : 3 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك سيارة نظيفة ومرتّبة : 3 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Auto Propre & Rangé : Organisateur de coffre pliable, Lot de 10 chiffons microfibre, Support téléphone de voiture.",
+      "alt_ar": "رسم توضيحي لمحتوى باك سيارة نظيفة ومرتّبة : منظّم صندوق سيارة قابل للطيّ، 10 مناديل ميكروفيبر، حامل هاتف للسيارة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Auto Propre & Rangé : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك سيارة نظيفة ومرتّبة : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Auto Propre & Rangé.",
+      "alt_ar": "الفوائد الثلاثة لباك سيارة نظيفة ومرتّبة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1115,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Auto Propre & Rangé : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك سيارة نظيفة ومرتّبة : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Auto Propre & Rangé en trois étapes.",
+      "alt_ar": "دليل استعمال باك سيارة نظيفة ومرتّبة في ثلاث خطوات.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Auto Propre & Rangé.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك سيارة نظيفة ومرتّبة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    }
+  ],
+  "videos": [],
+  "avertissement": "Aucune donnée de ce fichier n'est vérifiée auprès d'un fournisseur ; images = illustrations, pas des photos du produit."
+}

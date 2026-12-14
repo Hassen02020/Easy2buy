@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "slug": "bureau-lumiere",
+  "numero": 11,
+  "dossier": "11-bureau-lumiere",
+  "statut": "BLOQUÉ",
+  "motif_blocage": "Prix supérieur à l'estimation concurrente ou marge insuffisante à un prix compétitif ; à recomposer après sourcing (non publiable).",
+  "statut_sections": {
+    "identite": "À VÉRIFIER",
+    "composition": "BROUILLON",
+    "rentabilite": "BLOQUÉ",
+    "images": "BROUILLON (illustrations)",
+    "videos": "BROUILLON (scripts)",
+    "guide": "À VÉRIFIER",
+    "seo": "À VÉRIFIER",
+    "logistique": "À RENSEIGNER"
+  },
+  "nom": {
+    "fr": "Bureau Lumière",
+    "ar": "مكتب مضيء"
+  },
+  "slogan": {
+    "fr": "Un poste de travail rangé et éclairé.",
+    "ar": "بلاصة خدمة مرتّبة ومضيئة."
+  },
+  "univers": "École, études et fournitures",
+  "sous_categorie": "Bureau et éclairage",
+  "prix_millimes": 49900,
+  "avance_millimes": 9980,
+  "solde_produits_millimes": 39920,
+  "probleme": {
+    "fr": "Un bureau sans rangement ni lumière suffisante.",
+    "ar": "مكتب بلا ترتيب وبلا ضوء كافي."
+  },
+  "public": {
+    "fr": "Étudiants et télétravailleurs.",
+    "ar": "الطلبة والعاملين عن بعد."
+  },
+  "situations": {
+    "fr": [
+      "Télétravail.",
+      "Révisions.",
+      "Bureau de chambre."
+    ],
+    "ar": [
+      "الخدمة من الدار.",
+      "المراجعة.",
+      "مكتب في البيت."
+    ]
+  },
+  "benefices": {
+    "fr": [
+      "Éclairage via USB (adaptateur non inclus).",
+      "Tiroir organisé.",
+      "Matériel d'écriture."
+    ],
+    "ar": [
+      "إضاءة بـ USB (المحوّل غير مضمّن).",
+      "درج مرتّب.",
+      "أدوات كتابة."
+    ]
+  },
+  "accroche": {
+    "fr": "Un coin de travail qui donne envie de s'asseoir.",
+    "ar": "ركن خدمة يخلّيك تحب تقعد."
+  },
+  "description_courte": {
+    "fr": "Un bureau sans rangement ni lumière suffisante. Ce pack réunit 3 articles.",
+    "ar": "مكتب بلا ترتيب وبلا ضوء كافي. الباك هذا يجمع 3 قطع."
+  },
+  "composition": [
+    {
+      "ref": "R19",
+      "nom_fr": "Lampe LED USB flexible",
+      "nom_ar": "مصباح LED مرن بـ USB",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Éclairer un poste de travail via une prise USB.",
+      "fonction_ar": "إضاءة مكان الخدمة عبر منفذ USB.",
+      "contact_alimentaire": false,
+      "appareil_electrique": true
+    },
+    {
+      "ref": "R08",
+      "nom_fr": "Organisateur de tiroir modulable",
+      "nom_ar": "منظّم أدراج قابل للتركيب",
+      "quantite": null,
+      "quantite_fr": "1 set (nombre de modules à confirmer par devis)",
+      "quantite_ar": "طقم (عدد القطع يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Diviser un tiroir en compartiments pour retrouver ses affaires.",
+      "fonction_ar": "تقسيم الدرج لخانات باش تلقى حوايجك.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R18",
+      "nom_fr": "Kit papeterie (stylos, surligneurs, gommes)",
+      "nom_ar": "طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة)",
+      "quantite": null,
+      "quantite_fr": "1 kit (contenu exact à confirmer par devis)",
+      "quantite_ar": "طقم (المحتوى بالضبط يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Disposer du matériel d'écriture de base.",
+      "fonction_ar": "أدوات الكتابة الأساسية.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    }
+  ],
+  "articles_specifications": [
+    {
+      "ref": "R19",
+      "nom_fr": "Lampe LED USB flexible",
+      "nom_ar": "مصباح LED مرن بـ USB",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [
+        "Adaptateur secteur USB (non inclus)"
+      ],
+      "fonction_fr": "Éclairer un poste de travail via une prise USB.",
+      "fonction_ar": "إضاءة مكان الخدمة عبر منفذ USB.",
+      "precautions_fr": "APPAREIL ÉLECTRIQUE : conformité CE à prouver. L'adaptateur secteur USB n'est PAS inclus ; à mentionner clairement.",
+      "precautions_ar": "جهاز كهربائي: شهادة CE لازم تتثبّت. محوّل الكهرباء USB غير مضمّن ؛ لازم يتذكّر بوضوح.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R08",
+      "nom_fr": "Organisateur de tiroir modulable",
+      "nom_ar": "منظّم أدراج قابل للتركيب",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Diviser un tiroir en compartiments pour retrouver ses affaires.",
+      "fonction_ar": "تقسيم الدرج لخانات باش تلقى حوايجك.",
+      "precautions_fr": "Plastique fin qui peut casser ; dimensions réelles à confirmer.",
+      "precautions_ar": "بلاستيك رقيق ممكن يتكسّر ؛ المقاسات الحقيقية تتأكّد.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    },
+    {
+      "ref": "R18",
+      "nom_fr": "Kit papeterie (stylos, surligneurs, gommes)",
+      "nom_ar": "طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة)",
+      "marque": null,
+      "sku_fournisseur": null,
+      "matiere": null,
+      "couleur": null,
+      "dimensions_mm": null,
+      "poids_g": null,
+      "garantie": null,
+      "photo_reelle": null,
+      "notice_fabricant": null,
+      "compatibilite": null,
+      "accessoires_inclus": null,
+      "accessoires_non_inclus_fr": [],
+      "fonction_fr": "Disposer du matériel d'écriture de base.",
+      "fonction_ar": "أدوات الكتابة الأساسية.",
+      "precautions_fr": "Qualité des encres et absence d'odeur/fuite à vérifier ; tenir hors de portée des jeunes enfants.",
+      "precautions_ar": "جودة الحبر وغياب الريحة والتسريب تتأكّد ؛ بعيد عن الأطفال الصغار.",
+      "a_renseigner": [
+        "marque",
+        "sku_fournisseur",
+        "matiere",
+        "couleur",
+        "dimensions_mm",
+        "poids_g",
+        "garantie",
+        "photo_reelle",
+        "notice_fabricant"
+      ],
+      "statut": "A_RENSEIGNER"
+    }
+  ],
+  "logistique": {
+    "colis": {
+      "poids_total_g": null,
+      "dimensions_mm": null,
+      "emballage": "carton ou mailer renforcé avec calage (hypothèse, non validée)",
+      "nombre_de_references": 3,
+      "nombre_de_pieces": null,
+      "statut": "A_RENSEIGNER"
+    },
+    "disponibilite": {
+      "stock": 0,
+      "statut": "NON_VERIFIEE",
+      "note": "Aucun stock : rien n'a été acheté ni commandé."
+    },
+    "delai_preparation_jours": null,
+    "livraison": {
+      "zones": "Tunisie ; zones et tarifs = grille Easy2Buy existante (calculateDeliveryFee), frais affichés séparément",
+      "delais_transporteur": null,
+      "note": "Délais et tarifs transporteurs non inventés : à confirmer par devis."
+    },
+    "conditions_retour": "EN ATTENTE DE VALIDATION commerciale et juridique (aucune clause inventée ; l'avance n'est pas déclarée automatiquement non remboursable).",
+    "article_manquant_ou_abime": "Procédure proposée : photo du colis et des articles à la livraison, signalement dans les 48 h via les contacts Easy2Buy ; remplacement ou solution selon la politique de retour (à valider)."
+  },
+  "faq": [
+    {
+      "q": {
+        "fr": "Que contient exactement le pack « Bureau Lumière » ?",
+        "ar": "شنوّة بالضبط في باك « مكتب مضيء » ؟"
+      },
+      "r": {
+        "fr": "Le contenu est listé article par article dans la composition. Lampe LED USB flexible — 1 pièce ; Organisateur de tiroir modulable — 1 set (nombre de modules à confirmer par devis) ; Kit papeterie (stylos, surligneurs, gommes) — 1 kit (contenu exact à confirmer par devis). Les quantités marquées « à confirmer » seront figées après devis fournisseur.",
+        "ar": "المحتوى مكتوب قطعة بقطعة. مصباح LED مرن بـ USB — قطعة وحدة ؛ منظّم أدراج قابل للتركيب — طقم (عدد القطع يتأكّد بعد عرض الثمن) ؛ طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة) — طقم (المحتوى بالضبط يتأكّد بعد عرض الثمن). الكميات المكتوب عليها «تتأكّد» تتثبّت بعد عرض الثمن."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment se passe le paiement ?",
+        "ar": "كيفاش الدفع ؟"
+      },
+      "r": {
+        "fr": "Vous payez une avance de 20 % sur les produits (9,98 DT) en ligne ; le reste des produits (39,92 DT) et la livraison se règlent au livreur. La commande n'est confirmée qu'après vérification serveur ; un simple retour depuis le site de paiement ne suffit pas.",
+        "ar": "تخلّص عربون 20٪ من ثمن المنتوجات (9,98 د.ت) أونلاين ؛ والباقي (39,92 د.ت) ومعلوم التوصيل للموزّع. الطلبية ما تتأكّدش كان بعد التحقق من طرف الخادم ؛ الرجوع من موقع الدفع وحدو ما يكفيش."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les frais de livraison sont-ils inclus ?",
+        "ar": "معلوم التوصيل داخل في الثمن ؟"
+      },
+      "r": {
+        "fr": "Non. Ils sont calculés selon votre zone et affichés séparément avant la commande.",
+        "ar": "لا. يتحسب حسب منطقتك ويظهر مفصّل قبل الطلب."
+      }
+    },
+    {
+      "q": {
+        "fr": "Quel est le délai de livraison ?",
+        "ar": "قدّاش وقت التوصيل ؟"
+      },
+      "r": {
+        "fr": "Le délai n'est pas encore confirmé : il dépendra du stock et du transporteur. Il sera indiqué ici avant toute vente.",
+        "ar": "الوقت مازال ما تأكّدش: يتعلّق بالستوك وشركة التوصيل. يتكتب هنا قبل أي بيع."
+      }
+    },
+    {
+      "q": {
+        "fr": "Puis-je retourner le pack ?",
+        "ar": "نجّم نرجّع الباك ؟"
+      },
+      "r": {
+        "fr": "Les conditions de retour sont en cours de validation commerciale et juridique ; elles seront publiées ici.",
+        "ar": "شروط الرجوع تحت المراجعة التجارية والقانونية ؛ تتنشر هنا."
+      }
+    },
+    {
+      "q": {
+        "fr": "Que faire si un article manque ou est abîmé ?",
+        "ar": "شنوّة نعمل كان قطعة ناقصة ولا مضرورة ؟"
+      },
+      "r": {
+        "fr": "Prenez des photos à la réception et contactez-nous rapidement ; nous proposerons une solution selon la politique validée.",
+        "ar": "صوّر عند الاستلام واتصل بينا بسرعة ؛ نقترحو حلّ حسب السياسة المصادق عليها."
+      }
+    },
+    {
+      "q": {
+        "fr": "Les articles électriques sont-ils conformes ?",
+        "ar": "الأجهزة الكهربائية مطابقة ؟"
+      },
+      "r": {
+        "fr": "La conformité CE/RoHS doit être prouvée avant toute vente ; tant qu'elle ne l'est pas, le pack n'est pas commercialisé.",
+        "ar": "لازم نثبّتو شهادة CE/RoHS قبل أي بيع ؛ وقبل ذلك الباك ما يتباعش."
+      }
+    },
+    {
+      "q": {
+        "fr": "La lampe est-elle livrée avec un adaptateur secteur ?",
+        "ar": "المصباح يجي بمحوّل كهرباء ؟"
+      },
+      "r": {
+        "fr": "Non : elle se branche sur un port USB (ordinateur ou adaptateur USB non inclus).",
+        "ar": "لا: يتوصّل بمنفذ USB (كمبيوتر ولا محوّل USB غير مضمّن)."
+      }
+    }
+  ],
+  "guide": {
+    "statut": "À VÉRIFIER",
+    "note_fr": "État : À VÉRIFIER — consignes génériques déduites du type d'article ; à confirmer avec les notices des fabricants (aucune notice n'a encore été lue).",
+    "note_ar": "الحالة : للمراجعة — إرشادات عامة حسب نوع القطعة ؛ لازم تتأكّد من إرشادات المصنّع (مازال ما تقراو حتى إرشادات).",
+    "montage": {
+      "fr": "Aucun montage n'est prévu pour ce pack. Si la notice d'un article indique un assemblage, suivez-la (information à confirmer).",
+      "ar": "الباك هذا ما فيهش تركيب. كان إرشادات قطعة تقول بتركيب، اتبعها (تتأكّد)."
+    },
+    "conseils": {
+      "fr": "Lisez la notice si elle est fournie ; testez chaque article avant le premier vrai usage ; rangez-le après usage.",
+      "ar": "اقرا الإرشادات كان موجودة ؛ جرّب كل قطعة قبل أول استعمال حقيقي ؛ رتّبها بعد الاستعمال."
+    },
+    "conservation": {
+      "fr": "Conserver au sec, à l'abri de la chaleur et du soleil direct, hors de portée des enfants.",
+      "ar": "يتحفظ في بلاصة ناشفة، بعيد عن الحرارة والشمس المباشرة وبعيد عن الأطفال."
+    },
+    "erreurs": {
+      "fr": "Ne pas respecter la charge maximale ; chauffer ou laver à la machine un article sans vérifier la notice ; utiliser un article abîmé.",
+      "ar": "تعدّي الحمولة القصوى ؛ التسخين ولا الغسيل في الآلة من غير ما تشوف الإرشادات ؛ استعمال قطعة مضرورة."
+    },
+    "depannage": {
+      "fr": "Si un article semble défectueux ou manquant à la réception : ne l'utilisez pas, prenez des photos de l'article et du colis et contactez Easy2Buy. Les conditions de retour sont en cours de validation.",
+      "ar": "كان قطعة فيها عيب ولا ناقصة عند الاستلام : ما تستعملهاش، صوّر القطعة والطرد واتصل بـ Easy2Buy. شروط الرجوع تحت المراجعة."
+    },
+    "articles": [
+      {
+        "ref": "R19",
+        "nom": {
+          "fr": "Lampe LED USB flexible",
+          "ar": "مصباح LED مرن بـ USB"
+        },
+        "fonction": {
+          "fr": "Éclairer un poste de travail via une prise USB.",
+          "ar": "إضاءة مكان الخدمة عبر منفذ USB."
+        },
+        "etapes": {
+          "fr": [
+            "Brancher sur un port USB d'ordinateur ou d'un adaptateur adapté.",
+            "Orienter le col flexible.",
+            "Éteindre après usage."
+          ],
+          "ar": [
+            "التوصيل بمنفذ USB لكمبيوتر ولا محوّل مناسب.",
+            "توجيه العنق المرن.",
+            "الإطفاء بعد الاستعمال."
+          ]
+        },
+        "entretien": {
+          "fr": "Essuyer à sec ; ne pas mouiller.",
+          "ar": "مسح ناشف ؛ ما يتبلّلش."
+        },
+        "precautions": {
+          "fr": "APPAREIL ÉLECTRIQUE : conformité CE à prouver. L'adaptateur secteur USB n'est PAS inclus ; à mentionner clairement.",
+          "ar": "جهاز كهربائي: شهادة CE لازم تتثبّت. محوّل الكهرباء USB غير مضمّن ؛ لازم يتذكّر بوضوح."
+        }
+      },
+      {
+        "ref": "R08",
+        "nom": {
+          "fr": "Organisateur de tiroir modulable",
+          "ar": "منظّم أدراج قابل للتركيب"
+        },
+        "fonction": {
+          "fr": "Diviser un tiroir en compartiments pour retrouver ses affaires.",
+          "ar": "تقسيم الدرج لخانات باش تلقى حوايجك."
+        },
+        "etapes": {
+          "fr": [
+            "Mesurer l'intérieur du tiroir avant de composer les modules.",
+            "Disposer les modules, puis ranger les objets par catégorie."
+          ],
+          "ar": [
+            "نقيسو داخل الدرج قبل ما نركّبو القطع.",
+            "نرتّبو القطع وبعد نحطو الحوايج حسب النوع."
+          ]
+        },
+        "entretien": {
+          "fr": "Essuyer avec un chiffon humide.",
+          "ar": "مسح بقماشة رطبة."
+        },
+        "precautions": {
+          "fr": "Plastique fin qui peut casser ; dimensions réelles à confirmer.",
+          "ar": "بلاستيك رقيق ممكن يتكسّر ؛ المقاسات الحقيقية تتأكّد."
+        }
+      },
+      {
+        "ref": "R18",
+        "nom": {
+          "fr": "Kit papeterie (stylos, surligneurs, gommes)",
+          "ar": "طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة)"
+        },
+        "fonction": {
+          "fr": "Disposer du matériel d'écriture de base.",
+          "ar": "أدوات الكتابة الأساسية."
+        },
+        "etapes": {
+          "fr": [
+            "Tester chaque stylo avant utilisation.",
+            "Reboucher après usage."
+          ],
+          "ar": [
+            "نجرّبو كل قلم قبل الاستعمال.",
+            "نسكّرو الأقلام بعد الاستعمال."
+          ]
+        },
+        "entretien": {
+          "fr": "Garder à l'abri de la chaleur.",
+          "ar": "نحافظو عليها بعيد عن الحرارة."
+        },
+        "precautions": {
+          "fr": "Qualité des encres et absence d'odeur/fuite à vérifier ; tenir hors de portée des jeunes enfants.",
+          "ar": "جودة الحبر وغياب الريحة والتسريب تتأكّد ؛ بعيد عن الأطفال الصغار."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "url": "/packs/bureau-lumiere",
+    "titre": "Bureau Lumière : pack de 3 articles | Easy2Buy",
+    "description": "Un poste de travail rangé et éclairé. Pack de 3 articles à 49,90 DT. Avance de 20 % en ligne, solde à la livraison.",
+    "mots_cles_fr": [
+      "lampe LED USB",
+      "organisateur tiroir bureau",
+      "fournitures",
+      "poste de travail",
+      "télétravail"
+    ],
+    "mots_cles_ar": [
+      "مصباح LED USB",
+      "منظّم درج مكتب",
+      "أدوات مكتبية",
+      "بلاصة خدمة",
+      "خدمة عن بعد"
+    ]
+  },
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Bureau Lumière : 3 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك مكتب مضيء : 3 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R19",
+        "R08",
+        "R18"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Bureau Lumière : Lampe LED USB flexible, Organisateur de tiroir modulable, Kit papeterie (stylos, surligneurs, gommes).",
+      "alt_ar": "رسم توضيحي لمحتوى باك مكتب مضيء : مصباح LED مرن بـ USB، منظّم أدراج قابل للتركيب، طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة).",
+      "composition_visible": [
+        "R19",
+        "R08",
+        "R18"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Bureau Lumière : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك مكتب مضيء : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R19",
+        "R08",
+        "R18"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Bureau Lumière.",
+      "alt_ar": "الفوائد الثلاثة لباك مكتب مضيء.",
+      "composition_visible": [
+        "R19",
+        "R08",
+        "R18"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1115,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Bureau Lumière : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك مكتب مضيء : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R19",
+        "R08",
+        "R18"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Bureau Lumière en trois étapes.",
+      "alt_ar": "دليل استعمال باك مكتب مضيء في ثلاث خطوات.",
+      "composition_visible": [
+        "R19",
+        "R08",
+        "R18"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Bureau Lumière.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك مكتب مضيء.",
+      "composition_visible": [
+        "R19",
+        "R08",
+        "R18"
+      ]
+    }
+  ],
+  "videos": [],
+  "avertissement": "Aucune donnée de ce fichier n'est vérifiée auprès d'un fournisseur ; images = illustrations, pas des photos du produit."
+}

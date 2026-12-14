@@ -1,0 +1,60 @@
+{
+  "pack": "rentree-etudiant",
+  "regle": "La composition annoncée doit correspondre exactement à ce que le client reçoit.",
+  "articles": [
+    {
+      "ref": "R18",
+      "nom_fr": "Kit papeterie (stylos, surligneurs, gommes)",
+      "nom_ar": "طقم أدوات مكتبية (أقلام، فلوماستر، ممحاة)",
+      "quantite": null,
+      "quantite_fr": "1 kit (contenu exact à confirmer par devis)",
+      "quantite_ar": "طقم (المحتوى بالضبط يتأكّد بعد عرض الثمن)",
+      "incluse": true,
+      "fonction_fr": "Disposer du matériel d'écriture de base.",
+      "fonction_ar": "أدوات الكتابة الأساسية.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R19",
+      "nom_fr": "Lampe LED USB flexible",
+      "nom_ar": "مصباح LED مرن بـ USB",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Éclairer un poste de travail via une prise USB.",
+      "fonction_ar": "إضاءة مكان الخدمة عبر منفذ USB.",
+      "contact_alimentaire": false,
+      "appareil_electrique": true
+    },
+    {
+      "ref": "R15",
+      "nom_fr": "Bouteille sport 750 ml",
+      "nom_ar": "قارورة رياضة 750 مل",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 750 ml",
+      "quantite_ar": "قطعة وحدة، 750 مل",
+      "incluse": true,
+      "fonction_fr": "Emporter de l'eau au sport, au travail ou en cours.",
+      "fonction_ar": "نحمل الماء للرياضة ولا الخدمة ولا القراية.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R02",
+      "nom_fr": "Boîtes hermétiques alimentaires",
+      "nom_ar": "علب أكل محكمة الغلق",
+      "quantite": 5,
+      "quantite_fr": "1 set de 5 boîtes (hypothèse de composition)",
+      "quantite_ar": "طقم من 5 علب (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Conserver et transporter les aliments dans des boîtes fermées.",
+      "fonction_ar": "حفظ الأكل ونقله في علب مسكّرة.",
+      "contact_alimentaire": true,
+      "appareil_electrique": false
+    }
+  ],
+  "nombre_de_references": 4,
+  "statut_composition": "BROUILLON (non figée avant devis)"
+}

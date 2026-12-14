@@ -1,0 +1,137 @@
+{
+  "regle": "Toutes les images sont des ILLUSTRATIONS de travail. Aucune photo réelle n'existe. Ne jamais les présenter comme photos du produit.",
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Auto Propre & Rangé : 3 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك سيارة نظيفة ومرتّبة : 3 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Auto Propre & Rangé : Organisateur de coffre pliable, Lot de 10 chiffons microfibre, Support téléphone de voiture.",
+      "alt_ar": "رسم توضيحي لمحتوى باك سيارة نظيفة ومرتّبة : منظّم صندوق سيارة قابل للطيّ، 10 مناديل ميكروفيبر، حامل هاتف للسيارة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Auto Propre & Rangé : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك سيارة نظيفة ومرتّبة : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Auto Propre & Rangé.",
+      "alt_ar": "الفوائد الثلاثة لباك سيارة نظيفة ومرتّبة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1115,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Auto Propre & Rangé : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك سيارة نظيفة ومرتّبة : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Auto Propre & Rangé en trois étapes.",
+      "alt_ar": "دليل استعمال باك سيارة نظيفة ومرتّبة في ثلاث خطوات.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Auto Propre & Rangé.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك سيارة نظيفة ومرتّبة.",
+      "composition_visible": [
+        "R13",
+        "R06",
+        "R10"
+      ]
+    }
+  ],
+  "non_produites": [
+    {
+      "role": "comparatif-economique",
+      "motif": "Aucune donnée vérifiée (prix concurrents et économies = estimations)."
+    }
+  ],
+  "photos_individuelles": [
+    {
+      "ref": "R13",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R06",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R10",
+      "statut": "A_PHOTOGRAPHIER"
+    }
+  ]
+}

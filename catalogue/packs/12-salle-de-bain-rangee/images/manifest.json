@@ -1,0 +1,148 @@
+{
+  "regle": "Toutes les images sont des ILLUSTRATIONS de travail. Aucune photo réelle n'existe. Ne jamais les présenter comme photos du produit.",
+  "images": [
+    {
+      "fichier": "images/01-principale.svg",
+      "role": "principale",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1 site / Facebook / Instagram",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration du pack Salle de bain Rangée : 4 articles listés ; ce n'est pas une photo du produit.",
+      "alt_ar": "رسم توضيحي لباك بيت الماء مرتّب : 4 قطع ؛ هذا ليس صورة حقيقية للمنتوج.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/02-composition.svg",
+      "role": "composition",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Illustration de la composition du pack Salle de bain Rangée : Trousse de toilette suspendue imperméable, Crochets adhésifs muraux (lot de 20), Kit de 5 brosses de nettoyage, Lot de 10 chiffons microfibre.",
+      "alt_ar": "رسم توضيحي لمحتوى باك بيت الماء مرتّب : حقيبة أدوات نظافة معلّقة مقاومة للماء، كلابات لاصقة للحيط (20 قطعة)، طقم من 5 فرشات تنظيف، 10 مناديل ميكروفيبر.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/03-lifestyle-brief.svg",
+      "role": "lifestyle",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Brief de mise en situation du pack Salle de bain Rangée : trois scènes à photographier ; ce n'est pas une photo.",
+      "alt_ar": "موجز مشاهد استعمال باك بيت الماء مرتّب : ثلاث مشاهد تتصوّر ؛ هذا ليس صورة.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/04-avantages.svg",
+      "role": "avantages",
+      "largeur": 1200,
+      "hauteur": 1250,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Les trois bénéfices du pack Salle de bain Rangée.",
+      "alt_ar": "الفوائد الثلاثة لباك بيت الماء مرتّب.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/05-details.svg",
+      "role": "details",
+      "largeur": 1200,
+      "hauteur": 1330,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Détails du pack Salle de bain Rangée : caractéristiques à renseigner pour chaque article.",
+      "alt_ar": "تفاصيل باك بيت الماء مرتّب : الخصائص تتعمّر لكل قطعة.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/06-guide.svg",
+      "role": "guide",
+      "largeur": 1200,
+      "hauteur": 1200,
+      "format": "1:1",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Guide d'utilisation du pack Salle de bain Rangée en trois étapes.",
+      "alt_ar": "دليل استعمال باك بيت الماء مرتّب في ثلاث خطوات.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    },
+    {
+      "fichier": "images/08-vertical-9x16-principale.svg",
+      "role": "principale-verticale",
+      "largeur": 1080,
+      "hauteur": 1920,
+      "format": "9:16 TikTok / Reels / Stories",
+      "nature": "ILLUSTRATION",
+      "photo_reelle": false,
+      "alt_fr": "Version verticale (illustration) du pack Salle de bain Rangée.",
+      "alt_ar": "نسخة عمودية (رسم توضيحي) لباك بيت الماء مرتّب.",
+      "composition_visible": [
+        "R20",
+        "R09",
+        "R07",
+        "R06"
+      ]
+    }
+  ],
+  "non_produites": [
+    {
+      "role": "comparatif-economique",
+      "motif": "Aucune donnée vérifiée (prix concurrents et économies = estimations)."
+    }
+  ],
+  "photos_individuelles": [
+    {
+      "ref": "R20",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R09",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R07",
+      "statut": "A_PHOTOGRAPHIER"
+    },
+    {
+      "ref": "R06",
+      "statut": "A_PHOTOGRAPHIER"
+    }
+  ]
+}

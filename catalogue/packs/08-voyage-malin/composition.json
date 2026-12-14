@@ -1,0 +1,47 @@
+{
+  "pack": "voyage-malin",
+  "regle": "La composition annoncée doit correspondre exactement à ce que le client reçoit.",
+  "articles": [
+    {
+      "ref": "R17",
+      "nom_fr": "Packing cubes (set de 4)",
+      "nom_ar": "أكياس ترتيب الحقيبة (طقم من 4)",
+      "quantite": 4,
+      "quantite_fr": "1 set de 4 cubes (hypothèse de composition)",
+      "quantite_ar": "طقم من 4 قطع (فرضية تركيب)",
+      "incluse": true,
+      "fonction_fr": "Séparer et compresser légèrement les vêtements dans une valise.",
+      "fonction_ar": "تفريق الحوايج في الفاليزة وترتيبها.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R20",
+      "nom_fr": "Trousse de toilette suspendue imperméable",
+      "nom_ar": "حقيبة أدوات نظافة معلّقة مقاومة للماء",
+      "quantite": 1,
+      "quantite_fr": "1 pièce",
+      "quantite_ar": "قطعة وحدة",
+      "incluse": true,
+      "fonction_fr": "Ranger les articles de toilette et les suspendre.",
+      "fonction_ar": "ترتيب أدوات النظافة وتعليقها.",
+      "contact_alimentaire": false,
+      "appareil_electrique": false
+    },
+    {
+      "ref": "R12",
+      "nom_fr": "Câble USB-C tressé 1 m",
+      "nom_ar": "كابل USB-C مجدول 1 متر",
+      "quantite": 1,
+      "quantite_fr": "1 pièce, 1 m",
+      "quantite_ar": "قطعة وحدة، 1 متر",
+      "incluse": true,
+      "fonction_fr": "Charger ou connecter un appareil USB-C.",
+      "fonction_ar": "شحن ولا توصيل جهاز USB-C.",
+      "contact_alimentaire": false,
+      "appareil_electrique": true
+    }
+  ],
+  "nombre_de_references": 3,
+  "statut_composition": "BROUILLON (non figée avant devis)"
+}

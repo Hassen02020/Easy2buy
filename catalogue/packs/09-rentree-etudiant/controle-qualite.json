@@ -1,0 +1,90 @@
+{
+  "pack": "rentree-etudiant",
+  "etat": "À VÉRIFIER",
+  "pret_a_vendre": "NON",
+  "raison": "composition, coûts, stock, photos et notices non vérifiés",
+  "controles": [
+    {
+      "controle": "composition_conforme_aux_images",
+      "resultat": "OK",
+      "detail": "Test catalogue.unit : chaque image cite exactement les articles de composition.json ; l'image de composition nomme tous les articles."
+    },
+    {
+      "controle": "prix_et_calculs",
+      "resultat": "OK",
+      "detail": "Montants en millimes entiers ; avance 20 % = fonction d'argent existante ; somme des lignes de rentabilité = marge."
+    },
+    {
+      "controle": "plafond_99_dt",
+      "resultat": "OK",
+      "detail": "Prix ≤ 99 000 millimes (test)."
+    },
+    {
+      "controle": "traductions_structure",
+      "resultat": "OK",
+      "detail": "FR et AR présents partout (fiches, FAQ, guides, scripts, alt)."
+    },
+    {
+      "controle": "traductions_qualite_native",
+      "resultat": "À FAIRE",
+      "detail": "Relecture par un locuteur tunisien nécessaire : l'arabe n'a pas été validé par un humain."
+    },
+    {
+      "controle": "affichage_mobile",
+      "resultat": "OK",
+      "detail": "Page produit testée à 375 px et 320 px/200 % (FR et AR/RTL), sans défilement horizontal."
+    },
+    {
+      "controle": "formats_images",
+      "resultat": "OK",
+      "detail": "1200 px de large (1:1) + version 9:16 1080×1920 ; SVG vectoriels."
+    },
+    {
+      "controle": "textes_alternatifs",
+      "resultat": "OK",
+      "detail": "Un alt FR et AR par image."
+    },
+    {
+      "controle": "promesses_non_prouvees",
+      "resultat": "OK",
+      "detail": "Balayage automatique des textes : aucune promesse de résultat, superlatif, faux avis ni promotion."
+    },
+    {
+      "controle": "images_photos_reelles",
+      "resultat": "BLOQUÉ",
+      "detail": "Aucune photo réelle : les images sont des illustrations, clairement signalées."
+    },
+    {
+      "controle": "caracteristiques_et_notices",
+      "resultat": "BLOQUÉ",
+      "detail": "Marque, SKU, matière, dimensions, poids, garantie : à renseigner après échantillons et notices."
+    },
+    {
+      "controle": "guides_valides_par_notice",
+      "resultat": "À FAIRE",
+      "detail": "Consignes génériques ; à confirmer avec les notices fabricant."
+    },
+    {
+      "controle": "videos",
+      "resultat": "BLOQUÉ",
+      "detail": "Scripts et storyboard seulement ; tournage avec les vrais articles requis."
+    },
+    {
+      "controle": "stock_et_couts_reels",
+      "resultat": "BLOQUÉ",
+      "detail": "Aucun devis, aucun stock : coûts = hypothèses."
+    },
+    {
+      "controle": "conditions_de_retour",
+      "resultat": "BLOQUÉ",
+      "detail": "Politique en attente de validation commerciale et juridique."
+    }
+  ],
+  "etats_possibles": [
+    "BROUILLON",
+    "À VÉRIFIER",
+    "VALIDÉ",
+    "PRÊT À PUBLIER",
+    "BLOQUÉ"
+  ]
+}
