@@ -37,7 +37,8 @@ def main():
           "Recherche web du 13/12/2026 sur des comparateurs et boutiques en ligne tunisiens. **Non vérifié auprès des vendeurs** ; des dates de relevé incohérentes ont été vues sur un comparateur."]
     for r, (txt, urls) in OBS.items():
         L.append(f"\n**{r} — {REFS[r]['fr']}** : {txt}" + ("".join(f"\n- {u}" for u in urls)))
-    L += ["\n## Conséquence", "Les prix concurrents du modèle sont des estimations : au moins une (support téléphone) semble largement surestimée. Les packs qui en dépendent (Auto Connecté, Auto Propre & Rangé) doivent être **requalifiés** avec 3 relevés de prix réels par référence avant toute décision. Ce contrôle public peut être étendu aux 17 autres références sans contacter personne."]
+    L += ["\n## Étude publique complète (GO-8, 14/12/2026)", "Les 20 références ont ensuite fait l'objet d'une recherche publique : voir **`ETUDE-PUBLIQUE-PRIX.md`** (4 vérifiées publiquement, 9 partiellement, 7 introuvables) et `etude-publique.json`. Le statut « NON VÉRIFIÉ » de la grille ci-dessus concerne les **fournisseurs, prix d'achat, MOQ, échantillons et notices**, qui restent non vérifiés.",
+          "\n## Conséquence", "Les prix concurrents du modèle sont des estimations : au moins une (support téléphone) semble largement surestimée. Les packs qui en dépendent (Auto Connecté, Auto Propre & Rangé) doivent être **requalifiés** avec 3 relevés de prix réels par référence avant toute décision. Ce contrôle public peut être étendu aux 17 autres références sans contacter personne."]
     with open(os.path.join(ROOT, "REFERENCES-A-VERIFIER.md"), "w", encoding="utf-8") as f: f.write("\n".join(L) + "\n")
     print("references ok")
 

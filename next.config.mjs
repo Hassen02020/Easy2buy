@@ -4,6 +4,7 @@ const CATALOGUE_PRIVE = [
   "./catalogue/*.md",
   "./catalogue/*.csv",
   "./catalogue/index.json",
+  "./catalogue/etude-publique.json",
   "./catalogue/packs/*/rentabilite.json",
   "./catalogue/packs/*/controle-qualite.json",
   "./catalogue/packs/*/specifications.json",
